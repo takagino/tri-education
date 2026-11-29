@@ -113,223 +113,56 @@ body {
   color: #ffffff;
 }
 
-/* 課題10：ツアー見積もりとモーダル */
-.step-section {
-  margin-bottom: 16px;
-  text-align: left;
-}
-
-.step-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.step-header h3,
-.people-control h3 {
-  font-size: 1rem;
-  margin: 0;
-}
-
-.random-btn {
-  padding: 6px 12px;
-  font-size: 0.85rem;
-  background-color: #edf2f7;
-  border: 1px solid #cbd5e0;
-  border-radius: 20px;
-  cursor: pointer;
-}
-
-.plan-btn-group {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.plan-btn {
-  padding: 10px 6px;
-  background-color: #f7fafc;
-  border: 2px solid #e2e8f0;
-  border-radius: 6px;
+/* 課題10：映画チケット料金計算 */
+.ticket-type-btn,
+.toggle-btn {
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 0.95rem;
   font-weight: bold;
-  font-size: 0.9rem;
   cursor: pointer;
 }
 
-.plan-btn.is-active {
+.ticket-type-btn {
+  background-color: #edf2f7;
+  color: #2d3748;
+  border: 2px solid transparent;
+}
+
+.ticket-type-btn.is-active {
   background-color: #ebf8ff;
   border-color: #3182ce;
   color: #2b6cb0;
 }
 
-.plan-preview {
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 16px;
-  text-align: left;
-}
-
-.plan-image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-}
-
-.plan-detail {
-  padding: 14px;
-}
-
-.plan-detail h3 {
-  margin: 0 0 6px;
-  color: #2b6cb0;
-}
-
-.unit-price-line {
-  font-weight: bold;
-  margin: 0;
-}
-
-.estimate-box {
+.ticket-controls {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  background-color: #f7fafc;
-  padding: 16px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-  text-align: left;
+  gap: 12px;
+  margin: 16px 0 8px;
 }
 
-.counter-group {
+.toggle-btn {
+  background-color: #edf2f7;
+  color: #4a5568;
+  border: 2px solid #cbd5e0;
+}
+
+.toggle-btn.is-on {
+  background-color: #fefcbf;
+  border-color: #d69e2e;
+  color: #975a16;
+}
+
+.counter-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 8px;
-}
-
-.counter-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #cbd5e0;
-  background: #ffffff;
   font-weight: bold;
-  cursor: pointer;
 }
 
-.people-count {
+.count-num {
   font-size: 1.25rem;
-  font-weight: bold;
   min-width: 24px;
-  text-align: center;
-}
-
-.total-display {
-  text-align: right;
-}
-
-.total-label {
-  display: block;
-  font-size: 0.8rem;
-  color: #718096;
-}
-
-.total-amount {
-  font-size: 1.5rem;
-  color: #e53e3e;
-}
-
-.confirm-btn {
-  width: 100%;
-  padding: 12px;
-}
-
-.summary-list {
-  background: #f7fafc;
-  padding: 14px;
-  border-radius: 6px;
-  margin: 14px 0;
-  text-align: left;
-}
-
-.summary-list dt {
-  font-size: 0.85rem;
-  color: #718096;
-}
-
-.summary-list dd {
-  margin: 4px 0 10px;
-  font-weight: bold;
-}
-
-.highlight-price {
-  color: #e53e3e;
-  font-size: 1.2rem;
-}
-
-.modal-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s, visibility 0.2s;
-  z-index: 100;
-}
-
-.modal-container.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.modal-window {
-  position: relative;
-  z-index: 1;
-  background: #ffffff;
-  width: 90%;
-  max-width: 420px;
-  border-radius: 8px;
-  padding: 24px;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-}
-
-.modal-header h3 {
-  margin: 0;
-}
-
-.close-icon-btn {
-  background: none;
-  border: none;
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-
-.modal-footer {
-  text-align: right;
-  margin-top: 16px;
 }

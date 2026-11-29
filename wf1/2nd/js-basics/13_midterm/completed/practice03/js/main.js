@@ -48,128 +48,7 @@ pwSubmitBtn.addEventListener('click', () => {
   pwMessage.textContent = '登録が完了しました';
 });
 
-// チャレンジ2：映画チケット料金シミュレーター
-const ticketTypeBtns = document.querySelectorAll('.ticket-type-btn');
-const lateShowBtn = document.getElementById('late-show-btn');
-const ticketMinus = document.getElementById('ticket-minus');
-const ticketPlus = document.getElementById('ticket-plus');
-const ticketCountEl = document.getElementById('ticket-count');
-const ticketTotalEl = document.getElementById('ticket-total');
-
-const ticketPrices = [1800, 1500, 1000];
-let ticketIndex = 0;
-let ticketCount = 1;
-let isLateShow = false;
-
-const calcTicketPrice = (unitPrice, count, lateFlag) => {
-  let total = unitPrice * count;
-  if (lateFlag) {
-    total = Math.floor(total * 0.8);
-  }
-  return total;
-};
-
-const updateTicketView = () => {
-  for (let i = 0; i < ticketTypeBtns.length; i++) {
-    ticketTypeBtns[i].classList.remove('is-active');
-  }
-  ticketTypeBtns[ticketIndex].classList.add('is-active');
-
-  ticketCountEl.textContent = ticketCount;
-  const finalTotal = calcTicketPrice(ticketPrices[ticketIndex], ticketCount, isLateShow);
-  ticketTotalEl.textContent = `合計：${finalTotal}円`;
-};
-
-updateTicketView();
-
-for (let i = 0; i < ticketTypeBtns.length; i++) {
-  ticketTypeBtns[i].addEventListener('click', () => {
-    ticketIndex = i;
-    updateTicketView();
-  });
-}
-
-lateShowBtn.addEventListener('click', () => {
-  isLateShow = !isLateShow;
-  lateShowBtn.classList.toggle('is-on');
-
-  if (isLateShow) {
-    lateShowBtn.textContent = 'レイトショー割引（20%OFF）：ON';
-  } else {
-    lateShowBtn.textContent = 'レイトショー割引（20%OFF）：OFF';
-  }
-
-  updateTicketView();
-});
-
-ticketPlus.addEventListener('click', () => {
-  if (ticketCount < 6) {
-    ticketCount++;
-    updateTicketView();
-  }
-});
-
-ticketMinus.addEventListener('click', () => {
-  if (ticketCount > 1) {
-    ticketCount--;
-    updateTicketView();
-  }
-});
-
-// チャレンジ3：ビンゴ番号抽選機（1〜15・履歴＆リセット付き）
-const bingoCurrent = document.getElementById('bingo-current');
-const bingoRemaining = document.getElementById('bingo-remaining');
-const bingoDrawBtn = document.getElementById('bingo-draw-btn');
-const bingoResetBtn = document.getElementById('bingo-reset-btn');
-const bingoHistory = document.getElementById('bingo-history');
-
-let bingoNumbers = [];
-let drawnNumbers = [];
-
-const initBingo = () => {
-  bingoNumbers = [];
-  drawnNumbers = [];
-
-  for (let i = 1; i <= 15; i++) {
-    bingoNumbers.push(i);
-  }
-
-  bingoCurrent.textContent = '-';
-  bingoRemaining.textContent = `残り：${bingoNumbers.length}個`;
-  bingoHistory.innerHTML = '';
-  bingoDrawBtn.removeAttribute('disabled');
-};
-
-initBingo();
-
-bingoDrawBtn.addEventListener('click', () => {
-  if (bingoNumbers.length > 0) {
-    const randomIndex = Math.floor(Math.random() * bingoNumbers.length);
-    const pickedNumber = bingoNumbers.splice(randomIndex, 1)[0];
-
-    drawnNumbers.push(pickedNumber);
-    bingoCurrent.textContent = pickedNumber;
-
-    let historyHtml = '';
-    for (let i = 0; i < drawnNumbers.length; i++) {
-      historyHtml += `<span class="ball">${drawnNumbers[i]}</span>`;
-    }
-    bingoHistory.innerHTML = historyHtml;
-
-    if (bingoNumbers.length > 0) {
-      bingoRemaining.textContent = `残り：${bingoNumbers.length}個`;
-    } else {
-      bingoRemaining.textContent = 'すべて引き終わりました';
-      bingoDrawBtn.setAttribute('disabled', 'true');
-    }
-  }
-});
-
-bingoResetBtn.addEventListener('click', () => {
-  initBingo();
-});
-
-// チャレンジ4：ループ循環スライドショー
+// チャレンジ2：ループ循環スライドショー
 const slideImage = document.getElementById('slide-image');
 const slideCaption = document.getElementById('slide-caption');
 const prevSlideBtn = document.getElementById('prev-slide-btn');
@@ -227,14 +106,66 @@ for (let i = 0; i < dotBtns.length; i++) {
   });
 }
 
-// チャレンジ5：3連おみくじガチャ（連続重複防止＆特賞判定）
+// チャレンジ3：ビンゴ番号抽選機（1〜15・履歴＆リセット付き）
+const bingoCurrent = document.getElementById('bingo-current');
+const bingoRemaining = document.getElementById('bingo-remaining');
+const bingoDrawBtn = document.getElementById('bingo-draw-btn');
+const bingoResetBtn = document.getElementById('bingo-reset-btn');
+const bingoHistory = document.getElementById('bingo-history');
+
+let bingoNumbers = [];
+let drawnNumbers = [];
+
+const initBingo = () => {
+  bingoNumbers = [];
+  drawnNumbers = [];
+
+  for (let i = 1; i <= 15; i++) {
+    bingoNumbers.push(i);
+  }
+
+  bingoCurrent.textContent = '-';
+  bingoRemaining.textContent = `残り：${bingoNumbers.length}個`;
+  bingoHistory.innerHTML = '';
+  bingoDrawBtn.removeAttribute('disabled');
+};
+
+initBingo();
+
+bingoDrawBtn.addEventListener('click', () => {
+  if (bingoNumbers.length > 0) {
+    const randomIndex = Math.floor(Math.random() * bingoNumbers.length);
+    const pickedNumber = bingoNumbers.splice(randomIndex, 1)[0];
+
+    drawnNumbers.push(pickedNumber);
+    bingoCurrent.textContent = pickedNumber;
+
+    let historyHtml = '';
+    for (let i = 0; i < drawnNumbers.length; i++) {
+      historyHtml += `<span class="ball">${drawnNumbers[i]}</span>`;
+    }
+    bingoHistory.innerHTML = historyHtml;
+
+    if (bingoNumbers.length > 0) {
+      bingoRemaining.textContent = `残り：${bingoNumbers.length}個`;
+    } else {
+      bingoRemaining.textContent = 'すべて引き終わりました';
+      bingoDrawBtn.setAttribute('disabled', 'true');
+    }
+  }
+});
+
+bingoResetBtn.addEventListener('click', () => {
+  initBingo();
+});
+
+// チャレンジ4：3連おみくじガチャ（連続重複防止＆特賞判定）
 const tripleGachaBtn = document.getElementById('triple-gacha-btn');
 const tripleResultList = document.getElementById('triple-result-list');
 const jackpotBanner = document.getElementById('jackpot-banner');
 
 const omikujiTypes = ['大吉', '中吉', '小吉', '末吉'];
 
-// 配列の中に '大吉' が含まれているか判定して true / false を返す関数
 const hasDaikichi = (results) => {
   for (let i = 0; i < results.length; i++) {
     if (results[i] === '大吉') {
@@ -248,7 +179,6 @@ tripleGachaBtn.addEventListener('click', () => {
   const roundResults = [];
   let lastPick = -1;
 
-  // for文で3回抽選（while文で連続重複を防止）
   for (let i = 0; i < 3; i++) {
     let newPick = Math.floor(Math.random() * omikujiTypes.length);
     while (newPick === lastPick) {
@@ -258,14 +188,12 @@ tripleGachaBtn.addEventListener('click', () => {
     lastPick = newPick;
   }
 
-  // 画面のリストを更新
   let listHtml = '';
   for (let i = 0; i < roundResults.length; i++) {
     listHtml += `<li>${i + 1}回目：${roundResults[i]}</li>`;
   }
   tripleResultList.innerHTML = listHtml;
 
-  // 特賞判定関数を呼び出してバナーを更新
   const isJackpot = hasDaikichi(roundResults);
   if (isJackpot) {
     jackpotBanner.textContent = '大吉が出ました。おめでとうございます。';
@@ -274,4 +202,124 @@ tripleGachaBtn.addEventListener('click', () => {
     jackpotBanner.textContent = 'また挑戦してみよう';
     jackpotBanner.classList.remove('is-jackpot');
   }
+});
+
+// チャレンジ5：カスタムツアー見積もり＆予約確認モーダル（発展総合）
+const planBtns = document.querySelectorAll('.plan-btn');
+const randomPlanBtn = document.getElementById('random-plan-btn');
+const planImage = document.getElementById('plan-image');
+const planTitle = document.getElementById('plan-title');
+const planUnitPrice = document.getElementById('plan-unit-price');
+
+const minusBtn = document.getElementById('minus-btn');
+const plusBtn = document.getElementById('plus-btn');
+const peopleCount = document.getElementById('people-count');
+const totalPrice = document.getElementById('total-price');
+
+const openConfirmBtn = document.getElementById('open-confirm-btn');
+const confirmModal = document.getElementById('confirm-modal');
+const modalOverlay = document.getElementById('modal-overlay');
+const closeModalIcon = document.getElementById('close-modal-icon');
+const backBtn = document.getElementById('back-btn');
+
+const modalPlanTitle = document.getElementById('modal-plan-title');
+const modalPeopleCount = document.getElementById('modal-people-count');
+const modalTotalPrice = document.getElementById('modal-total-price');
+
+const planTitles = [
+  '北海道グルメ満喫 3日間',
+  '京都・古都の歴史めぐり 3日間',
+  '沖縄美ら海リゾート滞在 4日間'
+];
+
+const planImages = [
+  'https://picsum.photos/id/1018/700/360',
+  'https://picsum.photos/id/1043/700/360',
+  'https://picsum.photos/id/1015/700/360'
+];
+
+const planPrices = [35000, 28000, 42000];
+
+let currentPlanIndex = 0;
+let people = 1;
+
+const calcTotal = (unitPrice, count) => {
+  return Math.floor(unitPrice * count * 1.1);
+};
+
+const updateView = (index) => {
+  currentPlanIndex = index;
+
+  planImage.setAttribute('src', planImages[index]);
+  planTitle.textContent = planTitles[index];
+  planUnitPrice.textContent = planPrices[index];
+
+  for (let i = 0; i < planBtns.length; i++) {
+    planBtns[i].classList.remove('is-active');
+  }
+  planBtns[index].classList.add('is-active');
+
+  peopleCount.textContent = people;
+  const total = calcTotal(planPrices[index], people);
+  totalPrice.textContent = total;
+};
+
+const openConfirmModal = () => {
+  const total = calcTotal(planPrices[currentPlanIndex], people);
+
+  modalPlanTitle.textContent = planTitles[currentPlanIndex];
+  modalPeopleCount.textContent = `${people}名様`;
+  modalTotalPrice.textContent = `${total}円（税込）`;
+
+  confirmModal.classList.add('is-open');
+};
+
+const closeConfirmModal = () => {
+  confirmModal.classList.remove('is-open');
+};
+
+updateView(0);
+
+for (let i = 0; i < planBtns.length; i++) {
+  planBtns[i].addEventListener('click', () => {
+    updateView(i);
+  });
+}
+
+randomPlanBtn.addEventListener('click', () => {
+  let newIndex = Math.floor(Math.random() * planTitles.length);
+
+  while (newIndex === currentPlanIndex) {
+    newIndex = Math.floor(Math.random() * planTitles.length);
+  }
+
+  updateView(newIndex);
+});
+
+plusBtn.addEventListener('click', () => {
+  people++;
+  updateView(currentPlanIndex);
+});
+
+minusBtn.addEventListener('click', () => {
+  if (people > 1) {
+    people--;
+    updateView(currentPlanIndex);
+  }
+});
+
+openConfirmBtn.addEventListener('click', () => {
+  openConfirmModal();
+});
+
+closeModalIcon.addEventListener('click', () => {
+  closeConfirmModal();
+});
+
+backBtn.addEventListener('click', () => {
+  closeConfirmModal();
+});
+
+modalOverlay.addEventListener('click', () => {
+  closeConfirmModal();
 });

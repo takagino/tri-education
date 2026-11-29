@@ -43,72 +43,24 @@
       </div>
     </section>
 
-    <!-- 課題10：カスタムツアー見積もり＆予約確認モーダル（総合） -->
+    <!-- 課題10：映画館チケット料金計算（複数条件・複数引数・UI制御の関数化） -->
     <section class="demo-box">
-      <h2>国内プレミアムツアー見積もり（総合）</h2>
-
-      <div class="step-section">
-        <div class="step-header">
-          <h3>STEP 1：ツアープランを選ぶ</h3>
-          <button type="button" id="random-plan-btn" class="random-btn">おまかせ（ランダム）</button>
-        </div>
-        <div class="plan-btn-group">
-          <button type="button" class="plan-btn">北海道グルメ旅</button>
-          <button type="button" class="plan-btn">京都・古都めぐり</button>
-          <button type="button" class="plan-btn">沖縄リゾート滞在</button>
+      <h2>映画チケット料金シミュレーター（総合）</h2>
+      <div class="btn-group">
+        <button type="button" class="ticket-type-btn">一般（1,800円）</button>
+        <button type="button" class="ticket-type-btn">大学生（1,500円）</button>
+        <button type="button" class="ticket-type-btn">高校生以下（1,000円）</button>
+      </div>
+      <div class="ticket-controls">
+        <button type="button" id="late-show-btn" class="toggle-btn">レイトショー割引（20%OFF）：OFF</button>
+        <div class="counter-row">
+          <button type="button" id="ticket-minus" class="sub-btn">−</button>
+          <span id="ticket-count" class="count-num">1</span><span>枚</span>
+          <button type="button" id="ticket-plus" class="sub-btn">＋</button>
         </div>
       </div>
-
-      <div class="plan-preview">
-        <img id="plan-image" class="plan-image" src="https://picsum.photos/id/1018/700/360" alt="プラン画像">
-        <div class="plan-detail">
-          <h3 id="plan-title">プラン名</h3>
-          <p class="unit-price-line">1名様あたり（税抜）：<span id="plan-unit-price">0</span>円</p>
-        </div>
-      </div>
-
-      <div class="estimate-box">
-        <div class="people-control">
-          <h3>STEP 2：参加人数</h3>
-          <div class="counter-group">
-            <button type="button" id="minus-btn" class="counter-btn">−</button>
-            <span id="people-count" class="people-count">1</span><span>名</span>
-            <button type="button" id="plus-btn" class="counter-btn">＋</button>
-          </div>
-        </div>
-        <div class="total-display">
-          <span class="total-label">お支払い合計（税込10%）</span>
-          <strong class="total-amount"><span id="total-price">0</span>円</strong>
-        </div>
-      </div>
-
-      <button type="button" id="open-confirm-btn" class="action-btn confirm-btn">この内容で予約確認へ進む</button>
+      <p id="ticket-total" class="result-box">合計：1800円</p>
     </section>
-  </div>
-
-  <!-- 課題10用：予約確認モーダル -->
-  <div id="confirm-modal" class="modal-container">
-    <div id="modal-overlay" class="modal-overlay"></div>
-    <div class="modal-window">
-      <div class="modal-header">
-        <h3>ご予約内容の確認</h3>
-        <button type="button" id="close-modal-icon" class="close-icon-btn">×</button>
-      </div>
-      <div class="modal-body">
-        <p>以下の内容でお申し込みを受け付けます。よろしいですか？</p>
-        <dl class="summary-list">
-          <dt>選択プラン</dt>
-          <dd id="modal-plan-title">-</dd>
-          <dt>参加人数</dt>
-          <dd id="modal-people-count">-</dd>
-          <dt>合計金額（税込）</dt>
-          <dd id="modal-total-price" class="highlight-price">-</dd>
-        </dl>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="back-btn" class="sub-btn">戻って修正する</button>
-      </div>
-    </div>
   </div>
 </body>
 </html>

@@ -80,127 +80,70 @@ itemBBtn.addEventListener('click', () => {
   discountResult.textContent = `割引後価格：${finalPrice}円`;
 });
 
-// 課題10：カスタムツアー見積もり＆予約確認モーダル（総合）
-const planBtns = document.querySelectorAll('.plan-btn');
-const randomPlanBtn = document.getElementById('random-plan-btn');
-const planImage = document.getElementById('plan-image');
-const planTitle = document.getElementById('plan-title');
-const planUnitPrice = document.getElementById('plan-unit-price');
+// 課題10：映画チケット料金シミュレーター（総合）
+const ticketTypeBtns = document.querySelectorAll('.ticket-type-btn');
+const lateShowBtn = document.getElementById('late-show-btn');
+const ticketMinus = document.getElementById('ticket-minus');
+const ticketPlus = document.getElementById('ticket-plus');
+const ticketCountEl = document.getElementById('ticket-count');
+const ticketTotalEl = document.getElementById('ticket-total');
 
-const minusBtn = document.getElementById('minus-btn');
-const plusBtn = document.getElementById('plus-btn');
-const peopleCount = document.getElementById('people-count');
-const totalPrice = document.getElementById('total-price');
+const ticketPrices = [1800, 1500, 1000];
+let ticketIndex = 0;
+let ticketCount = 1;
+let isLateShow = false;
 
-const openConfirmBtn = document.getElementById('open-confirm-btn');
-const confirmModal = document.getElementById('confirm-modal');
-const modalOverlay = document.getElementById('modal-overlay');
-const closeModalIcon = document.getElementById('close-modal-icon');
-const backBtn = document.getElementById('back-btn');
-
-const modalPlanTitle = document.getElementById('modal-plan-title');
-const modalPeopleCount = document.getElementById('modal-people-count');
-const modalTotalPrice = document.getElementById('modal-total-price');
-
-const planTitles = [
-  '北海道グルメ満喫 3日間',
-  '京都・古都の歴史めぐり 3日間',
-  '沖縄美ら海リゾート滞在 4日間'
-];
-
-const planImages = [
-  'https://picsum.photos/id/1018/700/360',
-  'https://picsum.photos/id/1043/700/360',
-  'https://picsum.photos/id/1015/700/360'
-];
-
-const planPrices = [35000, 28000, 42000];
-
-let currentPlanIndex = 0;
-let people = 1;
-
-const calcTotal = (unitPrice, count) => {
-  return Math.floor(unitPrice * count * 1.1);
-};
-
-const updateView = (index) => {
-  currentPlanIndex = index;
-
-  planImage.setAttribute('src', planImages[index]);
-  planTitle.textContent = planTitles[index];
-  planUnitPrice.textContent = planPrices[index];
-
-  for (let i = 0; i < planBtns.length; i++) {
-    planBtns[i].classList.remove('is-active');
+const calcTicketPrice = (unitPrice, count, lateFlag) => {
+  let total = unitPrice * count;
+  if (lateFlag) {
+    total = Math.floor(total * 0.8);
   }
-  planBtns[index].classList.add('is-active');
-
-  peopleCount.textContent = people;
-  const total = calcTotal(planPrices[index], people);
-  totalPrice.textContent = total;
+  return total;
 };
 
-const openConfirmModal = () => {
-  const total = calcTotal(planPrices[currentPlanIndex], people);
+const updateTicketView = () => {
+  for (let i = 0; i < ticketTypeBtns.length; i++) {
+    ticketTypeBtns[i].classList.remove('is-active');
+  }
+  ticketTypeBtns[ticketIndex].classList.add('is-active');
 
-  modalPlanTitle.textContent = planTitles[currentPlanIndex];
-  modalPeopleCount.textContent = `${people}名様`;
-  modalTotalPrice.textContent = `${total}円（税込）`;
-
-  confirmModal.classList.add('is-open');
+  ticketCountEl.textContent = ticketCount;
+  const finalTotal = calcTicketPrice(ticketPrices[ticketIndex], ticketCount, isLateShow);
+  ticketTotalEl.textContent = `合計：${finalTotal}円`;
 };
 
-const closeConfirmModal = () => {
-  confirmModal.classList.remove('is-open');
-};
+updateTicketView();
 
-// 初期表示
-updateView(0);
-
-// プラン選択ボタンのイベント登録
-for (let i = 0; i < planBtns.length; i++) {
-  planBtns[i].addEventListener('click', () => {
-    updateView(i);
+for (let i = 0; i < ticketTypeBtns.length; i++) {
+  ticketTypeBtns[i].addEventListener('click', () => {
+    ticketIndex = i;
+    updateTicketView();
   });
 }
 
-// おまかせ（ランダム）ボタンのイベント設定（連続重複防止付き）
-randomPlanBtn.addEventListener('click', () => {
-  let newIndex = Math.floor(Math.random() * planTitles.length);
+lateShowBtn.addEventListener('click', () => {
+  isLateShow = !isLateShow;
+  lateShowBtn.classList.toggle('is-on');
 
-  while (newIndex === currentPlanIndex) {
-    newIndex = Math.floor(Math.random() * planTitles.length);
+  if (isLateShow) {
+    lateShowBtn.textContent = 'レイトショー割引（20%OFF）：ON';
+  } else {
+    lateShowBtn.textContent = 'レイトショー割引（20%OFF）：OFF';
   }
 
-  updateView(newIndex);
+  updateTicketView();
 });
 
-// 人数増減ボタンのイベント設定
-plusBtn.addEventListener('click', () => {
-  people++;
-  updateView(currentPlanIndex);
-});
-
-minusBtn.addEventListener('click', () => {
-  if (people > 1) {
-    people--;
-    updateView(currentPlanIndex);
+ticketPlus.addEventListener('click', () => {
+  if (ticketCount < 6) {
+    ticketCount++;
+    updateTicketView();
   }
 });
 
-// モーダル開閉のイベント設定
-openConfirmBtn.addEventListener('click', () => {
-  openConfirmModal();
-});
-
-closeModalIcon.addEventListener('click', () => {
-  closeConfirmModal();
-});
-
-backBtn.addEventListener('click', () => {
-  closeConfirmModal();
-});
-
-modalOverlay.addEventListener('click', () => {
-  closeConfirmModal();
+ticketMinus.addEventListener('click', () => {
+  if (ticketCount > 1) {
+    ticketCount--;
+    updateTicketView();
+  }
 });
