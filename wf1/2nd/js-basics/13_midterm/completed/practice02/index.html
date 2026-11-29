@@ -43,35 +43,70 @@
       </div>
     </section>
 
-    <!-- 課題10：商品プレビュー＆詳細モーダル（UI制御の関数化） -->
+    <!-- 課題10：カスタムツアー見積もり＆予約確認モーダル（総合） -->
     <section class="demo-box">
-      <h2>おすすめガジェット紹介（総合）</h2>
-      <div class="tab-group">
-        <button type="button" class="gadget-btn">ワイヤレスイヤホン</button>
-        <button type="button" class="gadget-btn">スマートウォッチ</button>
-        <button type="button" class="gadget-btn">モバイルバッテリー</button>
+      <h2>国内プレミアムツアー見積もり（総合）</h2>
+
+      <div class="step-section">
+        <div class="step-header">
+          <h3>STEP 1：ツアープランを選ぶ</h3>
+          <button type="button" id="random-plan-btn" class="random-btn">おまかせ（ランダム）</button>
+        </div>
+        <div class="plan-btn-group">
+          <button type="button" class="plan-btn">北海道グルメ旅</button>
+          <button type="button" class="plan-btn">京都・古都めぐり</button>
+          <button type="button" class="plan-btn">沖縄リゾート滞在</button>
+        </div>
       </div>
-      <div class="gadget-card">
-        <h3 id="gadget-title">商品名</h3>
-        <p id="gadget-price" class="price-text">0円</p>
-        <button type="button" id="open-detail-btn" class="sub-btn">詳細を見る</button>
+
+      <div class="plan-preview">
+        <img id="plan-image" class="plan-image" src="https://picsum.photos/id/1018/700/360" alt="プラン画像">
+        <div class="plan-detail">
+          <h3 id="plan-title">プラン名</h3>
+          <p class="unit-price-line">1名様あたり（税抜）：<span id="plan-unit-price">0</span>円</p>
+        </div>
       </div>
+
+      <div class="estimate-box">
+        <div class="people-control">
+          <h3>STEP 2：参加人数</h3>
+          <div class="counter-group">
+            <button type="button" id="minus-btn" class="counter-btn">−</button>
+            <span id="people-count" class="people-count">1</span><span>名</span>
+            <button type="button" id="plus-btn" class="counter-btn">＋</button>
+          </div>
+        </div>
+        <div class="total-display">
+          <span class="total-label">お支払い合計（税込10%）</span>
+          <strong class="total-amount"><span id="total-price">0</span>円</strong>
+        </div>
+      </div>
+
+      <button type="button" id="open-confirm-btn" class="action-btn confirm-btn">この内容で予約確認へ進む</button>
     </section>
   </div>
 
-  <!-- 課題10用：詳細モーダル -->
-  <div id="detail-modal" class="modal-container">
+  <!-- 課題10用：予約確認モーダル -->
+  <div id="confirm-modal" class="modal-container">
     <div id="modal-overlay" class="modal-overlay"></div>
     <div class="modal-window">
       <div class="modal-header">
-        <h3 id="modal-gadget-title">商品名</h3>
-        <button type="button" id="close-icon-btn" class="close-icon-btn">×</button>
+        <h3>ご予約内容の確認</h3>
+        <button type="button" id="close-modal-icon" class="close-icon-btn">×</button>
       </div>
       <div class="modal-body">
-        <p id="modal-gadget-desc">商品説明</p>
+        <p>以下の内容でお申し込みを受け付けます。よろしいですか？</p>
+        <dl class="summary-list">
+          <dt>選択プラン</dt>
+          <dd id="modal-plan-title">-</dd>
+          <dt>参加人数</dt>
+          <dd id="modal-people-count">-</dd>
+          <dt>合計金額（税込）</dt>
+          <dd id="modal-total-price" class="highlight-price">-</dd>
+        </dl>
       </div>
       <div class="modal-footer">
-        <button type="button" id="close-modal-btn" class="sub-btn">閉じる</button>
+        <button type="button" id="back-btn" class="sub-btn">戻って修正する</button>
       </div>
     </div>
   </div>

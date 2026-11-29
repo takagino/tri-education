@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07_課題：おすすめガジェット紹介</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>おすすめガジェット紹介</h1>
+      <p>気になるアイテムを選んで詳細を確認できます。</p>
+    </header>
+
+    <main class="demo-box">
+      <div class="tab-group">
+        <button type="button" class="gadget-btn">ワイヤレスイヤホン</button>
+        <button type="button" class="gadget-btn">スマートウォッチ</button>
+        <button type="button" class="gadget-btn">モバイルバッテリー</button>
+      </div>
+
+      <div class="gadget-card">
+        <h2 id="gadget-title">商品名</h2>
+        <p id="gadget-price" class="price-text">0円</p>
+        <button type="button" id="open-detail-btn" class="sub-btn">詳細を見る</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 詳細モーダル -->
+  <div id="detail-modal" class="modal-container">
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modal-gadget-title">商品名</h3>
+        <button type="button" id="close-icon-btn" class="close-icon-btn">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-gadget-desc">商品説明</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="close-modal-btn" class="sub-btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -80,73 +80,127 @@ itemBBtn.addEventListener('click', () => {
   discountResult.textContent = `割引後価格：${finalPrice}円`;
 });
 
-// 課題10：おすすめガジェット紹介＆詳細モーダル（総合）
-const gadgetBtns = document.querySelectorAll('.gadget-btn');
-const gadgetTitle = document.getElementById('gadget-title');
-const gadgetPrice = document.getElementById('gadget-price');
-const openDetailBtn = document.getElementById('open-detail-btn');
+// 課題10：カスタムツアー見積もり＆予約確認モーダル（総合）
+const planBtns = document.querySelectorAll('.plan-btn');
+const randomPlanBtn = document.getElementById('random-plan-btn');
+const planImage = document.getElementById('plan-image');
+const planTitle = document.getElementById('plan-title');
+const planUnitPrice = document.getElementById('plan-unit-price');
 
-const detailModal = document.getElementById('detail-modal');
+const minusBtn = document.getElementById('minus-btn');
+const plusBtn = document.getElementById('plus-btn');
+const peopleCount = document.getElementById('people-count');
+const totalPrice = document.getElementById('total-price');
+
+const openConfirmBtn = document.getElementById('open-confirm-btn');
+const confirmModal = document.getElementById('confirm-modal');
 const modalOverlay = document.getElementById('modal-overlay');
-const closeIconBtn = document.getElementById('close-icon-btn');
-const closeModalBtn = document.getElementById('close-modal-btn');
-const modalGadgetTitle = document.getElementById('modal-gadget-title');
-const modalGadgetDesc = document.getElementById('modal-gadget-desc');
+const closeModalIcon = document.getElementById('close-modal-icon');
+const backBtn = document.getElementById('back-btn');
 
-const gadgetTitles = ['ワイヤレスイヤホン', 'スマートウォッチ', 'モバイルバッテリー'];
-const gadgetPrices = ['12,800円', '24,500円', '4,980円'];
-const gadgetDescs = [
-  'ノイズキャンセリング機能を搭載し、最大24時間再生可能なコンパクトモデルです。',
-  '毎日の歩数や睡眠を自動で記録し、通知も手元で確認できる軽量モデルです。',
-  'スマートフォンを約3回フル充電できる大容量と急速充電に対応しています。'
+const modalPlanTitle = document.getElementById('modal-plan-title');
+const modalPeopleCount = document.getElementById('modal-people-count');
+const modalTotalPrice = document.getElementById('modal-total-price');
+
+const planTitles = [
+  '北海道グルメ満喫 3日間',
+  '京都・古都の歴史めぐり 3日間',
+  '沖縄美ら海リゾート滞在 4日間'
 ];
 
-let currentGadgetIndex = 0;
+const planImages = [
+  'https://picsum.photos/id/1018/700/360',
+  'https://picsum.photos/id/1043/700/360',
+  'https://picsum.photos/id/1015/700/360'
+];
 
-const showGadget = (index) => {
-  currentGadgetIndex = index;
-  gadgetTitle.textContent = gadgetTitles[index];
-  gadgetPrice.textContent = gadgetPrices[index];
+const planPrices = [35000, 28000, 42000];
 
-  for (let i = 0; i < gadgetBtns.length; i++) {
-    gadgetBtns[i].classList.remove('is-active');
+let currentPlanIndex = 0;
+let people = 1;
+
+const calcTotal = (unitPrice, count) => {
+  return Math.floor(unitPrice * count * 1.1);
+};
+
+const updateView = (index) => {
+  currentPlanIndex = index;
+
+  planImage.setAttribute('src', planImages[index]);
+  planTitle.textContent = planTitles[index];
+  planUnitPrice.textContent = planPrices[index];
+
+  for (let i = 0; i < planBtns.length; i++) {
+    planBtns[i].classList.remove('is-active');
   }
-  gadgetBtns[index].classList.add('is-active');
+  planBtns[index].classList.add('is-active');
+
+  peopleCount.textContent = people;
+  const total = calcTotal(planPrices[index], people);
+  totalPrice.textContent = total;
 };
 
-const openDetailModal = () => {
-  modalGadgetTitle.textContent = gadgetTitles[currentGadgetIndex];
-  modalGadgetDesc.textContent = gadgetDescs[currentGadgetIndex];
-  detailModal.classList.add('is-open');
+const openConfirmModal = () => {
+  const total = calcTotal(planPrices[currentPlanIndex], people);
+
+  modalPlanTitle.textContent = planTitles[currentPlanIndex];
+  modalPeopleCount.textContent = `${people}名様`;
+  modalTotalPrice.textContent = `${total}円（税込）`;
+
+  confirmModal.classList.add('is-open');
 };
 
-const closeDetailModal = () => {
-  detailModal.classList.remove('is-open');
+const closeConfirmModal = () => {
+  confirmModal.classList.remove('is-open');
 };
 
 // 初期表示
-showGadget(0);
+updateView(0);
 
-// 商品ボタンのイベント登録
-for (let i = 0; i < gadgetBtns.length; i++) {
-  gadgetBtns[i].addEventListener('click', () => {
-    showGadget(i);
+// プラン選択ボタンのイベント登録
+for (let i = 0; i < planBtns.length; i++) {
+  planBtns[i].addEventListener('click', () => {
+    updateView(i);
   });
 }
 
-// モーダル開閉のイベント登録
-openDetailBtn.addEventListener('click', () => {
-  openDetailModal();
+// おまかせ（ランダム）ボタンのイベント設定（連続重複防止付き）
+randomPlanBtn.addEventListener('click', () => {
+  let newIndex = Math.floor(Math.random() * planTitles.length);
+
+  while (newIndex === currentPlanIndex) {
+    newIndex = Math.floor(Math.random() * planTitles.length);
+  }
+
+  updateView(newIndex);
 });
 
-closeIconBtn.addEventListener('click', () => {
-  closeDetailModal();
+// 人数増減ボタンのイベント設定
+plusBtn.addEventListener('click', () => {
+  people++;
+  updateView(currentPlanIndex);
 });
 
-closeModalBtn.addEventListener('click', () => {
-  closeDetailModal();
+minusBtn.addEventListener('click', () => {
+  if (people > 1) {
+    people--;
+    updateView(currentPlanIndex);
+  }
+});
+
+// モーダル開閉のイベント設定
+openConfirmBtn.addEventListener('click', () => {
+  openConfirmModal();
+});
+
+closeModalIcon.addEventListener('click', () => {
+  closeConfirmModal();
+});
+
+backBtn.addEventListener('click', () => {
+  closeConfirmModal();
 });
 
 modalOverlay.addEventListener('click', () => {
-  closeDetailModal();
+  closeConfirmModal();
 });
