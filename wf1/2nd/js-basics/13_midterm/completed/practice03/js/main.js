@@ -323,3 +323,23 @@ backBtn.addEventListener('click', () => {
 modalOverlay.addEventListener('click', () => {
   closeConfirmModal();
 });
+
+
+// 見本保護：右クリックおよびソース閲覧・開発者ツール用ショートカット禁止
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+});
+
+document.addEventListener('keydown', (e) => {
+  const key = e.key.toUpperCase();
+  const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+  if (
+    e.key === 'F12' ||
+    (isCtrlOrCmd && e.shiftKey && ['I', 'J', 'C'].includes(key)) ||
+    (e.metaKey && e.altKey && ['I', 'J', 'C'].includes(key)) ||
+    (isCtrlOrCmd && (key === 'U' || key === 'S'))
+  ) {
+    e.preventDefault();
+  }
+});
