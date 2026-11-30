@@ -587,16 +587,53 @@ Google Fontsを使用する場合は、`<head>` 内に **`rel="preconnect"`**（
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 ```
 
-### 対策②：自分で `@font-face` を定義する場合
-フォーマットは最も圧縮率の高い **`.woff2`** を使用し、**`font-display: swap;`** を必ず追加します。
+### 対策②：自分で `@font-face` を定義する場合（セルフホスティング）
+Google Fonts に外部通信せず、自分のサーバーにフォントファイルを置いて読み込む方法です。フォーマットは最も圧縮率の高い **`.woff2`** を使用し、**`font-display: swap;`** を必ず追加します。
 
 ```scss
+// 通常（400）の定義
 @font-face {
   font-family: "MyWebFont";
-  src: url("../fonts/myfont.woff2") format("woff2");
+  src: url("../fonts/myfont-regular.woff2") format("woff2");
+  font-weight: 400; // normal と同じ
+  font-style: normal;
   font-display: swap; // 読み込み完了まで代替フォントを即座に表示する
 }
+
+// 太字（700 / bold）の定義：font-family名は同じにして、font-weight と src を変える！
+@font-face {
+  font-family: "MyWebFont";
+  src: url("../fonts/myfont-bold.woff2") format("woff2");
+  font-weight: 700; // bold と同じ（font-weight: bold; を指定した箇所に適用される）
+  font-style: normal;
+  font-display: swap;
+}
+
+// 使うときは同じ font-family を指定し、太字にしたい箇所に font-weight: bold;（または 700）を書く
+body {
+  font-family: "MyWebFont", sans-serif;
+}
+
+h1,
+strong {
+  font-weight: bold; // → 自動的に myfont-bold.woff2 が使われる
+}
 ```
+
+※ 太字用の `@font-face` を用意せずに `font-weight: bold;` を使うと、ブラウザが通常のフォントを無理やり太らせる（疑似ボールド）ため文字が潰れたり滲んだりします。使うウェイト分だけ `.woff2` を用意して `font-weight` を分けて定義しましょう。（※ バリアブルフォントを使う場合は `font-weight: 100 900;` のように範囲指定できます）
+
+#### Q. Google Fonts の `.ttf` を `.woff2` に変換して使うのは合法？
+**はい、合法です。** Google Fonts で公開されているフォントはすべてオープンソースライセンス（主に **SIL Open Font License 1.1**、一部 Apache 2.0 など）で提供されており、**商用利用・Webサイトへのセルフホスティング・`.woff2` への形式変換は許可されています。**
+
+ただし、以下の2点には注意しましょう：
+1. **ライセンスファイル（`OFL.txt` 等）の保持**：ダウンロードしたZIPに含まれる `OFL.txt`（著作権・ライセンス表記）を削除せず、フォントフォルダ内などに残しておきます（※フォント単体の販売は禁止）。念のため各フォントページの「License」タブも確認してください。
+2. **日本語フォントの容量に注意**：日本語フォント（`Noto Sans JP` など）は文字数が非常に多く、`.ttf` をそのまま `.woff2` に変換しても数MBと重くなります。**欧文フォント（数十KB）はこの手順でそのまま軽量化できますが、日本語フォントをセルフホスティングする場合は不要な文字を削る「サブセット化」が必須**です。
+
+#### 手順：Google Fonts から `.ttf` をダウンロードして `.woff2` に変換・読み込みする
+1. **フォントをダウンロードする**：[Google Fonts](https://fonts.google.com/) で使いたいフォントを選び、右上の「Get font」→「Download all」からZIPをダウンロード・解凍し、使いたいウェイト（例：`...-Regular.ttf`）を取り出す。
+2. **オンラインツールで `.woff2` に変換する**：[CloudConvert（TTF to WOFF2）](https://cloudconvert.com/ttf-to-woff2) などの変換サイトに `.ttf` ファイルをアップロードし、形式を **WOFF2** にして変換・ダウンロードする。
+   - ※ 日本語フォントをサブセット化したい場合は「サブセットフォントメーカー」等のツールや、[google-webfonts-helper](https://gwfh.mranftl.com/fonts)（最初から `.woff2` と `@font-face` 用CSSをセットで取得可能）も便利です。
+3. **プロジェクトに配置して `@font-face` で読み込む**：変換した `.woff2`（と `OFL.txt`）を `fonts/` フォルダに置き、上記の `@font-face` を記述したうえで `font-family: "MyWebFont", sans-serif;` を指定する。
 
 - **【より高度な対策】** [Self-HostなGoogle Fontsを使ってPageSpeedに怒られないようにする](https://tm23forest.com/contents/selfhosted-googlewebfonts-psi-okoraren)
 
