@@ -127,8 +127,7 @@ WCAG 2.2 では、スマートフォン操作やキーボード操作に関す�
 | --- | --- | --- |
 | **Chrome内蔵** | **Lighthouse（Accessibility）** | 自動検出できるアクセシビリティエラーを0〜100点で採点・指摘 |
 | **Chrome内蔵** | **Elements ＞ Accessibility タブ** | スクリーンリーダーが各要素を「何という名前・役割で認識しているか」を確認 |
-| **Chrome拡張機能** | **[axe DevTools](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd)** | 実務の現場で最も使われている詳細なアクセシビリティ自動診断ツール |
-| **Chrome拡張機能** | **[HeadingsMap](https://chromewebstore.google.com/detail/headingsmap/flbjommegcjonpdmenkdiocclhjacmbi?hl=ja)** | ページ内の `h1`〜`h6` 見出し構造（目次）に飛び級や抜けがないか一目で確認 |
+| **Chrome拡張機能** | **[WAVE Evaluation Tool](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh)** | ページ上にエラー・見出し階層（Structure）・コントラスト不足（Contrast）を視覚的に直接表示して診断 |
 
 ### 参考になる国内ガイドライン・ギャラリー
 - [ウェブアクセシビリティ導入ガイドブック｜デジタル庁](https://www.digital.go.jp/resources/introduction-to-web-accessibility-guidebook)
@@ -658,7 +657,7 @@ HTML標準タグだけでは表現できない「ハンバーガーメニュー�
 - [ ] **【動きへの配慮】** 派手なアニメーションに `@media (prefers-reduced-motion: reduce)` の配慮があるか？
 - [ ] **【キーボード操作】** マウスを使わずに **`Tab` と `Enter` だけで全機能が操作でき**、`:focus-visible` のフォーカス枠が固定ヘッダーに隠れずくっきり見えるか？
 - [ ] **【フォーム】** `<label for="...">` と `<input id="...">` が紐付き、`autocomplete` が設定されているか？
-- [ ] **【ツール診断】** Lighthouse（Accessibility）や axe DevTools で重大なエラーが `0件`（スコア95〜100点）になっているか？
+- [ ] **【ツール診断】** Lighthouse（Accessibility）や WAVE Evaluation Tool で重大なエラーが `0件`（スコア95〜100点）になっているか？
 
 ---
 
@@ -669,7 +668,7 @@ HTML標準タグだけでは表現できない「ハンバーガーメニュー�
 ### 実践の進め方
 1. **現状の計測とキーボード操作テスト（Before）：**
    - 自分のサイトを **マウスを使わず `Tab` キーだけで** 上から下まで操作してみる（ハンバーガーメニューやフォームが操作できるか？今どこにフォーカスがあるか見えるか？）。
-   - Chrome の **Lighthouse（Accessibility）** や **HeadingsMap / axe DevTools** でエラー箇所を確認する。
+   - Chrome の **Lighthouse（Accessibility）** や **WAVE Evaluation Tool** でエラー箇所・見出し構造・コントラストを確認する。
 2. **改善の実施：**
    - 「9. アクセシビリティ実装チェックリスト」に沿って、見出し構造・`<a>` と `<button>` の修正、`alt` / `aria-hidden="true"` の整備、`:focus-visible` と `scroll-margin-top` の追加、`prefers-reduced-motion` 対応、ハンバーガーメニューへの `aria-expanded` 付与などを実装する。
 3. **再計測（After）：**
