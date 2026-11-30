@@ -259,22 +259,22 @@ Chromeデベロッパー・ツールの **「Network（ネットワーク）」�
 
 | Lighthouse の警告項目（英語 / 日本語） | 原因（`starter` で起きていること） | 解決するステップ |
 | --- | --- | --- |
-| 🔺 **`Improve image delivery`**<br>（画像配信の改善 — `Est savings of 12,761 KiB`） | 3000px超の未圧縮PNG画像4枚（約12.6MB）とPNGロゴをそのまま配信している。 | **【Step 1（4-1）】**<br>画像の一括リサイズ＆**WebP変換**、ロゴの **SVG化** |
-| 🔺 **`Render-blocking requests`**<br>（レンダリングを妨げるリクエスト） | `<head>` 内の `<script src="./js/main.js">` に `defer` がなく、さらにCSS内で `@import` を使っている。 | **【Step 4 & Step 6（6-1 / 6-2）】**<br>・CSSの `@import` を削除し `<link>` 化（Step 4）<br>・`<script>` に **`defer`** を付与（Step 6） |
+| 🔺 **`Improve image delivery`**<br>（画像配信の改善 — `Est savings of 12,761 KiB`） | 3000px超の未圧縮PNG画像4枚（約12.6MB）とPNGロゴをそのまま配信している。 | **【Step 1-1 & 1-2（4-1）】**<br>画像の一括リサイズ＆**WebP変換**、ロゴの **SVG化** |
+| 🔺 **`Render-blocking requests`**<br>（レンダリングを妨げるリクエスト） | `<head>` 内の `<script src="./js/main.js">` に `defer` がなく、さらにCSS内で `@import` を使っている。 | **【Step 4 & Step 6-1（6-1 / 6-5）】**<br>・CSSの `@import` を削除し `<link>` 化（Step 4）<br>・`<script>` に **`defer`** を付与（Step 6-1） |
 | 🔺 **`Font display`**<br>（フォント表示） | Google FontsのURLに `&display=swap` がなく、フォント読込完了まで文字描画が待たされている。 | **【Step 4（5-3）】**<br>Google Fontsに **`&display=swap`** と **`preconnect`** を追加 |
-| 🔺 **`LCP request discovery`**<br>（LCPリクエストの検出） | ファーストビューのメイン画像（`.hero__img`）に誤って **`loading="lazy"`** が付いており、優先度指定もない。 | **【Step 5（6-3）】**<br>メイン画像の `loading="lazy"` を削除し、**`fetchpriority="high"`** を追加 |
-| 🔺 **`Network dependency tree`**<br>（ネットワーク依存関係ツリー） | `HTML` ➔ `style.css` ➔ `@import`（Google Fonts）➔ `フォントファイル` という直列の数珠つなぎ通信が発生している。 | **【Step 4（6-2）】**<br>`style.scss` から `@import` を消し、`<head>` の `<link>` で並列化 |
-| 🟧 **`Use efficient cache lifetimes`** / **`Document request latency`** | Googleマップ（外部サーバー）のリソースやローカルLive Serverの仕様による通知。 | **【Step 5（6-3）】**<br>Googleマップの `<iframe>` に **`loading="lazy"`** を追加して初期通信から除外（※本番サーバーのキャッシュは7-1参照） |
+| 🔺 **`LCP request discovery`**<br>（LCPリクエストの検出） | ファーストビューのメイン画像（`.hero__img`）に誤って **`loading="lazy"`** が付いており、優先度指定もない。 | **【Step 5（6-2）】**<br>メイン画像の `loading="lazy"` を削除し、**`fetchpriority="high"`** を追加 |
+| 🔺 **`Network dependency tree`**<br>（ネットワーク依存関係ツリー） | `HTML` ➔ `style.css` ➔ `@import`（Google Fonts）➔ `フォントファイル` という直列の数珠つなぎ通信が発生している。 | **【Step 4（6-1）】**<br>`style.scss` から `@import` を消し、`<head>` の `<link>` で並列化 |
+| 🟧 **`Use efficient cache lifetimes`** / **`Document request latency`** | Googleマップ（外部サーバー）のリソースやローカルLive Serverの仕様による通知。 | **【Step 5（6-2）】**<br>Googleマップの `<iframe>` に **`loading="lazy"`** を追加して初期通信から除外（※本番サーバーのキャッシュは7-1参照） |
 
 #### ② `DIAGNOSTICS`（診断）に表示される項目
 
 | Lighthouse の警告項目（英語 / 日本語） | 原因（`starter` で起きていること） | 解決するステップ |
 | --- | --- | --- |
-| 🔺 **`Reduce unused CSS`**<br>（使用していないCSSの削減 — `178 KiB`） | Google Fontsで不要な6ウェイト全てを読み込んでいるため未使用の `@font-face` CSSが余っている（＋初回に読み込まれるGoogleマップのCSS）。 | **【Step 4 & Step 5（4-3 / 6-3）】**<br>・フォントを **`wght@400;700` の2ウェイトのみ** に絞る（Step 4）<br>・Googleマップに **`loading="lazy"`** を付与（Step 5） |
+| 🔺 **`Reduce unused CSS`**<br>（使用していないCSSの削減 — `178 KiB`） | Google Fontsで不要な6ウェイト全てを読み込んでいるため未使用の `@font-face` CSSが余っている（＋初回に読み込まれるGoogleマップのCSS）。 | **【Step 4 & Step 5（4-3 / 6-2）】**<br>・フォントを **`wght@400;700` の2ウェイトのみ** に絞る（Step 4）<br>・Googleマップに **`loading="lazy"`** を付与（Step 5） |
 | 🔺 **`Minify CSS`**<br>（CSSの最小化 — `18 KiB`） | `style.css` が改行・コメント付きの `expanded` のまま読み込まれている。 | **【Step 2（4-4）】**<br>Live Sass Compilerで **`style.min.css`（`compressed`）** を出力して読み込む |
-| 🟧 **`Image elements do not have explicit width and height`**<br>（画像要素に明示的な `width` と `height` が指定されていない） | 5箇所の `<img>` すべてに `width` と `height` 属性がなく、CLS（レイアウトシフト）を起こしている。 | **【Step 3（5-1）】**<br>全 `<img>` に **`width` と `height` 属性**（整数値）を記述 |
-| 🟧 **`Avoid enormous network payloads`**<br>（巨大なネットワークペイロードの回避 — `14,221 KiB`） | 未圧縮PNG画像4枚（12.6MB）＋6ウェイト分の日本語フォントで総容量が約14MBになっている。 | **【Step 1 & Step 4（4-1 / 4-3）】**<br>画像のリサイズ＆**WebP化**（Step 1）とフォントのウェイト削減（Step 4） |
-| 🟧 **`Reduce JavaScript execution time`** / **`Minimize main-thread work`** / **`Avoid long main-thread tasks`** | `js/main.js` 内の重い初期化ループ（450msロック）と旧来の `scroll` イベント監視（＋初期読込時のGoogleマップJS）。 | **【Step 5 & Step 6（6-3 / 6-6）】**<br>・`main.js` を **`IntersectionObserver`** に変更（Step 6）<br>・Googleマップに **`loading="lazy"`** を付与（Step 5） |
+| 🟧 **`Image elements do not have explicit width and height`**<br>（画像要素に明示的な `width` と `height` が指定されていない） | 5箇所の `<img>` すべてに `width` と `height` 属性がなく、CLS（レイアウトシフト）を起こしている。 | **【Step 3-1（5-1）】**<br>全 `<img>` に **`width` と `height` 属性**（整数値）を記述 |
+| 🟧 **`Avoid enormous network payloads`**<br>（巨大なネットワークペイロードの回避 — `14,221 KiB`） | 未圧縮PNG画像4枚（12.6MB）＋6ウェイト分の日本語フォントで総容量が約14MBになっている。 | **【Step 1-1, 1-2 & Step 4（4-1 / 4-3）】**<br>画像のリサイズ＆**WebP化**（Step 1-1〜1-2）とフォントのウェイト削減（Step 4） |
+| 🟧 **`Reduce JavaScript execution time`** / **`Minimize main-thread work`** / **`Avoid long main-thread tasks`** | `js/main.js` 内の重い初期化ループ（450msロック）と旧来の `scroll` イベント監視（＋初期読込時のGoogleマップJS）。 | **【Step 5 & Step 6-2（6-2 / 6-6）】**<br>・`main.js` を **`IntersectionObserver`** に変更（Step 6-2）<br>・Googleマップに **`loading="lazy"`** を付与（Step 5） |
 
 #### ③ `PASSED AUDITS`（合格している監査項目 — 自分のブログや進級展作品で警告が出たときの対策）
 
@@ -291,7 +291,7 @@ Chromeデベロッパー・ツールの **「Network（ネットワーク）」�
 | 🟢 **`Modern HTTP`**<br>（最新のHTTP：HTTP/2・HTTP/3） | サーバーが多重化通信に対応した **HTTP/2 または HTTP/3** でファイルを配信しているか。 | GitHub Pages / Cloudflare / モダンなレンタルサーバーを利用していれば自動で合格になる（**7-1参照**）。 |
 | 🟢 **`Optimize viewport for mobile`**<br>（モバイル向けビューポートの最適化） | `<meta name="viewport" content="width=device-width, initial-scale=1.0">` が設定されており、タップ遅延が解消されているか。 | `<head>` 内に適切な `viewport` メタタグを記述する（前回講義 **05の3-2参照**）。 |
 | 🟢 **`Minify JavaScript`**<br>（JavaScriptの最小化） | JavaScriptファイルの空白・改行・コメントが圧縮（Minify）されているか。 | 外部ライブラリは `.min.js` 版を読み込み、自作の大きなJSファイルはビルドツールやMinifierで圧縮する（**4-4参照**）。 |
-| 🟢 **`Reduce unused JavaScript`**<br>（使用していないJavaScriptの削減） | 読み込んでいるのにそのページで一切実行されていないJSコード（赤色領域）が多くないか。 | 使っていないアニメーションライブラリ・SNSウィジェット・不要なWordPressプラグインを削除するか、YouTube埋め込みをファサード化する（**4-4 / 6-5参照**）。 |
+| 🟢 **`Reduce unused JavaScript`**<br>（使用していないJavaScriptの削減） | 読み込んでいるのにそのページで一切実行されていないJSコード（赤色領域）が多くないか。 | 使っていないアニメーションライブラリ・SNSウィジェット・不要なWordPressプラグインを削除するか、YouTube埋め込みをファサード化する（**4-4 / 6-4参照**）。 |
 | ⚪️ **`User Timing marks and measures`**<br>（User Timingのマークと計測） | 開発者が `performance.mark()` 等で独自計測した区間データの表示欄（情報表示のみ・スコアへの影響なし）。 | 特に対策不要（大規模アプリ開発で独自計測を行う際に使用する項目）。 |
 | ⚪️ **`Avoid non-composited animations`**<br>（非合成アニメーションの回避） | CSSアニメーションがGPU合成（コンポジット）されず、`top`, `left`, `width`, `height` 等で毎フレーム再レイアウト・再ペイントを起こしていないか。 | アニメーションさせるプロパティを **`transform`** と **`opacity`** に変更する（**2-4 / 6-6参照**）。 |
 | 🟢 **`Page didn't prevent back/forward cache restoration`**<br>（bfcacheの復元を妨げていない） | ブラウザの「戻る・進む」ボタンを押した際、ページを一瞬で復元する **bfcache（バックフォワードキャッシュ）** が有効に機能しているか。 | JSで非推奨の `window.addEventListener("unload", ...)` を使わないようにする（これを書くとbfcacheが無効化されて「戻る」が遅くなる）。 |
@@ -370,23 +370,27 @@ Webページの総データ容量のうち、**約70%〜85%を占めているの
 
 ---
 
-## 🛠 ハンズオン Step 1：画像をリサイズ＆WebP・SVG化しよう！
+## 🛠 ハンズオン Step 1-1：画像を適切なサイズにリサイズ＆WebP変換しよう
 
-`performance/starter/images/` に入っている合計 **12.6MB** の巨大PNG画像を、「① 一括リサイズ ➔ ② WebP一括変換」の2ステップで最適化しましょう。
+`performance/starter/images/` に入っている合計 **12.6MB** の巨大PNG画像を、「① 一括リサイズ ➔ ② WebP一括変換」の2ステップで軽量なデータに作り直します。
 
-1. **① 画像を一括リサイズする：**
+1. **画像を一括リサイズする：**
    - **[サルワカ道具箱：画像を一括リサイズ](https://saruwakakun.com/tools/image-resize/)** をブラウザで開く。
    - **メインビジュアル**：「画像の最大幅」に **`1200`** を入力し、`starter/images/pic_hero.png`（3000×1600 / 3.5MB）をドロップして「リサイズする」を押し、ダウンロードする。
    - **展示カード画像3枚**：「画像をクリア」を押した後、「画像の最大幅」に **`600`** を入力し、`pic_exhibit01.png` 〜 `03.png`（2400×1680 / 各約3MB）の3枚をまとめてドロップして「リサイズする」を押し、「すべてダウンロード（ZIP）」で保存・解凍する。
-2. **② リサイズした4枚をWebPに一括変換する：**
+2. **リサイズした4枚をWebPに一括変換する：**
    - **[サルワカ道具箱：WebP一括変換](https://saruwakakun.com/tools/png-jpeg-to-webp/)** をブラウザで開く。
-   - ①でリサイズした4枚のPNG画像（`pic_hero.png`, `pic_exhibit01.png` 〜 `03.png`）を一度にまとめてドロップする。
+   - 1でリサイズした4枚のPNG画像（`pic_hero.png`, `pic_exhibit01.png` 〜 `03.png`）を一度にまとめてドロップする。
    - 「すべてダウンロード（ZIP）」を押して解凍し、出来上がった4枚のWebP画像（**`pic_hero.webp`**, **`pic_exhibit01.webp` 〜 `03.webp`**）を `starter/images/` フォルダに入れる。
-3. **③ HTMLの画像パスを書き換える（`starter/index.html`）：**
-   - ヘッダーのロゴ画像 `./images/logo.png` を、すでにフォルダ内に入っているSVGファイル **`./images/logo.svg`** に書き換える。
-   - メインビジュアルと展示カード3枚の `src` を、それぞれ `.png` から **`.webp`** に書き換えて保存する。
-4. **Networkタブで確認：**
-   - スーパーリロード（`Cmd + Shift + R`）してNetworkタブの下部を見てみよう。**12.6 MB あった通信量が一気に数十KB（99%以上削減！）** に激減しているはずです！
+
+---
+
+## 🛠 ハンズオン Step 1-2：HTMLの画像パスをWebP・SVGに書き換えて通信量を確認しよう（`starter/index.html`）
+
+1. ヘッダーのロゴ画像 `./images/logo.png` を、すでにフォルダ内に入っているSVGファイル **`./images/logo.svg`** に書き換える。
+2. メインビジュアルと展示カード3枚の `src` を、それぞれ `.png` から Step 1-1 で作成した **`.webp`** に書き換えて保存する。
+3. **Networkタブで確認：**
+   - シークレットウィンドウでスーパーリロード（`Cmd + Shift + R`）し、Networkタブの下部を見てみよう。**12.6 MB あった通信量が一気に数十KB（99%以上削減！）** に激減しているはずです！
 
 ---
 
@@ -536,6 +540,15 @@ Live Sass Compiler の設定（`settings.json`）に **`compressed`（`.min.css`
 
 ---
 
+## 🛠 ハンズオン Step 3-1：すべての `<img>` に `width` と `height` を追加しよう（`starter/index.html`）
+
+1. `performance/starter/index.html` を開き、5箇所の `<img>` タグすべてに `width` と `height` 属性を追加して保存する。
+   - ヘッダーのロゴ（`logo.svg`）：**`width="180" height="32"`**
+   - メインビジュアル（`pic_hero.webp`）：**`width="1200" height="640"`**
+   - 展示カード画像3枚（`pic_exhibit01.webp` 〜 `03.webp`）：**`width="600" height="420"`**
+
+---
+
 ## 5-2. 動画やマップ（`<iframe>`）やカード画像の枠を `aspect-ratio` で確保する
 
 GoogleマップやYouTubeの埋め込み `<iframe>`、あるいはCMS（WordPress等）でユーザーが様々なサイズの画像を投稿するサムネイル枠では、CSSの **`aspect-ratio` プロパティ** を使ってあらかじめ比率を固定します。
@@ -566,6 +579,26 @@ GoogleマップやYouTubeの埋め込み `<iframe>`、あるいはCMS（WordPres
   }
 }
 ```
+
+---
+
+## 🛠 ハンズオン Step 3-2：Googleマップの枠を `aspect-ratio` で事前確保しよう（`starter/sass/style.scss`）
+
+1. `performance/starter/sass/style.scss` の下部にある `.access` 内の `&__map` を以下のように修正して保存する。
+   ```scss
+   &__map {
+     width: 100%;
+     aspect-ratio: 16 / 9; // ← 追加！
+     border-radius: rem(12);
+     overflow: hidden;
+     border: 1px solid $color-border;
+
+     iframe {
+       width: 100%;
+       height: 100%; // ← rem(320) から 100% に変更！
+     }
+   }
+   ```
 
 ---
 
@@ -639,64 +672,13 @@ strong {
 
 ---
 
-## 🛠 ハンズオン Step 3：`width` / `height` と `aspect-ratio` で CLS（ガタつき）をゼロにしよう！
-
-1. `performance/starter/index.html` を開き、5箇所の `<img>` タグすべてに `width` と `height` 属性を追加する。
-   - ヘッダーのロゴ（`logo.svg`）：**`width="180" height="32"`**
-   - メインビジュアル（`pic_hero.webp`）：**`width="1200" height="640"`**
-   - 展示カード画像3枚（`pic_exhibit01.webp` 〜 `03.webp`）：**`width="600" height="420"`**
-2. `performance/starter/sass/style.scss` の下部にある `.access` 内の `&__map` を以下のように修正する。
-   ```scss
-   &__map {
-     width: 100%;
-     aspect-ratio: 16 / 9; // ← 追加！
-     border-radius: rem(12);
-     overflow: hidden;
-     border: 1px solid $color-border;
-
-     iframe {
-       width: 100%;
-       height: 100%; // ← rem(320) から 100% に変更！
-     }
-   }
-   ```
-
----
-
 # 6. レンダリング遅延とメインスレッド負荷をなくす（LCP / INP / TBT 改善）
 
 ブラウザがHTMLを上から順番に読み込んで画面を描画する際、重いJavaScriptや画面外の画像が邪魔をして描画が止まってしまう現象（レンダリングブロック）や、操作時のカクつき（INP悪化）を解消します。
 
 ---
 
-## 6-1. JavaScriptの読み込みを最適化する（`defer` / `type="module"`）
-
-デフォルトの `<script src="main.js"></script>` は、ブラウザがその行に到達した瞬間、**HTMLの解析と画面の描画を完全にストップ（フリーズ）** させ、JSファイルのダウンロードと実行が終わるまで待ち続けます。これがファーストビューの表示を遅らせる最大の原因です。
-
-**対策：`<head>` 内に書く `<script>` タグには、必ず `defer` 属性（または `type="module"`）を付ける。**
-
-```html
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMINA EXHIBITION 2026</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
-  <link rel="stylesheet" href="./css/style.css">
-  <!-- ⭕️ defer を付けることで、HTMLの描画を一切止めずに裏で読み込み、HTML解析完了後に実行される！ -->
-  <script src="./js/main.js" defer></script>
-</head>
-```
-
-| 記述方法 | HTML解析（画面描画）への影響 | 実行されるタイミング | 主な用途 |
-| --- | --- | --- | --- |
-| `<script src="...">`<br>（属性なし） | ❌ **HTML解析を一時停止してブロックする** | ダウンロード完了直後 | **原則非推奨**（昔の書き方） |
-| **`<script src="..." defer>`** | ⭕️ **止めない**（裏で並行ダウンロード） | **HTMLの解析がすべて完了した直後**（記述順を保証） | **◎ 通常のJSファイルの標準** |
-| **`<script type="module" src="...">`** | ⭕️ **止めない**（自動的に `defer` と同じ挙動になる） | **HTMLの解析がすべて完了した直後** | **◎ モダンJS（ES Modules）の標準** |
-| `<script src="..." async>` | △ ダウンロード中は止めないが、完了した瞬間にHTML解析を割り込み停止して実行する | ダウンロードが終わった順（順序保証なし） | Google Analytics等の独立した外部計測タグのみ |
-
----
-
-## 6-2. CSSの読み込み位置と `@import` の禁止
+## 6-1. CSSの読み込み位置と `@import` の禁止
 
 CSSの読み込みが遅れると、スタイルが当たっていないHTMLが一瞬表示されたり（FOUC）、CSSOMの構築待ちによってファーストビューの描画が止まります。
 
@@ -729,7 +711,7 @@ CSSの読み込みが遅れると、スタイルが当たっていないHTMLが�
 
 ---
 
-## 6-3. 画像の読み込み優先度を制御する（`loading="lazy"` と `fetchpriority="high"`）
+## 6-2. 画像の読み込み優先度を制御する（`loading="lazy"` と `fetchpriority="high"`）
 
 ページを開いた瞬間に、画面のはるか下（フッター付近など）にある何十枚もの画像を同時に読み込もうとすると、通信帯域が奪われ、一番最初に見せたいメインビジュアル（LCP）の表示が遅くなります。
 
@@ -789,7 +771,7 @@ CSSの読み込みが遅れると、スタイルが当たっていないHTMLが�
 
 ---
 
-## 6-4. メインビジュアルをCSSの `background-image` にする罠と `rel="preload"`
+## 6-3. メインビジュアルをCSSの `background-image` にする罠と `rel="preload"`
 
 進級展の作品などで、ファーストビューの大きなメインビジュアルの上に文字を重ねたいとき、CSSの **`background-image: url(...)`** を使って実装していませんか？
 
@@ -831,7 +813,7 @@ HTML内に `<img fetchpriority="high">` として記述しておけば、ブラ�
 
 ---
 
-## 6-5. YouTube・SNS埋め込みの重さを解消する「ファサード（Facade）パターン」
+## 6-4. YouTube・SNS埋め込みの重さを解消する「ファサード（Facade）パターン」
 
 ページ内にYouTube動画やInstagram・X（旧Twitter）の埋め込みコードをそのまま2〜3個貼り付けると、たとえユーザーが再生ボタンを押さなくても、裏側で **数MBにおよぶ大量の外部JavaScriptプレイヤーが強制的に読み込まれ、TBT（ブロッキング時間）が悪化してスコアが30〜40点急落** します。
 
@@ -850,6 +832,40 @@ GoogleのChrome開発チームも推奨している軽量Webコンポーネン�
 <!-- 使い方：videoid にYouTubeのIDを指定するだけ！クリックされるまで重いJSを一切読み込まない -->
 <lite-youtube videoid="ここにYouTubeのID" playlabel="紹介動画を再生"></lite-youtube>
 ```
+
+---
+
+## 6-5. JavaScriptの読み込みを最適化する（`defer` / `type="module"`）
+
+デフォルトの `<script src="main.js"></script>` は、ブラウザがその行に到達した瞬間、**HTMLの解析と画面の描画を完全にストップ（フリーズ）** させ、JSファイルのダウンロードと実行が終わるまで待ち続けます。これがファーストビューの表示を遅らせる最大の原因です。
+
+**対策：`<head>` 内に書く `<script>` タグには、必ず `defer` 属性（または `type="module"`）を付ける。**
+
+```html
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINA EXHIBITION 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- ⭕️ defer を付けることで、HTMLの描画を一切止めずに裏で読み込み、HTML解析完了後に実行される！ -->
+  <script src="./js/main.js" defer></script>
+</head>
+```
+
+| 記述方法 | HTML解析（画面描画）への影響 | 実行されるタイミング | 主な用途 |
+| --- | --- | --- | --- |
+| `<script src="...">`<br>（属性なし） | ❌ **HTML解析を一時停止してブロックする** | ダウンロード完了直後 | **原則非推奨**（昔の書き方） |
+| **`<script src="..." defer>`** | ⭕️ **止めない**（裏で並行ダウンロード） | **HTMLの解析がすべて完了した直後**（記述順を保証） | **◎ 通常のJSファイルの標準** |
+| **`<script type="module" src="...">`** | ⭕️ **止めない**（自動的に `defer` と同じ挙動になる） | **HTMLの解析がすべて完了した直後** | **◎ モダンJS（ES Modules）の標準** |
+| `<script src="..." async>` | △ ダウンロード中は止めないが、完了した瞬間にHTML解析を割り込み停止して実行する | ダウンロードが終わった順（順序保証なし） | Google Analytics等の独立した外部計測タグのみ |
+
+---
+
+## 🛠 ハンズオン Step 6-1：`<script>` に `defer` を追加しよう（`starter/index.html`）
+
+1. `performance/starter/index.html` を開き、`<head>` 内にある `<script src="./js/main.js"></script>` を **`<script src="./js/main.js" defer></script>`** に変更して保存する。
+2. これにより、HTMLの解析・描画をブロックせずに裏でJavaScriptを読み込めるようになります。
 
 ---
 
@@ -907,15 +923,13 @@ document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
 
 ---
 
-## 🛠 ハンズオン Step 6：JavaScriptの `defer` 化とスクロール演出の軽量化（最終計測！）
+## 🛠 ハンズオン Step 6-2：スクロール演出を軽量化（`IntersectionObserver` & GPU合成）して最終計測しよう！
 
-いよいよ最後の仕上げです！TBT（合計ブロッキング時間）を `0ms` に改善しましょう。
+いよいよ最後の仕上げです！メインスレッドの負荷をなくし、TBT（合計ブロッキング時間）を `0ms` に改善しましょう。
 
-1. **`<script>` に `defer` を追加（`starter/index.html`）：**
-   - `<head>` 内の `<script src="./js/main.js"></script>` を **`<script src="./js/main.js" defer></script>`** に変更する。
-2. **`IntersectionObserver` に切り替え（`starter/js/main.js`）：**
+1. **`IntersectionObserver` に切り替え（`starter/js/main.js`）：**
    - `starter/js/main.js` を開き、前半の「❌ 改善前のコード」を削除し、後半の **「⭕️ 改善後のコード（`IntersectionObserver`）」のコメント（`/*` と `*/`）を外して保存** する。
-3. **アニメーションをGPU合成に切り替え（`starter/sass/style.scss`）：**
+2. **アニメーションをGPU合成に切り替え（`starter/sass/style.scss`）：**
    - `.fade-in` のスタイルを、`top: 24px` から **`transform: translateY(24px)`** に書き換えて保存する。
    ```scss
    .fade-in {
@@ -929,13 +943,13 @@ document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
      }
    }
    ```
-4. **🎉 最終計測（After計測）：**
+3. **🎉 最終計測（After計測）：**
    - シークレットウィンドウの **Lighthouse** で再度「ページ読み込みを分析」を実行しよう！
    - `LCP`, `TBT`, `CLS` の数値が大きく改善され、パフォーマンススコアが **90〜100点（緑色の合格ライン）** に到達したことを確認してください！
 
 ### 💡 改善後も残るLighthouseの項目について（気にしなくてOKな項目と発展対策）
 
-Step 6 まで完了しても、Lighthouseの `INSIGHTS` 欄にいくつか項目が残ることがあります。**スコアが90点以上（緑）になっていれば実務上まったく問題ありません** が、「なぜ残っているのか」を把握しておきましょう。
+Step 6-2 まで完了しても、Lighthouseの `INSIGHTS` 欄にいくつか項目が残ることがあります。**スコアが90点以上（緑）になっていれば実務上まったく問題ありません** が、「なぜ残っているのか」を把握しておきましょう。
 
 #### ① 構造上・ローカル環境上「気にしなくてOK」な項目
 
