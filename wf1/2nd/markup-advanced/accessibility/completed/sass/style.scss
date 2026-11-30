@@ -2,7 +2,7 @@
 @use "sass:map";
 
 // --- Variables ---
-// [Step 3] すべての文字色・アクセント色のコントラスト比を 4.5:1 以上（AA準拠）に設定
+// [Step 3-1] すべての文字色・アクセント色のコントラスト比を 4.5:1 以上（AA準拠）に設定
 $color-text: #334155;
 $color-muted: #475569;
 $color-base: #f8fafc;
@@ -41,7 +41,7 @@ $breakpoints: (
 // =================================================================
 //  Base & Focus
 // =================================================================
-// [Step 4] WCAG 2.2: 固定ヘッダーの下にフォーカスやアンカーが隠れないようにする
+// [Step 4-1] WCAG 2.2: 固定ヘッダーの下にフォーカスやアンカーが隠れないようにする
 html {
   scroll-padding-top: rem(96);
 }
@@ -69,13 +69,13 @@ img {
   vertical-align: middle;
 }
 
-// [Step 4] キーボード操作時のみ（:focus-visible）視認性の高いフォーカスリングを表示
+// [Step 4-1] キーボード操作時のみ（:focus-visible）視認性の高いフォーカスリングを表示
 :focus-visible {
   outline: 3px solid $color-main;
   outline-offset: 2px;
 }
 
-// [Step 2] スクリーンリーダー専用テキスト（視覚的には隠す）
+// [Step 2-2] スクリーンリーダー専用テキスト（視覚的には隠す）
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -88,7 +88,7 @@ img {
   border: 0;
 }
 
-// [Step 4] スキップリンク（Tabフォーカス時のみ画面左上に表示）
+// [Step 4-2] スキップリンク（Tabフォーカス時のみ画面左上に表示）
 .skip-link {
   position: fixed;
   top: rem(16);
@@ -270,7 +270,7 @@ img {
     transform: translateY(-4px);
   }
 
-  // [Step 3] OSで「動きを減らす」設定がオンの場合はアニメーションを無効化
+  // [Step 3-2] OSで「動きを減らす」設定がオンの場合はアニメーションを無効化
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
@@ -390,7 +390,7 @@ img {
     overflow: hidden;
   }
 
-  // [Step 6] <summary> のデフォルトスタイル
+  // [Step 6-1] <summary> のデフォルトスタイル
   &__question {
     padding: rem(18) rem(24);
     color: $color-dark;

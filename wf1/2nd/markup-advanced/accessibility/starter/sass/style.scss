@@ -2,7 +2,7 @@
 @use "sass:map";
 
 // --- Variables ---
-// ❌ TODO [Step 3]: 文字色が薄すぎてコントラスト比（4.5:1）を満たしていません！
+// ❌ TODO [Step 3-1]: 文字色が薄すぎてコントラスト比（4.5:1）を満たしていません！
 // $color-text を #334155 に、$color-muted を #475569 に濃くして視認性を確保しよう！
 $color-text: #94a3b8;
 $color-muted: #cbd5e1;
@@ -10,7 +10,7 @@ $color-base: #f8fafc;
 $color-white: #ffffff;
 $color-main: #0f766e;
 $color-dark: #0f172a;
-// ❌ TODO [Step 3]: 薄いピンク寄りのアクセントは白文字・白背景とのコントラスト不足！ #b45309 等に濃くしよう
+// ❌ TODO [Step 3-1]: 薄いピンク寄りのアクセントは白文字・白背景とのコントラスト不足！ #b45309 等に濃くしよう
 $color-accent: #f59e0b;
 $color-border: #cbd5e1;
 
@@ -43,7 +43,7 @@ $breakpoints: (
 // =================================================================
 //  Base & Focus
 // =================================================================
-// TODO [Step 4]: 固定ヘッダーの下にフォーカスやアンカーが隠れないよう、html に scroll-padding-top、
+// TODO [Step 4-1]: 固定ヘッダーの下にフォーカスやアンカーが隠れないよう、html に scroll-padding-top、
 // フォーカス可能要素に scroll-margin-top を設定しよう！
 
 body {
@@ -60,15 +60,15 @@ img {
   vertical-align: middle;
 }
 
-// ❌ TODO [Step 4]: outline: none; のせいでキーボード操作時にフォーカスが一切見えません！
+// ❌ TODO [Step 4-1]: outline: none; のせいでキーボード操作時にフォーカスが一切見えません！
 // これを削除し、:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; } に書き換えよう！
 *:focus {
   outline: none;
 }
 
-// TODO [Step 2]: .visually-hidden クラスをここに追加しよう
+// TODO [Step 2-2]: .visually-hidden クラスをここに追加しよう
 
-// TODO [Step 4]: .skip-link のスタイルをここに追加しよう
+// TODO [Step 4-2]: .skip-link のスタイルをここに追加しよう
 
 // =================================================================
 //  Header & Hamburger
@@ -226,7 +226,7 @@ img {
   border-radius: rem(12);
   background-color: $color-white;
 
-  // TODO [Step 3]: @media (prefers-reduced-motion: reduce) で動きを抑制する配慮を追加しよう
+  // TODO [Step 3-2]: @media (prefers-reduced-motion: reduce) で動きを抑制する配慮を追加しよう
   transition: transform 0.3s ease;
 
   &:hover {

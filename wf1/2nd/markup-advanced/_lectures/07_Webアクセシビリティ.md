@@ -158,7 +158,37 @@ WCAG 2.2 では、スマートフォン操作やキーボード操作に関す�
 2. **キーボード操作で確認：** マウスに触れず **`Tab` キーだけ** で操作してみよう。今どこにフォーカスがあるか見えない・ハンバーガーボタンやFAQが押せないことを確認しよう。
 3. **Lighthouse（Accessibility）で計測：**
    - 検証ツールの「Lighthouse」タブで、カテゴリを **「ユーザー補助（Accessibility）」** にして分析を実行する。
-   - 👉 `lang` 属性なし・`alt` なし・コントラスト比不足・`<label>` なし等の警告が出ていることを確認しよう！
+   - 👉 下部に表示される赤い警告項目を、以下の対応早見表と照らし合わせてみよう！
+
+### 📋 Lighthouse の警告項目とハンズオン解決策の対応早見表
+
+| Lighthouse の警告項目（英語 / 日本語） | 原因（`starter` で起きていること） | 解決するステップ |
+| --- | --- | --- |
+| 🔺 **`Image elements do not have [alt] attributes`**<br>（画像要素に `[alt]` 属性が指定されていません） | メイン画像（`pic_hero.webp`）やロゴ画像に `alt` 属性がない。 | **【Step 2（4-1）】**<br>すべての `<img>` に適切な `alt`（装飾なら `alt=""`）を指定する |
+| 🔺 **`<frame> or <iframe> elements do not have a title`**<br>（`<frame>` または `<iframe>` 要素に `title` がありません） | Googleマップの `<iframe>` に `title` 属性がない。 | **【Step 2（4-3）】**<br>`<iframe>` に中身を説明する `title` 属性を追加する |
+| 🔺 **`Links do not have a discernible name`**<br>（リンクに識別可能な名前がありません） | ヘッダーのロゴリンク（`<a href="./index.html"><img ...></a>`）の中の画像に `alt` がないため、リンク先が読み上げられない。 | **【Step 2（4-1）】**<br>ロゴ画像に `alt="MORI LIBRARY ホームへ"` を指定する |
+| 🔺 **`Background and foreground colors do not have a sufficient contrast ratio.`**<br>（背景色と前景色に十分なコントラスト比がありません） | 本文やタグ・キャプションの文字色が薄すぎて、背景とのコントラスト比（4.5:1）を満たしていない。 | **【Step 3（5-1）】**<br>`$color-text` / `$color-muted` / `$color-accent` を十分な濃さの色に変更する |
+| 🔺 **`<html> element does not have a [lang] attribute`**<br>（`<html>` 要素に `[lang]` 属性がありません） | `<html>` タグに `lang="ja"` が指定されていない。 | **【Step 1（3-1）】**<br>`<html lang="ja">` を設定する |
+| 🔺 **`Heading elements are not in a sequentially-descending order`**<br>（見出し要素が順番に降順になっていません） | `<h1>`（ロゴ）の次に、`<h2>` を飛ばして `<h3>` が使われている。 | **【Step 1（3-2）】**<br>Heroセクションの見出しを `<h2>` に修正する |
+| 🔺 **`Document does not have a main landmark.`**<br>（ドキュメントにメインランドマークがありません） | メインコンテンツ領域が `<main>` ではなく `<div class="main">` になっている。 | **【Step 1（3-3）】**<br>`<main class="main">` に変更する |
+
+<aside>
+💡
+
+**自動チェックツールだけでは見抜けない問題もある！**
+上記の7項目を直すだけでもLighthouseの点数は大きく上がりますが、**「`*:focus { outline: none; }` でフォーカスが見えない」「`<div>` ボタンがTabで押せない」「`placeholder` だけで `<label>` がない」** といった問題は、Lighthouseだけでは完全に見抜けません。必ず **キーボード操作テスト（Step 4〜6）** や **WAVE Evaluation Tool** とセットで確認しましょう！
+
+</aside>
+
+---
+
+## 2-4. 先に知っておこう：`aria-○○`（WAI-ARIA）とは？
+
+この先のハンズオンやコード例では、HTMLタグに **`aria-label`** や **`aria-hidden="true"`**、**`aria-describedby`** のような **`aria-` で始まる属性** がたびたび登場します。
+
+- **WAI-ARIA（ウェイ・アリア）** とは、**スクリーンリーダー（音声読み上げソフト）に「要素の名前・役割・状態」を補足で伝えるための専用属性** です。
+- **画面の見た目やレイアウトには一切影響しません**（あくまで支援技術向けの「補足メモ」です）。
+- 詳しいルールやベストプラクティスは **第8章** でじっくり解説するので、まずは「読み上げソフトに情報を伝えるための属性」と捉えて進めましょう。
 
 ---
 
@@ -198,6 +228,14 @@ WCAG 2.2 では、スマートフォン操作やキーボード操作に関す�
 
 ---
 
+## 🛠 ハンズオン Step 1-1：基本のHTML構造を整えよう（`starter/index.html`）
+
+1. `<html>` に **`lang="ja"`** を追加し、`<title>` を **`MORI LIBRARY | 森の図書館・コミュニティスペース`** に変更する。
+2. `<div class="main">`（と対応する閉じ `</div>`）を、ランドマーク要素の **`<main class="main">`** に変更する。
+3. Heroセクション内の `<h3>だれでも心地よく過ごせる...</h3>` を、見出し階層を飛ばさない **`<h2>`** に変更する。
+
+---
+
 ## 3-4. 「リンク（`<a>`）」と「ボタン（`<button>`）」を正しく使い分ける
 
 見た目が同じボタンデザインであっても、HTMLの役割によってタグを厳密に使い分けます。
@@ -218,12 +256,10 @@ WCAG 2.2 では、スマートフォン操作やキーボード操作に関す�
 
 ---
 
-## 🛠 ハンズオン Step 1：正しいHTML構造に修正しよう（`starter/index.html`）
+## 🛠 ハンズオン Step 1-2：ボタンを `<button>` に変更しよう（`starter/index.html`）
 
-1. `<html>` に **`lang="ja"`** を追加し、`<title>` を **`MORI LIBRARY | 森の図書館・コミュニティスペース`** に変更する。
-2. `<div class="main">`（と対応する閉じ `</div>`）を、ランドマーク要素の **`<main class="main">`** に変更する。
-3. Heroセクション内の `<h3>だれでも心地よく過ごせる...</h3>` を、見出し階層を飛ばさない **`<h2>`** に変更する。
-4. ヘッダーの `<div class="hamburger" id="js-hamburger">` を **`<button type="button" class="hamburger" id="js-hamburger">`** に変更する。
+1. ヘッダーの `<div class="hamburger" id="js-hamburger">` を **`<button type="button" class="hamburger" id="js-hamburger">`** に変更する（閉じタグも `</button>` に変更）。
+2. これにより、キーボードの `Tab` キーでハンバーガーボタンにフォーカスを当て、`Enter` / `Space` キーで押せる土台が整います（※ `aria-expanded` などの状態属性は Step 6-2 で追加します）。
 
 ---
 
@@ -243,7 +279,7 @@ WCAG 2.2 では、スマートフォン操作やキーボード操作に関す�
 
 ---
 
-## 4-2. SVGアイコンのアクセシビリティ（2026年必須！）
+## 4-2. SVGアイコンのアクセシビリティ
 
 ロゴやハンバーガーアイコン、矢印アイコンなどに `<svg>` をインラインで書く機会が増えていますが、**何も指定せずに `<svg>` を置くと、スクリーンリーダーが謎の図形や空のグループとして読み上げてしまう** ことがあります。
 
@@ -266,6 +302,17 @@ WCAG 2.2 では、スマートフォン操作やキーボード操作に関す�
   <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">...</svg>
 </button>
 ```
+
+---
+
+## 🛠 ハンズオン Step 2-1：画像 `alt` と装飾SVGを整理しよう（`starter/index.html`）
+
+1. **`alt` 属性の修正：**
+   - ヘッダーのロゴ画像に **`alt="MORI LIBRARY ホームへ"`** を追加する。
+   - Hero画像に **`alt="緑と光に包まれたMORI LIBRARYの閲覧スペース"`** を追加する。
+   - 装飾の区切り線（`deco_line.svg`）は `alt="飾り線"` ではなく **`alt=""`**（空）に変更する。
+2. **装飾SVGをスクリーンリーダーから隠す：**
+   - 2つのカードリンク内にある矢印 `<svg>` に **`aria-hidden="true"`** を追加する。
 
 ---
 
@@ -330,24 +377,21 @@ HTMLには `News` や `About` と先頭のみ大文字（または小文字）�
 
 ---
 
-## 🛠 ハンズオン Step 2：代替テキスト・SVG・リンク・`iframe` を改善しよう
+## 🛠 ハンズオン Step 2-2：リンクテキストと `iframe` の `title` を改善しよう
 
-1. **`alt` 属性の修正（`starter/index.html`）：**
-   - ヘッダーのロゴ画像に **`alt="MORI LIBRARY ホームへ"`** を追加する。
-   - Hero画像に **`alt="緑と光に包まれたMORI LIBRARYの閲覧スペース"`** を追加する。
-   - 装飾の区切り線（`deco_line.svg`）は `alt="飾り線"` ではなく **`alt=""`**（空）に変更する。
-2. **SVGアイコンとリンクテキストの修正（`starter/index.html` / `style.scss`）：**
-   - 2つのカードリンク内にある矢印 `<svg>` に **`aria-hidden="true"`** を追加する。
+1. **リンクテキストの修正（`starter/index.html` / `starter/sass/style.scss`）：**
    - 1つ目のカードの「こちら」リンクを **`詳細を見る<span class="visually-hidden">（土曜日の朗読・読書会のお問い合わせへ）</span>`** に変更し、`style.scss` に **`.visually-hidden`** クラスを追加する。
    - 2つ目のカードの別タブリンクを **`資料一覧（PDF / 新しいタブで開きます）`** に変更する。
-3. **`iframe` の `title` 属性追加（`starter/index.html`）：**
+2. **`iframe` の `title` 属性追加（`starter/index.html`）：**
    - Googleマップの `<iframe>` に **`title="Google Map: MORI LIBRARYへのアクセス"`** を追加する。
+3. **大文字の読み上げ対策（`starter/index.html` / `starter/sass/style.scss`）：**
+   - Hero内の `COMMUNITY LIBRARY` を自然な表記（`Community Library`）に変更し、CSSの **`text-transform: uppercase;`** で大文字表示にする。
 
 ---
 
 # 5. 色・コントラスト・動きに配慮する
 
-## 5-1. 色のコントラスト比を確保する（WCAG レベルAA）
+## 5-1. 色のコントラスト比を確保する
 
 背景色と文字色の明度差（コントラスト比）が低いと、弱視の人だけでなく、明るい屋外でスマホを見たときにも文字が読めなくなります。
 
@@ -369,7 +413,19 @@ HTMLには `News` や `About` と先頭のみ大文字（または小文字）�
 
 ---
 
-## 5-3. 【重要】動き（アニメーション）への配慮：`prefers-reduced-motion`
+## 🛠 ハンズオン Step 3-1：コントラスト比と「色だけに頼らない」表記を改善しよう
+
+1. **コントラスト比の改善（`starter/sass/style.scss`）：**
+   - 冒頭の変数をそれぞれ濃い色に変更して保存（Watch Sassでコンパイル）する：
+     - `$color-text: #334155;`（薄い `#94a3b8` から変更）
+     - `$color-muted: #475569;`（薄い `#cbd5e1` から変更）
+     - `$color-accent: #b45309;`（薄い `#f59e0b` から変更）
+2. **「色だけ」で伝えない工夫（`starter/index.html`）：**
+   - `.events__alert` の先頭に **`<span aria-hidden="true">⚠</span> 【重要】`** を追加する。
+
+---
+
+## 5-3. 動き（アニメーション）への配慮：`prefers-reduced-motion`
 
 進級展やポートフォリオ作品でよく使われる「大きなパララックス」「画面全体を横切るスライド」「激しい回転・ズーム演出」は、**前庭障害（めまい・吐き気・画面酔い）** を持つユーザーにとって体調不良を引き起こす危険があります。
 
@@ -399,7 +455,7 @@ OS側で「視差効果を減らす（動きを減らす）」設定をオンに
 
 ---
 
-## 5-4. 自動再生動画・カルーセルの一時停止コントロール（WCAG 2.2.2）
+## 5-4. 自動再生動画・カルーセルの一時停止コントロール
 
 進級展のメインビジュアルでよく使われる **自動再生される背景動画（`<video autoplay loop muted playsinline>`）** や、**自動で切り替わるスライダー（カルーセル）** は、5秒以上動き続ける場合にユーザーが自分の意思で止められないと、文字を読むのに時間がかかる人や集中障害のある人の大きな妨げになります。
 
@@ -407,21 +463,16 @@ OS側で「視差効果を減らす（動きを減らす）」設定をオンに
 
 ---
 
-## 🛠 ハンズオン Step 3：色・コントラスト・動きへの配慮を追加しよう
+## 🛠 ハンズオン Step 3-2：動きへの配慮を追加しよう（`starter/sass/style.scss`）
 
-1. **コントラスト比の改善（`starter/sass/style.scss`）：**
-   - 冒頭の変数をそれぞれ濃い色に変更して保存（Watch Sassでコンパイル）する：
-     - `$color-text: #334155;`（薄い `#94a3b8` から変更）
-     - `$color-muted: #475569;`（薄い `#cbd5e1` から変更）
-     - `$color-accent: #b45309;`（薄い `#f59e0b` から変更）
-2. **「色だけ」で伝えない工夫（`starter/index.html`）：**
-   - `.events__alert` の先頭に **`<span aria-hidden="true">⚠</span> 【重要】`** を追加する。
-3. **動きの抑制対応（`starter/sass/style.scss`）：**
+1. **動きの抑制対応（`prefers-reduced-motion`）：**
    - `.card` の中に **`@media (prefers-reduced-motion: reduce)`** を追記し、`transition: none;` と `&:hover { transform: none; }` を設定する。
+2. **動作確認：**
+   - Chrome DevTools の「Rendering」パネル（`Cmd + Shift + P` → `Show Rendering`）で `Emulate CSS media feature prefers-reduced-motion: reduce` を有効にし、カードにホバーしても浮き上がらないことを確認しよう！
 
 ---
 
-# 6. キーボード操作とフォーカス設計（WCAG 2.2準拠）
+# 6. キーボード操作とフォーカス設計
 
 ## 6-1. フォーカスリングを消さない・`:focus-visible` で美しく制御する
 
@@ -444,7 +495,7 @@ OS側で「視差効果を減らす（動きを減らす）」設定をオンに
 
 ---
 
-## 6-2. 【WCAG 2.2】固定ヘッダーの下にフォーカスが隠れるのを防ぐ（`scroll-margin-top`）
+## 6-2. 固定ヘッダーの下にフォーカスが隠れるのを防ぐ（`scroll-margin-top`）
 
 ページ上部に `position: fixed;`（または `sticky`）の固定ヘッダーがある場合、`Tab` キーで下から上に戻ったりページ内リンクにジャンプした際、**フォーカスされた要素が固定ヘッダーの裏に隠れて見えなくなる問題**（WCAG 2.2「2.4.11 フォーカスが隠れないこと」違反）が多発します。
 
@@ -462,6 +513,15 @@ textarea {
   scroll-margin-top: rem(96); // Tabキー移動時に固定ヘッダーの下に潜り込むのを防止！
 }
 ```
+
+---
+
+## 🛠 ハンズオン Step 4-1：フォーカスリングとスクロール余白を整えよう（`starter/sass/style.scss`）
+
+1. **`:focus-visible` の設定：**
+   - `*:focus { outline: none; }` を削除し、**`:focus-visible { outline: 3px solid $color-main; outline-offset: 2px; }`** に書き換える。
+2. **固定ヘッダー被りの防止：**
+   - `html { scroll-padding-top: rem(96); }` と `a, button, input, select, textarea, summary { scroll-margin-top: rem(96); }` を追加する。
 
 ---
 
@@ -512,15 +572,13 @@ textarea {
 
 ---
 
-## 🛠 ハンズオン Step 4：キーボード操作とフォーカス設計を実装しよう
+## 🛠 ハンズオン Step 4-2：スキップリンクを設置しよう（`starter/index.html` & `starter/sass/style.scss`）
 
-1. **`:focus-visible` の設定（`starter/sass/style.scss`）：**
-   - `*:focus { outline: none; }` を削除し、**`:focus-visible { outline: 3px solid $color-main; outline-offset: 2px; }`** に書き換える。
-2. **固定ヘッダー被りの防止（`starter/sass/style.scss`）：**
-   - `html { scroll-padding-top: rem(96); }` と `a, button, input, select, textarea, summary { scroll-margin-top: rem(96); }` を追加する。
-3. **スキップリンクの設置（`starter/index.html` & `style.scss`）：**
-   - `<body>` の直下に `<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>` を追加し、`<main class="main">` に **`id="main-content" tabindex="-1"`** を付与する。
-   - `style.scss` に `.skip-link` のスタイルを追加し、`Tab` キーを1回押したときに画面左上に現れることを確認しよう！
+1. **スキップリンクの追加（`starter/index.html`）：**
+   - `<body>` の直下に `<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>` を追加する。
+   - `<main class="main">` に **`id="main-content" tabindex="-1"`** を付与する。
+2. **スタイルの設定と確認（`starter/sass/style.scss`）：**
+   - `style.scss` に `.skip-link` のスタイルを追加し、ページを開いて `Tab` キーを1回押したときに画面左上に現れることを確認しよう！
 
 ---
 
@@ -528,7 +586,7 @@ textarea {
 
 お問い合わせフォームは、Webサイトの中で最もユーザーが離脱しやすく、アクセシビリティが問われる箇所です。
 
-## 7-1. `<label>` と `for` / `id` の紐付け（必須）
+## 7-1. `<label>` と `for` / `id` の紐付け
 
 `<label>` の `for` 属性と `<input>` の `id` 属性を一致させることで、スクリーンリーダーが入力欄の項目名を正しく読み上げ、さらにラベル文字をクリック/タップするだけで入力欄にフォーカスが入るようになります。
 
@@ -568,9 +626,11 @@ textarea {
 
 # 8. WAI-ARIA とネイティブHTMLの最新ベストプラクティス
 
+これまでの章でも `aria-hidden="true"` や `aria-label`、`aria-describedby` といった **`aria-` から始まる属性** を使ってきました。これらは **WAI-ARIA（ウェイ・アリア）** と呼ばれる仕組みです。
+
 ハンバーガーメニューやアコーディオン（FAQ）、モーダルウィンドウなどの「動きのあるUIパーツ」を作る際、見た目だけCSSで作っても、スクリーンリーダーには「今メニューが開いているのか閉じているのか」が伝わりません。
 
-そこで使うのが **WAI-ARIA（ウェイ・アリア）** という補助属性ですが、2026年現在のアプローチには明確な鉄則があります。
+そういった情報を補うのが **WAI-ARIA** ですが、2026年現在のアプローチには明確な鉄則があります。
 
 ---
 
@@ -593,6 +653,42 @@ textarea {
 
 ### ② モーダルウィンドウは `<dialog>` 要素を使う
 `<dialog>` タグを JavaScript の `dialog.showModal()` で開くと、**「Escキーで閉じる」「モーダルの外側にフォーカスが出ない（フォーカストラップ）」「背景コンテンツの読み上げ無効化」** がすべてブラウザ標準で自動的に機能します。
+
+```html
+<!-- 開くボタン -->
+<button type="button" id="js-modal-open">利用案内を開く</button>
+
+<!-- ⭕️ <dialog>を使うだけで、Escキー・フォーカストラップ・背景無効化が標準対応！ -->
+<dialog id="js-modal" class="modal" aria-labelledby="modal-title">
+  <h2 id="modal-title">ご利用案内</h2>
+  <p>館内での飲食はカフェスペースのみ可能です。</p>
+  <button type="button" id="js-modal-close">閉じる</button>
+</dialog>
+```
+
+```javascript
+const modal = document.getElementById('js-modal');
+const openBtn = document.getElementById('js-modal-open');
+const closeBtn = document.getElementById('js-modal-close');
+
+openBtn.addEventListener('click', () => {
+  modal.showModal(); // show() ではなく showModal() を使うのがポイント！
+});
+
+closeBtn.addEventListener('click', () => {
+  modal.close(); // 閉じると自動的に元の「開くボタン」へフォーカスが戻る！
+});
+```
+
+---
+
+## 🛠 ハンズオン Step 6-1：FAQを `<details>` / `<summary>` に変更しよう
+
+1. **HTMLの書き換え（`starter/index.html`）：**
+   - `<div class="faq__item js-accordion">` を **`<details class="faq__item">`** に変更する。
+   - 質問の `<div>` を **`<summary class="faq__question">`** に、回答の `<div>` を **`<p class="faq__answer">`** に書き換える。
+2. **CSSの調整（`starter/sass/style.scss`）：**
+   - `.faq__answer` の `display: none;` を削除し（`<details>` が自動で開閉するため不要）、`.faq__question` に `list-style: revert;` を追加する。
 
 ---
 
@@ -631,15 +727,12 @@ HTML標準タグだけでは表現できない「ハンバーガーメニュー�
 
 ---
 
-## 🛠 ハンズオン Step 6：ネイティブHTML & WAI-ARIA を実装して最終計測しよう！
+## 🛠 ハンズオン Step 6-2：WAI-ARIA & `inert` を実装して最終計測しよう！
 
-1. **FAQを `<details>` / `<summary>` に変更（`starter/index.html` & `style.scss`）：**
-   - `<div class="faq__item js-accordion">` を **`<details class="faq__item">`** に、質問の `<div>` を **`<summary class="faq__question">`** に、回答の `<div>` を **`<p class="faq__answer">`** に書き換える。
-   - `style.scss` の `.faq__answer` の `display: none;` を削除し（`<details>` が自動で開閉するため不要）、`.faq__question` に `list-style: revert;` を追加する。
-2. **ハンバーガーメニューの WAI-ARIA と `inert` 対応（`starter/index.html` & `js/main.js`）：**
+1. **ハンバーガーメニューの WAI-ARIA と `inert` 対応（`starter/index.html` & `starter/js/main.js`）：**
    - `<button class="hamburger" ...>` に **`aria-label="メニューを開く"` `aria-controls="global-nav"` `aria-expanded="false"`** を追加し、中の `<span>` に `aria-hidden="true"`、`<nav>` に **`aria-label="メインメニュー"`** を追加する。
    - `starter/js/main.js` を `completed/js/main.js` と同様に更新し、開閉時に `aria-expanded` / `aria-label` の切り替え、背景の `<main>` / `<footer>` への `inert` 付与、`Esc` キーで閉じる処理を実装する。
-3. **🎉 最終計測（After計測）：**
+2. **🎉 最終計測（After計測）：**
    - シークレットウィンドウの **Lighthouse（Accessibility）** で再度計測し、スコアが **100点** に到達したことと、**`Tab` / `Enter` キーだけ** でFAQやメニューがすべて操作できることを確認しよう！
 
 ---
