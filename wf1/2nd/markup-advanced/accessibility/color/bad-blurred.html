@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悪い例：霧視（Blurred vision）</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f8fafc;
+      color: #94a3b8;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+    .nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      text-decoration: none;
+    }
+    .nav a.is-active {
+      background: #0f172a;
+      color: #fff;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    h1 {
+      font-size: 16px;
+      font-weight: 300;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 10px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn {
+      padding: 4px 8px;
+      font-size: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-radius: 3px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="is-active" href="./bad-blurred.html">霧視 (Blurred)</a>
+    <a href="./bad-protanopia.html">1型 (Protanopia)</a>
+    <a href="./bad-deuteranopia.html">2型 (Deuteranopia)</a>
+    <a href="./bad-tritanopia.html">3型 (Tritanopia)</a>
+    <a href="./bad-achromatopsia.html">全色盲 (Achromatopsia)</a>
+  </nav>
+
+  <div class="card">
+    <h1>重要なお知らせ（利用規約の改定）</h1>
+    <p>
+      文字サイズが10pxと極端に小さく、コントラストも低い（薄いグレー）ため、少し視界がぼやけただけで文字の輪郭が完全に潰れて読めなくなります。
+      さらに下のボタン同士の余白も狭いため、どこを押せばよいか判別できません。
+    </p>
+    <div class="btn-group">
+      <a href="#" class="btn">同意する</a>
+      <a href="#" class="btn">キャンセル</a>
+      <a href="#" class="btn">詳細を見る</a>
+    </div>
+  </div>
+</body>
+</html>

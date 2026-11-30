@@ -69,12 +69,17 @@ Webサイトは、マウスやトラックパッドを器用に動かせる人�
 **【ワークの目的】**
 色覚特性を持つ人や弱視の人、あるいは「真夏の屋外でスマホの画面を見ている人」にとって、薄い文字色や「色だけ」に頼った表現は情報を完全に失う原因になります。
 
-- **【悪い例（色だけに頼った情報）】**：[悪いコントラストと色に頼った例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/bad.html)
-- **【良い例（色＋アイコン・コントラスト確保）】**：[良いコントラストと色に頼らない例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/good.html)
-
 **【Chrome デベロッパー・ツールでの視覚障害エミュレート手順】**
 1. Chrome検証ツールを開き、右上の「⋮」メニュー ＞ **「その他のツール（More tools）」＞「レンダリング（Rendering）」** を開く（または `Cmd + Shift + P` で `Rendering` を検索）。
-2. 一番下にある **「視覚障害をエミュレート（Emulate vision deficiencies）」** から、「霧視（ぼやけた視界）」「1型2色覚」「2型2色覚」「全色盲」を順番に選んで、上記の「悪い例 / 良い例」がどう見えるか比較しよう。
+2. 一番下にある **「視覚障害をエミュレート（Emulate vision deficiencies）」** から以下の項目を順番に選んで、それぞれの悪い例ページがどう見えるか体験しよう。
+
+| Chrome DevTools（英語表記） | 日本語表記 | 見え方の特徴 | 体験用ページ（悪い例） |
+| --- | --- | --- | --- |
+| **Blurred vision** | **霧視（ぼやけた視界）** | 視力が低い・焦点が合わないときのように、文字や輪郭がぼやけて見える状態 | [霧視の悪い例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/color/bad-blurred.html) |
+| **Protanopia (no red)** | **1型2色覚** | 赤色を感じる細胞が機能しない状態（赤と緑、赤と黒などの区別が難しい） | [1型2色覚の悪い例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/color/bad-protanopia.html) |
+| **Deuteranopia (no green)** | **2型2色覚** | 緑色を感じる細胞が機能しない状態（赤と緑の区別が難しく、色覚特性の中で最も多い） | [2型2色覚の悪い例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/color/bad-deuteranopia.html) |
+| **Tritanopia (no blue)** | **3型2色覚** | 青色を感じる細胞が機能しない状態（青と黄色の区別が難しい） | [3型2色覚の悪い例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/color/bad-tritanopia.html) |
+| **Achromatopsia (no color)** | **全色盲** | 色を識別できず、明暗（グレースケール）のみで見える状態 | [全色盲の悪い例](https://takagino.github.io/tri-education/wf1/2nd/markup-advanced/accessibility/color/bad-achromatopsia.html) |
 
 ---
 

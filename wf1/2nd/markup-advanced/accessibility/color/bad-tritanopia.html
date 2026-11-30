@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悪い例：3型2色覚（Tritanopia / no blue）</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+    .nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      text-decoration: none;
+    }
+    .nav a.is-active {
+      background: #0f172a;
+      color: #fff;
+    }
+    .box {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    /* 3型2色覚では「青と緑」が同じ色に見え、「黄色と白」が同化して見えなくなる */
+    .yellow-notice {
+      padding: 12px;
+      margin-bottom: 20px;
+      background-color: #fef9c3;
+      color: #eab308;
+      font-weight: bold;
+    }
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .btn--blue { background-color: #0284c7; }
+    .btn--green { background-color: #0d9488; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="./bad-blurred.html">霧視 (Blurred)</a>
+    <a href="./bad-protanopia.html">1型 (Protanopia)</a>
+    <a href="./bad-deuteranopia.html">2型 (Deuteranopia)</a>
+    <a class="is-active" href="./bad-tritanopia.html">3型 (Tritanopia)</a>
+    <a href="./bad-achromatopsia.html">全色盲 (Achromatopsia)</a>
+  </nav>
+
+  <div class="box">
+    <h1>青・緑・黄色に頼ったUI</h1>
+    <p class="yellow-notice">黄色い文字・黄色い背景は、3型2色覚では白や薄いピンクに溶け込みます</p>
+    <p>青いボタンが「保存」、緑のボタンが「削除」のように青と緑だけで区別する例：</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn--blue">青いボタン</a>
+      <a href="#" class="btn btn--green">緑のボタン</a>
+    </div>
+  </div>
+</body>
+</html>
