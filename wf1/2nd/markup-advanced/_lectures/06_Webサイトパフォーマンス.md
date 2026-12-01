@@ -261,7 +261,7 @@ Chromeデベロッパー・ツールの **「Network（ネットワーク）」�
 | --- | --- | --- |
 | 🔺 **`Improve image delivery`**<br>（画像配信の改善 — `Est savings of 12,761 KiB`） | 3000px超の未圧縮PNG画像4枚（約12.6MB）とPNGロゴをそのまま配信している。 | **【Step 1-1 & 1-2（4-1）】**<br>画像の一括リサイズ＆**WebP変換**、ロゴの **SVG化** |
 | 🔺 **`Render-blocking requests`**<br>（レンダリングを妨げるリクエスト） | `<head>` 内の `<script src="./js/main.js">` に `defer` がなく、さらにCSS内で `@import` を使っている。 | **【Step 4 & Step 6-1（6-1 / 6-5）】**<br>・CSSの `@import` を削除し `<link>` 化（Step 4）<br>・`<script>` に **`defer`** を付与（Step 6-1） |
-| 🔺 **`Font display`**<br>（フォント表示） | Google FontsのURLに `&display=swap` がなく、フォント読込完了まで文字描画が待たされている。 | **【Step 4（5-3）】**<br>Google Fontsに **`&display=swap`** と **`preconnect`** を追加 |
+| 🔺 **`Font display`**<br>（フォント表示） | Google FontsのURLに `&display=swap` がなく、フォント読込完了まで文字描画が待たされている。 | **【Step 7（8-2）】**<br>Google Fontsに **`&display=swap`** と **`preconnect`** を追加 |
 | 🔺 **`LCP request discovery`**<br>（LCPリクエストの検出） | ファーストビューのメイン画像（`.hero__img`）に誤って **`loading="lazy"`** が付いており、優先度指定もない。 | **【Step 5（6-2）】**<br>メイン画像の `loading="lazy"` を削除し、**`fetchpriority="high"`** を追加 |
 | 🔺 **`Network dependency tree`**<br>（ネットワーク依存関係ツリー） | `HTML` ➔ `style.css` ➔ `@import`（Google Fonts）➔ `フォントファイル` という直列の数珠つなぎ通信が発生している。 | **【Step 4（6-1）】**<br>`style.scss` から `@import` を消し、`<head>` の `<link>` で並列化 |
 | 🟧 **`Use efficient cache lifetimes`** / **`Document request latency`** | Googleマップ（外部サーバー）のリソースやローカルLive Serverの仕様による通知。 | **【Step 5（6-2）】**<br>Googleマップの `<iframe>` に **`loading="lazy"`** を追加して初期通信から除外（※本番サーバーのキャッシュは7-1参照） |
@@ -270,10 +270,10 @@ Chromeデベロッパー・ツールの **「Network（ネットワーク）」�
 
 | Lighthouse の警告項目（英語 / 日本語） | 原因（`starter` で起きていること） | 解決するステップ |
 | --- | --- | --- |
-| 🔺 **`Reduce unused CSS`**<br>（使用していないCSSの削減 — `178 KiB`） | Google Fontsで不要な6ウェイト全てを読み込んでいるため未使用の `@font-face` CSSが余っている（＋初回に読み込まれるGoogleマップのCSS）。 | **【Step 4 & Step 5（4-3 / 6-2）】**<br>・フォントを **`wght@400;700` の2ウェイトのみ** に絞る（Step 4）<br>・Googleマップに **`loading="lazy"`** を付与（Step 5） |
+| 🔺 **`Reduce unused CSS`**<br>（使用していないCSSの削減 — `178 KiB`） | Google Fontsで不要な6ウェイト全てを読み込んでいるため未使用の `@font-face` CSSが余っている（＋初回に読み込まれるGoogleマップのCSS）。 | **【Step 5 & Step 7（6-2 / 8-1）】**<br>・Googleマップに **`loading="lazy"`** を付与（Step 5）<br>・フォントを **`wght@400;700` の2ウェイトのみ** に絞る（Step 7） |
 | 🔺 **`Minify CSS`**<br>（CSSの最小化 — `18 KiB`） | `style.css` が改行・コメント付きの `expanded` のまま読み込まれている。 | **【Step 2（4-4）】**<br>Live Sass Compilerで **`style.min.css`（`compressed`）** を出力して読み込む |
 | 🟧 **`Image elements do not have explicit width and height`**<br>（画像要素に明示的な `width` と `height` が指定されていない） | 5箇所の `<img>` すべてに `width` と `height` 属性がなく、CLS（レイアウトシフト）を起こしている。 | **【Step 3-1（5-1）】**<br>全 `<img>` に **`width` と `height` 属性**（整数値）を記述 |
-| 🟧 **`Avoid enormous network payloads`**<br>（巨大なネットワークペイロードの回避 — `14,221 KiB`） | 未圧縮PNG画像4枚（12.6MB）＋6ウェイト分の日本語フォントで総容量が約14MBになっている。 | **【Step 1-1, 1-2 & Step 4（4-1 / 4-3）】**<br>画像のリサイズ＆**WebP化**（Step 1-1〜1-2）とフォントのウェイト削減（Step 4） |
+| 🟧 **`Avoid enormous network payloads`**<br>（巨大なネットワークペイロードの回避 — `14,221 KiB`） | 未圧縮PNG画像4枚（12.6MB）＋6ウェイト分の日本語フォントで総容量が約14MBになっている。 | **【Step 1-1, 1-2 & Step 7（4-1 / 8-1）】**<br>画像のリサイズ＆**WebP化**（Step 1-1〜1-2）とフォントのウェイト削減（Step 7） |
 | 🟧 **`Reduce JavaScript execution time`** / **`Minimize main-thread work`** / **`Avoid long main-thread tasks`** | `js/main.js` 内の重い初期化ループ（450msロック）と旧来の `scroll` イベント監視（＋初期読込時のGoogleマップJS）。 | **【Step 5 & Step 6-2（6-2 / 6-6）】**<br>・`main.js` を **`IntersectionObserver`** に変更（Step 6-2）<br>・Googleマップに **`loading="lazy"`** を付与（Step 5） |
 
 #### ③ `PASSED AUDITS`（合格している監査項目 — 自分のブログや進級展作品で警告が出たときの対策）
@@ -415,35 +415,7 @@ Webページの総データ容量のうち、**約70%〜85%を占めているの
 
 ---
 
-## 4-3. 日本語Webフォントの容量肥大化を防ぐ（進級展で最頻出の減点原因！）
-
-進級展やポートフォリオ制作で非常に多いのが、デザインにこだわるあまり **Google Fonts で日本語フォントを2〜3種類（ゴシック＋明朝＋手書き風など）、さらに太さ（ウェイト）を何種類も読み込んでしまい、フォントだけで 5MB〜10MB の通信が発生してスコアが赤点になるケース** です。
-
-アルファベット（英数字）が数十文字しかない欧文フォント（約20KB）に対し、日本語フォントは漢字・ひらがな・カタカナを数千文字収録しているため、**1ウェイトあたり数MB** と桁違いに重いことを必ず意識しましょう。
-
-### ① 「本文はOS標準フォント」＋「見出しだけWebフォント」のハイブリッド設計
-長文の本文（`<p>`）には、ダウンロード不要（0バイト）で一瞬で表示されるOS標準フォント（ヒラギノ角ゴ / 游ゴシック）を指定し、デザインの印象を決める **セクション見出し（`h1`, `h2`）や欧文サブタイトルにだけWebフォントを適用する** のがプロの定石です。
-
-### ② 数文字だけのキャッチコピーやロゴは「SVG（アウトライン化）」にする
-「ファーストビューのメインコピー15文字だけ特殊な明朝体やデザイン書体を使いたい」という場合、その15文字のために数MBのフォントファイルを丸ごと読み込むのは大きな無駄です。FigmaやIllustratorで文字をアウトライン化して **SVG画像（数KB）** として書き出せば、通信量を99%削減できます。
-
-### ③ Google Fonts の `text=` パラメータで必要な文字だけを抽出（サブセット化）する
-もし「見出しで使う特定の文字だけ」をGoogle Fontsで読み込みたい場合、URLの末尾に **`&text=使いたい文字列`** を追加すると、Googleのサーバーがその文字だけを含んだ超軽量なフォントファイル（数KB）を動的に生成して返してくれます！
-
-```html
-<!-- 「LUMINA」と「光と音が交差する、未体験のイマーシブ空間へ。」の文字だけを抽出してダウンロード（容量90%以上削減！） -->
-<link
-  href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap&text=LUMINA光と音が交差する、未体験のイマーシブ空間へ。"
-  rel="stylesheet"
->
-```
-
-### ④ 読み込む太さ（ウェイト）を最大2種類までに絞る
-Google Fontsの選択画面で `100, 300, 400, 500, 700, 900` と片っ端からチェックを入れるのは厳禁です。実際にCSSで指定する **`400`（標準）と `700`（太字）の2つだけ** に絞りましょう。
-
----
-
-## 4-4. CSS・JavaScriptの軽量化（Minifyと不要コードの削除）
+## 4-3. CSS・JavaScriptの軽量化（Minifyと不要コードの削除）
 
 ### ① VS Code「Live Sass Compiler」で自動Minify（`.min.css` 同時出力）する
 私たちがコードを読みやすくするために書いている「改行」「インデント（空白）」「コメント」は、ブラウザがページを描画する上では不要です。
@@ -602,76 +574,6 @@ GoogleマップやYouTubeの埋め込み `<iframe>`、あるいはCMS（WordPres
 
 ---
 
-## 5-3. Webフォントによるレイアウトシフトと表示遅延を防ぐ
-
-対策をせずにWebフォントを読み込むと、以下の2つの問題を引き起こします。
-
-- **FOIT（Flash of Invisible Text）：** フォントのダウンロードが終わるまで数秒間、**画面の文字が真っ白で何も表示されない**（FCP / LCP の大幅悪化）。
-- **FOUT（Flash of Unstyled Text）によるCLS：** 最初にシステムフォントが表示され、Webフォントに切り替わった瞬間に文字幅や行間が変わってレイアウトがガタつく。
-
-### 対策①：`preconnect`（事前接続）と `display=swap` を必ず指定する
-
-Google Fontsを使用する場合は、`<head>` 内に **`rel="preconnect"`**（フォントサーバーへのDNS・TLS接続準備を先回りして行う指定）と、URL末尾の **`&display=swap`**（読み込み中はシステムフォントを即座に表示し、完了後に差し替える指定）をセットで記述します。
-
-```html
-<!-- Google Fonts の最適な読み込みコード -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-```
-
-### 対策②：自分で `@font-face` を定義する場合（セルフホスティング）
-Google Fonts に外部通信せず、自分のサーバーにフォントファイルを置いて読み込む方法です。フォーマットは最も圧縮率の高い **`.woff2`** を使用し、**`font-display: swap;`** を必ず追加します。
-
-```scss
-// 通常（400）の定義
-@font-face {
-  font-family: "MyWebFont";
-  src: url("../fonts/myfont-regular.woff2") format("woff2");
-  font-weight: 400; // normal と同じ
-  font-style: normal;
-  font-display: swap; // 読み込み完了まで代替フォントを即座に表示する
-}
-
-// 太字（700 / bold）の定義：font-family名は同じにして、font-weight と src を変える！
-@font-face {
-  font-family: "MyWebFont";
-  src: url("../fonts/myfont-bold.woff2") format("woff2");
-  font-weight: 700; // bold と同じ（font-weight: bold; を指定した箇所に適用される）
-  font-style: normal;
-  font-display: swap;
-}
-
-// 使うときは同じ font-family を指定し、太字にしたい箇所に font-weight: bold;（または 700）を書く
-body {
-  font-family: "MyWebFont", sans-serif;
-}
-
-h1,
-strong {
-  font-weight: bold; // → 自動的に myfont-bold.woff2 が使われる
-}
-```
-
-※ 太字用の `@font-face` を用意せずに `font-weight: bold;` を使うと、ブラウザが通常のフォントを無理やり太らせる（疑似ボールド）ため文字が潰れたり滲んだりします。使うウェイト分だけ `.woff2` を用意して `font-weight` を分けて定義しましょう。（※ バリアブルフォントを使う場合は `font-weight: 100 900;` のように範囲指定できます）
-
-#### Q. Google Fonts の `.ttf` を `.woff2` に変換して使うのは合法？
-**はい、合法です。** Google Fonts で公開されているフォントはすべてオープンソースライセンス（主に **SIL Open Font License 1.1**、一部 Apache 2.0 など）で提供されており、**商用利用・Webサイトへのセルフホスティング・`.woff2` への形式変換は許可されています。**
-
-ただし、以下の2点には注意しましょう：
-1. **ライセンスファイル（`OFL.txt` 等）の保持**：ダウンロードしたZIPに含まれる `OFL.txt`（著作権・ライセンス表記）を削除せず、フォントフォルダ内などに残しておきます（※フォント単体の販売は禁止）。念のため各フォントページの「License」タブも確認してください。
-2. **日本語フォントの容量に注意**：日本語フォント（`Noto Sans JP` など）は文字数が非常に多く、`.ttf` をそのまま `.woff2` に変換しても数MBと重くなります。**欧文フォント（数十KB）はこの手順でそのまま軽量化できますが、日本語フォントをセルフホスティングする場合は不要な文字を削る「サブセット化」が必須**です。
-
-#### 手順：Google Fonts から `.ttf` をダウンロードして `.woff2` に変換・読み込みする
-1. **フォントをダウンロードする**：[Google Fonts](https://fonts.google.com/) で使いたいフォントを選び、右上の「Get font」→「Download all」からZIPをダウンロード・解凍し、使いたいウェイト（例：`...-Regular.ttf`）を取り出す。
-2. **オンラインツールで `.woff2` に変換する**：[CloudConvert（TTF to WOFF2）](https://cloudconvert.com/ttf-to-woff2) などの変換サイトに `.ttf` ファイルをアップロードし、形式を **WOFF2** にして変換・ダウンロードする。
-   - ※ 日本語フォントをサブセット化したい場合は「サブセットフォントメーカー」等のツールや、[google-webfonts-helper](https://gwfh.mranftl.com/fonts)（最初から `.woff2` と `@font-face` 用CSSをセットで取得可能）も便利です。
-3. **プロジェクトに配置して `@font-face` で読み込む**：変換した `.woff2`（と `OFL.txt`）を `fonts/` フォルダに置き、上記の `@font-face` を記述したうえで `font-family: "MyWebFont", sans-serif;` を指定する。
-
-- **【より高度な対策】** [Self-HostなGoogle Fontsを使ってPageSpeedに怒られないようにする](https://tm23forest.com/contents/selfhosted-googlewebfonts-psi-okoraren)
-
----
-
 # 6. レンダリング遅延とメインスレッド負荷をなくす（LCP / INP / TBT 改善）
 
 ブラウザがHTMLを上から順番に読み込んで画面を描画する際、重いJavaScriptや画面外の画像が邪魔をして描画が止まってしまう現象（レンダリングブロック）や、操作時のカクつき（INP悪化）を解消します。
@@ -695,19 +597,14 @@ CSSの読み込みが遅れると、スタイルが当たっていないHTMLが�
 
 ---
 
-## 🛠 ハンズオン Step 4：CSSの `@import` を廃止し、Webフォントを最適化しよう！
+## 🛠 ハンズオン Step 4：CSSの `@import` を廃止しよう！
 
 1. `performance/starter/sass/style.scss` の7行目にある以下の `@import` を**削除**して保存する。
    ```scss
    // ❌ この1行を削除！
    @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700;900");
    ```
-2. `performance/starter/index.html` の `<head>` 内（`destyle.min.css` のすぐ上）に、事前接続（`preconnect`）と使う2ウェイト（`400;700`）＋ `display=swap` に絞った以下の3行を追加する。
-   ```html
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-   ```
+   （※ Google Fonts の最適な `<link>` 読み込み設定は、**8. Webフォントの最適化とセルフホスティング（Step 7）** で追加します）
 
 ---
 
@@ -1021,7 +918,167 @@ Step 6-2 まで完了しても、Lighthouseの `INSIGHTS` 欄にいくつか項�
 
 ---
 
-# 8. パフォーマンス改善チェックリスト
+# 8. Webフォントの最適化とセルフホスティング
+
+進級展やポートフォリオ制作で、画像と並んでパフォーマンスの大きなボトルネックになりやすいのが **Webフォント** です。ここでは「容量の削減」「表示遅延・ガタつき（CLS）の防止」「セルフホスティング（`.woff2`）」をまとめて整理します。
+
+---
+
+## 8-1. 日本語Webフォントの容量肥大化を防ぐ（進級展で最頻出の減点原因！）
+
+デザインにこだわるあまり **Google Fonts で日本語フォントを2〜3種類（ゴシック＋明朝＋手書き風など）、さらに太さ（ウェイト）を何種類も読み込んでしまい、フォントだけで 5MB〜10MB の通信が発生してスコアが赤点になるケース** が非常に多く見られます。
+
+アルファベット（英数字）が数十文字しかない欧文フォント（約20KB）に対し、日本語フォントは漢字・ひらがな・カタカナを数千文字収録しているため、**1ウェイトあたり数MB** と桁違いに重いことを必ず意識しましょう。
+
+### ① 「本文はOS標準フォント」＋「見出しだけWebフォント」のハイブリッド設計
+長文の本文（`<p>`）には、ダウンロード不要（0バイト）で一瞬で表示されるOS標準フォント（ヒラギノ角ゴ / 游ゴシック）を指定し、デザインの印象を決める **セクション見出し（`h1`, `h2`）や欧文サブタイトルにだけWebフォントを適用する** のがプロの定石です。
+
+### ② 数文字だけのキャッチコピーやロゴは「SVG（アウトライン化）」にする
+「ファーストビューのメインコピー15文字だけ特殊な明朝体やデザイン書体を使いたい」という場合、その15文字のために数MBのフォントファイルを丸ごと読み込むのは大きな無駄です。FigmaやIllustratorで文字をアウトライン化して **SVG画像（数KB）** として書き出せば、通信量を99%削減できます。
+
+### ③ Google Fonts の `text=` パラメータで必要な文字だけを抽出（サブセット化）する
+もし「見出しで使う特定の文字だけ」をGoogle Fontsで読み込みたい場合、URLの末尾に **`&text=使いたい文字列`** を追加すると、Googleのサーバーがその文字だけを含んだ超軽量なフォントファイル（数KB）を動的に生成して返してくれます！
+
+```html
+<!-- 「LUMINA」と「光と音が交差する、未体験のイマーシブ空間へ。」の文字だけを抽出してダウンロード（容量90%以上削減！） -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap&text=LUMINA光と音が交差する、未体験のイマーシブ空間へ。"
+  rel="stylesheet"
+>
+```
+
+### ④ 読み込む太さ（ウェイト）を最大2種類までに絞る
+Google Fontsの選択画面で `100, 300, 400, 500, 700, 900` と片っ端からチェックを入れるのは厳禁です。実際にCSSで指定する **`400`（標準）と `700`（太字）の2つだけ** に絞りましょう。
+
+---
+
+## 8-2. Webフォントによるレイアウトシフト（FOIT / FOUT）を防ぐ
+
+対策をせずにWebフォントを読み込むと、以下の2つの問題を引き起こします。
+
+- **FOIT（Flash of Invisible Text）：** フォントのダウンロードが終わるまで数秒間、**画面の文字が真っ白で何も表示されない**（FCP / LCP の大幅悪化）。
+- **FOUT（Flash of Unstyled Text）によるCLS：** 最初にシステムフォントが表示され、Webフォントに切り替わった瞬間に文字幅や行間が変わってレイアウトがガタつく。
+
+### 対策：`preconnect`（事前接続）と `display=swap` を必ず指定する
+
+Google Fontsを使用する場合は、`<head>` 内に **`rel="preconnect"`**（フォントサーバーへのDNS・TLS接続準備を先回りして行う指定）と、URL末尾の **`&display=swap`**（読み込み中はシステムフォントを即座に表示し、完了後に差し替える指定）をセットで記述します。
+
+```html
+<!-- Google Fonts の最適な読み込みコード -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+```
+
+---
+
+## 🛠 ハンズオン Step 7：Webフォントを最適化して読み込もう！（`starter/index.html`）
+
+1. `performance/starter/index.html` の `<head>` 内（`destyle.min.css` のすぐ上）に、事前接続（`preconnect`）と使う2ウェイト（`400;700`）＋ `display=swap` に絞った以下の3行を追加する。
+   ```html
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+   ```
+2. シークレットウィンドウの **Lighthouse** で再度計測し、`Font display` などのフォント関連の警告が解消されていることを確認しよう！
+
+---
+
+## 8-3. 日本語サイトの `font-family` ベストプラクティス
+
+結局どう書けばよいか迷ったときは、サイトの目的に応じて以下の2パターンのどちらかを選べば間違いありません。
+
+### パターン①：システムフォントのみを使う場合（パフォーマンス最優先・通信量0バイト）
+読み物サイト・コーポレートサイト・ブログなど、**表示速度やLighthouseスコアを最優先したい場合** の鉄板指定です。外部通信が発生せず、FOIT/FOUT（文字のちらつき・ガタつき）も完全にゼロになります。
+
+```css
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+```
+
+- **ポイント：**
+  - 欧文（`"Helvetica Neue"`, `Arial`）を先に書くことで、英数字はスマートな欧文フォント、日本語は各OS標準の美しいゴシック体（Mac/iOSはヒラギノ、Windowsはメイリオ）が選ばれます。
+  - `"ヒラギノ角ゴ ProN"` のように日本語で書くと文字コード違いで認識されないことがあるため、**必ず英語表記** で指定します。
+  - Windows の游ゴシック（`Yu Gothic`）は環境によって標準の太さ（400）が細くかすれて見える問題があるため、迷ったら `Meiryo` にしておくのが安全です。
+
+### パターン②：`Noto Sans JP`（Webフォント）を使う場合（OS間のデザイン統一優先）
+進級展作品やブランドサイトなど、**Windows と Mac どちらで見ても同じ書体・同じ雰囲気に揃えたい場合** の最適化セットです。
+
+```html
+<!-- HTML（<head> 内）：preconnect と 2ウェイト（400;700）＋ display=swap を必ずセットで記述 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+```
+
+```css
+/* CSS：先頭に "Noto Sans JP" を置き、後ろにシステムフォント（フォールバック）を並べる */
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+```
+
+- **ポイント：**
+  - `display=swap` によって読み込み完了まで一時的に代替フォントが表示されるため、後ろにも同じゴシック系のシステムフォントを並べておくと切り替え時の違和感が最小限になります。
+  - 見出し（`h1`, `h2`）やキャッチコピーだけ特別なWebフォントにしたい場合は、**`body` にはパターン①（システムフォント）** を指定し、見出しクラスにだけ個別の `font-family` を上書きする「ハイブリッド設計」が最も軽量でおすすめです。
+
+---
+
+## 8-4. 【発展】Google Fonts をセルフホスティングする（`.ttf` → `.woff2` 変換と `@font-face`）
+
+Google Fonts に外部通信せず、自分のサーバーにフォントファイルを置いて `@font-face` で読み込む方法です。フォーマットは最も圧縮率の高い **`.woff2`** を使用し、**`font-display: swap;`** を必ず追加します。
+
+```scss
+// 通常（400）の定義
+@font-face {
+  font-family: "MyWebFont";
+  src: url("../fonts/myfont-regular.woff2") format("woff2");
+  font-weight: 400; // normal と同じ
+  font-style: normal;
+  font-display: swap; // 読み込み完了まで代替フォントを即座に表示する
+}
+
+// 太字（700 / bold）の定義：font-family名は同じにして、font-weight と src を変える！
+@font-face {
+  font-family: "MyWebFont";
+  src: url("../fonts/myfont-bold.woff2") format("woff2");
+  font-weight: 700; // bold と同じ（font-weight: bold; を指定した箇所に適用される）
+  font-style: normal;
+  font-display: swap;
+}
+
+// 使うときは同じ font-family を指定し、太字にしたい箇所に font-weight: bold;（または 700）を書く
+body {
+  font-family: "MyWebFont", sans-serif;
+}
+
+h1,
+strong {
+  font-weight: bold; // → 自動的に myfont-bold.woff2 が使われる
+}
+```
+
+※ 太字用の `@font-face` を用意せずに `font-weight: bold;` を使うと、ブラウザが通常のフォントを無理やり太らせる（疑似ボールド）ため文字が潰れたり滲んだりします。使うウェイト分だけ `.woff2` を用意して `font-weight` を分けて定義しましょう。（※ バリアブルフォントを使う場合は `font-weight: 100 900;` のように範囲指定できます）
+
+### Q. Google Fonts の `.ttf` を `.woff2` に変換して使うのは合法？
+**はい、合法です。** Google Fonts で公開されているフォントはすべてオープンソースライセンス（主に **SIL Open Font License 1.1**、一部 Apache 2.0 など）で提供されており、**商用利用・Webサイトへのセルフホスティング・`.woff2` への形式変換は許可されています。**
+
+ただし、以下の2点には注意しましょう：
+1. **ライセンスファイル（`OFL.txt` 等）の保持**：ダウンロードしたZIPに含まれる `OFL.txt`（著作権・ライセンス表記）を削除せず、フォントフォルダ内などに残しておきます（※フォント単体の販売は禁止）。念のため各フォントページの「License」タブも確認してください。
+2. **日本語フォントの容量に注意**：日本語フォント（`Noto Sans JP` など）は文字数が非常に多く、`.ttf` をそのまま `.woff2` に変換しても数MBと重くなります。**欧文フォント（数十KB）はこの手順でそのまま軽量化できますが、日本語フォントをセルフホスティングする場合は不要な文字を削る「サブセット化」が必須**です。
+
+### 手順：Google Fonts から `.ttf` をダウンロードして `.woff2` に変換・読み込みする
+1. **フォントをダウンロードする**：[Google Fonts](https://fonts.google.com/) で使いたいフォントを選び、右上の「Get font」→「Download all」からZIPをダウンロード・解凍し、使いたいウェイト（例：`...-Regular.ttf`）を取り出す。
+2. **オンラインツールで `.woff2` に変換する**：[CloudConvert（TTF to WOFF2）](https://cloudconvert.com/ttf-to-woff2) などの変換サイトに `.ttf` ファイルをアップロードし、形式を **WOFF2** にして変換・ダウンロードする。
+   - ※ 日本語フォントをサブセット化したい場合は「サブセットフォントメーカー」等のツールや、[google-webfonts-helper](https://gwfh.mranftl.com/fonts)（最初から `.woff2` と `@font-face` 用CSSをセットで取得可能）も便利です。
+3. **プロジェクトに配置して `@font-face` で読み込む**：変換した `.woff2`（と `OFL.txt`）を `fonts/` フォルダに置き、上記の `@font-face` を記述したうえで `font-family: "MyWebFont", sans-serif;` を指定する。
+
+- **【より高度な対策】** [Self-HostなGoogle Fontsを使ってPageSpeedに怒られないようにする](https://tm23forest.com/contents/selfhosted-googlewebfonts-psi-okoraren)
+
+---
+
+# 9. パフォーマンス改善チェックリスト
 
 自分のサイトを高速化する際、以下の項目を上から順番にチェックして潰していきましょう。
 
@@ -1038,7 +1095,7 @@ Step 6-2 まで完了しても、Lighthouseの `INSIGHTS` 欄にいくつか項�
 
 ---
 
-# 9. 実践課題
+# 10. 実践課題
 
 **サイトのデザインやレイアウトが崩れないよう気をつけながら、「自分のブログ」や「進級展の作品」をできる限り高速化させてください。**
 
@@ -1046,6 +1103,6 @@ Step 6-2 まで完了しても、Lighthouseの `INSIGHTS` 欄にいくつか項�
 1. **現状の計測（Before）：**
    PageSpeed Insights または Chrome の Lighthouse（シークレットウィンドウ）で現在のサイトを計測し、モバイル・デスクトップのスコアとボトルネック項目を確認する。
 2. **改善の実施：**
-   今日のハンズオン（Step 1〜6）と「8. パフォーマンス改善チェックリスト」に沿って、画像のWebP/AVIF化・リサイズ・圧縮、Webフォントの整理、`width`/`height` 属性の付与、`loading="lazy"` と `fetchpriority="high"` の適切な設定、JavaScriptの `defer` 化、Speculation Rules API の導入などを1つずつ適用する。
+   今日のハンズオン（Step 1〜7）と「9. パフォーマンス改善チェックリスト」に沿って、画像のWebP/AVIF化・リサイズ・圧縮、Webフォントの整理、`width`/`height` 属性の付与、`loading="lazy"` と `fetchpriority="high"` の適切な設定、JavaScriptの `defer` 化、Speculation Rules API の導入などを1つずつ適用する。
 3. **再計測と検証（After）：**
    改善後に再度 Lighthouse で計測し、表示崩れがないか、LCP・INP・CLS・総合スコアがどれだけ向上したかを確認する。
