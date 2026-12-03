@@ -35,21 +35,19 @@
 
 - **音声合成（`SpeechSynthesis`）で日本語のセリフを喋らせ、口パクアニメと連動させる**
 - **マイク録音（`MediaRecorder`）で自分の声を録音し、声の高さとスピードをリアルタイムに変える**
+- **音声認識（`SpeechRecognition`）で人間の言葉を聴き取り、ひよこが返事をする**
 - **デスクトップ通知（`Notification API`）でひよこがお腹がすいたらPCに通知を出す**
 - **位置情報（`Geolocation API`）で現在地を取得し、場所に応じて喋らせる**
 - **センサー連携：距離に応じて喋るリアクション・お世話・ボイスチェンジャー**
-- **音声認識（`SpeechRecognition`）で人間の言葉をテキストとして聴き取る**
 
 ---
 
 ## 1-2. 学習の進め方（2段階ステップ）
 
-1. **【ステップ1】PC単体で各Web標準APIを動かす（第2章〜第5章）**
-   まずはキーボードやマウス操作で、ひよこのアニメーションと音声合成・録音・通知・位置情報を連動させます。
-2. **【ステップ2】Arduinoのセンサーを組み込む（第6章）**
+1. **【ステップ1】PC単体で各Web標準APIを動かす（第2章〜第6章）**
+   まずはキーボードやマウス・マイク操作で、ひよこのアニメーションと音声合成・録音・音声認識・通知・位置情報を連動させます。
+2. **【ステップ2】Arduinoのセンサーを組み込む（第7章）**
    第4回・第8回と同じ赤外線距離センサー（`A7`）と `js/sensor.js` を組み込み、手の動きでセリフや声色、お世話アクションが反応するようにします。
-3. **【ステップ3】音声認識・最終課題への応用アイデア（第7章）**
-   Chrome の音声認識機能や、これまでの授業内容を組み合わせるアイデアを学びます。
 
 ---
 
@@ -79,7 +77,7 @@ APIキーや課金、音声用ライブラリは一切不要で、数行の Java
 ├── assets/
 │   └── hiyoko_talk_sheet.png
 └── js/
-    └── sketch.js
+    └── 01_speech.js
 ```
 
 **`index.html`**
@@ -98,8 +96,8 @@ APIキーや課金、音声用ライブラリは一切不要で、数行の Java
   <script src="https://p5play.org/v3/planck.min.js"></script>
   <!-- ③ p5play v3 本体 -->
   <script src="https://p5play.org/v3/p5play.js"></script>
-  <!-- ④ メインスケッチ -->
-  <script src="js/sketch.js"></script>
+  <!-- ④ メインスケッチ（章ごとにここを切り替えます） -->
+  <script src="js/01_speech.js"></script>
 
   <style>
     body {
@@ -129,9 +127,9 @@ APIキーや課金、音声用ライブラリは一切不要で、数行の Java
 
 **【STEP 1：ひよこを表示する土台を作る】**
 
-まずは `assets/hiyoko_talk_sheet.png` を読み込み、画面中央にひよこを待機（`idle`）状態で表示します。
+まずは `js/01_speech.js` を新規作成し、`assets/hiyoko_talk_sheet.png` を読み込んで画面中央にひよこを待機（`idle`）状態で表示します。
 
-**`js/sketch.js`**
+**`js/01_speech.js`**
 
 ```javascript
 let hiyoko;
@@ -281,10 +279,21 @@ function speak(message, pitch = 1.0, rate = 1.0) {
 
 ## 3-2. マイク録音とボイスチェンジャーの実装
 
-**「`R` キーで録音開始 ➔ `S` キーで録音終了＆ループ再生 ➔ マウスの左右位置で声の高さとスピードをリアルタイム操作」** するスケッチです。
-再生中はひよこも `talk` アニメーションになり、声のスピードに合わせて口パクの速さ（`frameDelay`）も変化します！
+**「`R` キーで録音開始 ➔ `S` キーで録音終了＆ループ再生 ➔ マウスの左右位置で声の高さとスピードをリアルタイム操作」** するスケッチを順番に作っていきましょう。
 
-**`js/sketch.js`**
+### STEP 1：新規ファイルを作成し、録音用の変数と土台を用意する
+
+1. `js/` フォルダ内に新しく **`js/02_recorder.js`** を作成します。
+2. `index.html` の読み込み先を **`js/02_recorder.js`** に切り替えます。
+
+```html
+  <!-- index.html の読み込みを変更 -->
+  <script src="js/02_recorder.js"></script>
+```
+
+3. `js/02_recorder.js` に録音データを扱う変数と、ひよこを表示する基本コードを用意します。
+
+**`js/02_recorder.js`**
 
 ```javascript
 let hiyoko;
@@ -310,28 +319,15 @@ function setup() {
 function draw() {
   clear();
   background('#1a1f36');
-  textAlign(CENTER, CENTER);
-  textSize(16);
-
-  if (isRecording) {
-    fill('#ff4757');
-    text('🔴 録音中... マイクに話しかけて！\n（[S]キーで録音終了＆再生）', width / 2, 230);
-  } else if (recordedAudio) {
-    // マウスのX座標に応じて、声の高さ＆スピードを 0.5倍 〜 2.0倍 に変化
-    let rate = constrain(map(mouseX, 0, width, 0.5, 2.0), 0.5, 2.0);
-    recordedAudio.playbackRate = rate;
-
-    // 声のスピードに合わせて、ひよこの口パク速度も変える！
-    hiyoko.ani.frameDelay = floor(map(rate, 0.5, 2.0, 14, 3));
-
-    fill('#2ed573');
-    text(`🔊 再生中！マウスを左右に動かしてみよう\n現在のスピード＆高さ：${rate.toFixed(2)} 倍`, width / 2, 230);
-  } else {
-    fill('#ffffff');
-    text('🎤 [R]キーで録音スタート！\n（ブラウザのマイク許可を「許可」してください）', width / 2, 230);
-  }
 }
+```
 
+### STEP 2：録音スタート／ストップ関数と `keyPressed()` を追加する
+
+`draw()` の下に、`R` キーで録音開始・`S` キーで録音終了してループ再生するコードをコピペします。
+
+```javascript
+// draw() の下に追加
 function keyPressed() {
   if (key === 'r' || key === 'R') startRecording();
   if (key === 's' || key === 'S') stopRecording();
@@ -374,6 +370,34 @@ function stopRecording() {
 }
 ```
 
+### STEP 3：`draw()` の中にマウス操作で声の高さ・スピードを変える処理を追加する
+
+`draw()` の `background('#1a1f36');` の下に、状態表示と `playbackRate`／口パク速度の変更処理をコピペします。
+
+```javascript
+  // draw() の background('#1a1f36'); の下に追加
+  textAlign(CENTER, CENTER);
+  textSize(16);
+
+  if (isRecording) {
+    fill('#ff4757');
+    text('🔴 録音中... マイクに話しかけて！\n（[S]キーで録音終了＆再生）', width / 2, 230);
+  } else if (recordedAudio) {
+    // マウスのX座標に応じて、声の高さ＆スピードを 0.5倍 〜 2.0倍 に変化
+    let rate = constrain(map(mouseX, 0, width, 0.5, 2.0), 0.5, 2.0);
+    recordedAudio.playbackRate = rate;
+
+    // 声のスピードに合わせて、ひよこの口パク速度も変える！
+    hiyoko.ani.frameDelay = floor(map(rate, 0.5, 2.0, 14, 3));
+
+    fill('#2ed573');
+    text(`🔊 再生中！マウスを左右に動かしてみよう\n現在のスピード＆高さ：${rate.toFixed(2)} 倍`, width / 2, 230);
+  } else {
+    fill('#ffffff');
+    text('🎤 [R]キーで録音スタート！\n（ブラウザのマイク許可を「許可」してください）', width / 2, 230);
+  }
+```
+
 ---
 
 ## ⭐️ 練習2：自分の声を録音して変身させてみよう
@@ -389,9 +413,148 @@ function stopRecording() {
 
 ---
 
-# 4. お腹がすいたら通知を出す（`Notification API`）
+# 4. マイクの言葉を聴き取って返事する（`SpeechRecognition`）
 
-## 4-1. `Notification API` とは？
+## 4-1. `SpeechRecognition` とは？
+
+第2章の `SpeechSynthesis`（喋る）と同じ Web Speech API には、**「マイクに向かって話した日本語をテキストに変換する（音声認識）」** 機能 **`SpeechRecognition`** も備わっています。
+（※Google Chrome / Microsoft Edge の Live Server 環境で動作します）
+
+これを使えば、「おはよう」と話しかけるとひよこが返事をしたり、「おやつ」と言うと喜んで食べる **音声会話インタラクション** が作れます！
+
+---
+
+## 4-2. 話しかけた言葉にひよこが反応する実装
+
+### STEP 1：新規ファイルを作成し、変数とひよこ表示の土台を作る
+
+1. `js/` フォルダ内に新しく **`js/03_recognition.js`** を作成します。
+2. `index.html` の読み込み先を **`js/03_recognition.js`** に切り替えます。
+
+```html
+  <!-- index.html の読み込みを変更 -->
+  <script src="js/03_recognition.js"></script>
+```
+
+3. `js/03_recognition.js` に音声認識用の変数とひよこの表示コードを用意します。
+
+**`js/03_recognition.js`**
+
+```javascript
+let hiyoko;
+let recognition;
+let isListening = false;
+let isSpeaking = false;
+let statusText = '画面をクリックしてマイクをONにしよう！';
+
+function setup() {
+  new Canvas(500, 300);
+
+  hiyoko = new Sprite(250, 120, 64, 64);
+  hiyoko.anis.frameDelay = 10;
+  hiyoko.addAnis('assets/hiyoko_talk_sheet.png', {
+    idle:   { row: 0, frames: 4 },
+    talk:   { row: 1, frames: 4, frameDelay: 6 },
+    hungry: { row: 2, frames: 4 },
+    eat:    { row: 3, frames: 4 }
+  });
+  hiyoko.changeAni('idle');
+}
+
+function draw() {
+  clear();
+  background('#1a1f36');
+  fill('#ffffff');
+  textAlign(CENTER, CENTER);
+  textSize(15);
+  text(statusText, width / 2, 230);
+}
+```
+
+### STEP 2：`setup()` の末尾に音声認識の初期化を追加する
+
+`setup()` の中の `hiyoko.changeAni('idle');` の直後に、日本語を聞き取って返事をする設定をコピペします。
+
+```javascript
+  // setup() の末尾（hiyoko.changeAni('idle'); の下）に追加
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'ja-JP';      // 日本語を認識
+    recognition.continuous = true;   // 連続して聞き取り続ける
+
+    recognition.onresult = (event) => {
+      if (isSpeaking) return; // ひよこ自身の声に反応しないようガード
+
+      const lastIndex = event.results.length - 1;
+      const text = event.results[lastIndex][0].transcript;
+      statusText = `聞き取った言葉：「${text}」`;
+
+      if (text.includes('おはよう')) {
+        speak('おはようございます！今日も元気ピヨ！', 1.6, 1.1);
+      } else if (text.includes('おやつ') || text.includes('ごはん')) {
+        hiyoko.changeAni(['eat', 'idle']);
+        speak('わーい！もぐもぐおいしい！', 1.7, 1.2);
+      } else if (text.includes('おなか')) {
+        hiyoko.changeAni('hungry');
+        speak('ピヨもおなかすいちゃった…', 1.2, 0.9);
+      }
+    };
+  }
+```
+
+### STEP 3：`mousePressed()` と `speak()` をファイル末尾に追加する
+
+画面をクリックして聞き取りをスタートする処理と、返事をする `speak()` 関数を `draw()` の下にコピペします。
+
+```javascript
+// draw() の下に追加
+function mousePressed() {
+  if (recognition && !isListening) {
+    recognition.start();
+    isListening = true;
+    statusText = '🎤 聞き取り中...「おはよう」「おやつ」と話しかけて！';
+  }
+}
+
+function speak(message, pitch = 1.0, rate = 1.0) {
+  speechSynthesis.cancel();
+  const uttr = new SpeechSynthesisUtterance(message);
+  uttr.lang = 'ja-JP';
+  uttr.pitch = pitch;
+  uttr.rate = rate;
+  uttr.onstart = () => {
+    isSpeaking = true;
+    if (hiyoko.ani.name !== 'eat') hiyoko.changeAni('talk');
+  };
+  uttr.onend = () => {
+    isSpeaking = false;
+    if (hiyoko.ani.name !== 'eat' && hiyoko.ani.name !== 'hungry') {
+      hiyoko.changeAni('idle');
+    }
+  };
+  speechSynthesis.speak(uttr);
+}
+```
+
+---
+
+## ⭐️ 練習3：話しかける言葉を増やしてみよう
+
+<aside>
+⭐
+
+**【練習3の課題】**
+1. Live Server で画面をクリックしてマイクを許可し、「おはよう」「おやつ」「おなかすいた」と話しかけてひよこが反応することを確認しましょう。
+2. `else if (text.includes('...'))` を1つ追加して、自分が好きな言葉に反応する返事を作ってみましょう。
+
+</aside>
+
+---
+
+# 5. お腹がすいたら通知を出す（`Notification API`）
+
+## 5-1. `Notification API` とは？
 
 **`Notification API`（ノーティフィケーション API）** を使うと、ブラウザのタブを閉じて別の作業をしているときでも、PCの画面右上（または右下）に **デスクトップ通知バナー** を出すことができます。
 
@@ -399,9 +562,21 @@ function stopRecording() {
 
 ---
 
-## 4-2. お腹がすいたら通知＆涙目になる実装
+## 5-2. お腹がすいたら通知＆涙目になる実装
 
-**`js/sketch.js`**
+### STEP 1：新規ファイルを作成し、満腹度の変数と土台を作る
+
+1. `js/` フォルダ内に新しく **`js/04_notification.js`** を作成します。
+2. `index.html` の読み込み先を **`js/04_notification.js`** に切り替えます。
+
+```html
+  <!-- index.html の読み込みを変更 -->
+  <script src="js/04_notification.js"></script>
+```
+
+3. `js/04_notification.js` に満腹度（`hunger`）と通知済みフラグ（`hasNotified`）、ひよこの表示コードを用意します。
+
+**`js/04_notification.js`**
 
 ```javascript
 let hiyoko;
@@ -425,7 +600,15 @@ function setup() {
 function draw() {
   clear();
   background('#1a1f36');
+}
+```
 
+### STEP 2：`draw()` の中に「空腹判定・通知・ゲージ描画」を追加する
+
+`draw()` の `background('#1a1f36');` の下に、満腹度が減って `30` 未満になったら通知を出す処理をコピペします。
+
+```javascript
+  // draw() の background('#1a1f36'); の下に追加
   // ① 時間とともに少しずつお腹がすく
   hunger = max(0, hunger - 0.15);
 
@@ -454,8 +637,14 @@ function draw() {
   textSize(14);
   text(`満腹度: ${floor(hunger)} / 100`, width / 2, 182);
   text('画面クリックで通知許可 ＆ エサをあげる！', width / 2, 255);
-}
+```
 
+### STEP 3：`mousePressed()` と `speak()` をファイル末尾に追加する
+
+クリック時に通知の許可を取りつつエサをあげて回復させる処理を `draw()` の下にコピペします。
+
+```javascript
+// draw() の下に追加
 function mousePressed() {
   if (Notification.permission === 'default') {
     Notification.requestPermission();
@@ -489,9 +678,9 @@ function speak(message, pitch = 1.0, rate = 1.0) {
 
 ---
 
-# 5. 位置情報を取得して喋らせる（`Geolocation API`）
+# 6. 位置情報を取得して喋らせる（`Geolocation API`）
 
-## 5-1. `Geolocation API` とは？
+## 6-1. `Geolocation API` とは？
 
 **`Geolocation API`（ジオロケーション API）** を使うと、PCやスマホが現在いる場所の **緯度（`latitude`）と経度（`longitude`）** を取得できます。
 
@@ -499,9 +688,21 @@ function speak(message, pitch = 1.0, rate = 1.0) {
 
 ---
 
-## 5-2. 現在地を取得して場所に応じて喋る実装
+## 6-2. 現在地を取得して場所に応じて喋る実装
 
-**`js/sketch.js`**
+### STEP 1：新規ファイルを作成し、位置情報用の変数と土台を作る
+
+1. `js/` フォルダ内に新しく **`js/05_geolocation.js`** を作成します。
+2. `index.html` の読み込み先を **`js/05_geolocation.js`** に切り替えます。
+
+```html
+  <!-- index.html の読み込みを変更 -->
+  <script src="js/05_geolocation.js"></script>
+```
+
+3. `js/05_geolocation.js` に基準地点の座標とテキスト表示用の基本コードを用意します。
+
+**`js/05_geolocation.js`**
 
 ```javascript
 let hiyoko;
@@ -533,7 +734,14 @@ function draw() {
   textSize(15);
   text(locationText, width / 2, 220);
 }
+```
 
+### STEP 2：`mousePressed()` で現在地を取得し、`speak()` で喋らせる
+
+`draw()` の下に、現在地の緯度・経度を取得して場所に応じたセリフを喋るコードをコピペします。
+
+```javascript
+// draw() の下に追加
 function mousePressed() {
   if (!('geolocation' in navigator)) {
     locationText = 'このブラウザは位置情報に対応していません';
@@ -581,44 +789,49 @@ function speak(message, pitch = 1.0, rate = 1.0) {
 
 ---
 
-## ⭐️ 練習3：通知と位置情報をカスタマイズしよう
+## ⭐️ 練習4：通知と位置情報をカスタマイズしよう
 
 <aside>
 ⭐
 
-**【練習3の課題】**
-1. 第4章のプログラムで、満腹度が `30` 未満になったときにひよこが `hungry` になり、通知バナーと音声が出ることを確認しましょう（テスト時は `hunger - 0.5` のように速くすると確認しやすいです）。
-2. 第5章のプログラムで、`TARGET_LAT` と `TARGET_LON` を自分の自宅や学校の近くの座標（Googleマップで右クリックすると座標をコピーできます）に変えて、セリフが変わるか試してみましょう。
+**【練習4の課題】**
+1. 第5章のプログラムで、満腹度が `30` 未満になったときにひよこが `hungry` になり、通知バナーと音声が出ることを確認しましょう（テスト時は `hunger - 0.5` のように速くすると確認しやすいです）。
+2. 第6章のプログラムで、`TARGET_LAT` と `TARGET_LON` を自分の自宅や学校の近くの座標（Googleマップで右クリックすると座標をコピーできます）に変えて、セリフが変わるか試してみましょう。
 
 </aside>
 
 ---
 
-# 6. センサーを組み込む（Web Serial API 連携）
+# 7. センサーを組み込む（Web Serial API 連携）
 
 ここまで学んだ仕組みに、第4回・第8回と同じ **赤外線距離センサー（A7ピン）** と `js/sensor.js` を組み込んでみましょう！
 
 ---
 
-## 6-1. ハードウェアと `js/sensor.js` の準備
+## 7-1. ハードウェアと `js/sensor.js` の準備
 
 1. **Arduino の配線とスケッチ**（第4回・第8回と同じ：A7ピンに距離センサーを接続し、`Serial.println(analogRead(A7));` を送信）
 2. **`js/sensor.js` の作成**（`08/` フォルダの `js/sensor.js` をそのまま `09/js/sensor.js` にコピーして使えます）
-3. **`index.html` に `sensor.js` を追加**
+3. **`index.html` に `sensor.js` を追加し、メインファイルを切り替える**
 
 ```html
   <!-- p5.js / p5play の後に追加 -->
   <script src="js/sensor.js"></script>
-  <script src="js/sketch.js"></script>
+  <script src="js/06_sensor_pet.js"></script>
 ```
 
 ---
 
-## 6-2. 連携パターンA：距離センサーでセリフ＋通知・手かざしでエサやり
+## 7-2. 連携パターンA：距離センサーでセリフ＋通知・手かざしでエサやり
 
-第2章（`SpeechSynthesis`）と第4章（`Notification API`）を合体させ、**「おなかがすいたら涙目＆通知で呼び出し ➔ 距離センサーに手をかざすとエサを食べて回復する」** ひよこを作ってみましょう！
+第2章（`SpeechSynthesis`）と第5章（`Notification API`）を合体させ、**「おなかがすいたら涙目＆通知で呼び出し ➔ 距離センサーに手をかざすとエサを食べて回復する」** ひよこを順番に作っていきましょう！
 
-**`js/sketch.js`**
+### STEP 1：新規ファイルを作成し、変数・空腹通知・ゲージの土台を作る
+
+1. `js/` フォルダ内に新しく **`js/06_sensor_pet.js`** を作成します（`index.html` で `js/06_sensor_pet.js` が読み込まれていることを確認してください）。
+2. `js/06_sensor_pet.js` に必要な変数と、空腹通知・満腹度ゲージの基本コードを用意します。
+
+**`js/06_sensor_pet.js`**
 
 ```javascript
 let hiyoko;
@@ -658,7 +871,27 @@ function draw() {
     hasNotified = true;
   }
 
-  // ② センサー接続中の処理
+  // 満腹度ゲージ表示
+  noStroke();
+  fill('#57606f');
+  rect(100, 235, 300, 18, 6);
+  fill(hunger < 30 ? '#ff4757' : '#2ed573');
+  rect(100, 235, map(hunger, 0, 100, 0, 300), 18, 6);
+
+  // セリフを表示
+  fill('#f1c40f');
+  textAlign(CENTER, CENTER);
+  textSize(18);
+  text(currentMessage, width / 2, 195);
+}
+```
+
+### STEP 2：`draw()` の中にセンサー連動処理（エサやり＆状態変化発話）を追加する
+
+`draw()` の中の `// 満腹度ゲージ表示` の直前に、センサー値で「エサやり」「距離に応じたセリフ発話」「アニメーション切り替え」を行うコードをコピペします。
+
+```javascript
+  // draw() の「// 満腹度ゲージ表示」の直前に追加
   if (Sensor.isConnected) {
     Sensor.update();
     let v = Sensor.value;
@@ -701,21 +934,14 @@ function draw() {
     textSize(14);
     text(`Sensor: ${v.toFixed(2)} (raw: ${Sensor.rawValue})`, 16, 16);
   }
+```
 
-  // 満腹度ゲージ表示
-  noStroke();
-  fill('#57606f');
-  rect(100, 235, 300, 18, 6);
-  fill(hunger < 30 ? '#ff4757' : '#2ed573');
-  rect(100, 235, map(hunger, 0, 100, 0, 300), 18, 6);
+### STEP 3：`mousePressed()`（通知許可＋Arduino接続）と `speak()` を追加する
 
-  // セリフを表示
-  fill('#f1c40f');
-  textAlign(CENTER, CENTER);
-  textSize(18);
-  text(currentMessage, width / 2, 195);
-}
+`draw()` の下にクリック処理と発話関数をコピペすれば完成です！
 
+```javascript
+// draw() の下に追加
 function mousePressed() {
   if (Notification.permission === 'default') {
     Notification.requestPermission();
@@ -744,60 +970,60 @@ function speak(message, pitch = 1.0, rate = 1.0) {
 
 ---
 
-## 6-3. 連携パターンB：センサーの距離でボイスチェンジャー（`MediaRecorder`）
+## 7-3. 連携パターンB：距離センサーでボイスチェンジャー（`MediaRecorder`）
 
-第3章で作ったボイスチェンジャーの **`map(mouseX, ...)` の部分だけを `Sensor.value` に差し替える** と、センサーに手を近づけたり遠ざけたりして、録音した自分の声とひよこの口パク速度を自在に変化させられます！
+第3章で作ったボイスチェンジャー（`js/02_recorder.js`）を複製して改造し、**マウスの代わりにセンサー値で声の高さとスピードを変える** ようにします。
+
+### STEP 1：`02_recorder.js` を複製し、`index.html` の読み込みを切り替える
+
+1. `js/02_recorder.js` を複製して **`js/07_sensor_voice.js`** を作成します。
+2. `index.html` の読み込み先を **`js/07_sensor_voice.js`** に切り替えます。
+
+```html
+  <!-- index.html の読み込みを変更 -->
+  <script src="js/sensor.js"></script>
+  <script src="js/07_sensor_voice.js"></script>
+```
+
+### STEP 2：クリックで Arduino に接続する処理を追加する
+
+`js/07_sensor_voice.js` の末尾に、`mousePressed()` をコピペします。
 
 ```javascript
-// 第3章の draw() 内の再生部分をセンサー対応に書き換え
+// js/07_sensor_voice.js の末尾に追加
+function mousePressed() {
+  if (!Sensor.isConnected) {
+    Sensor.connect();
+  }
+}
+```
+
+### STEP 3：`draw()` の `rate` 計算をセンサー対応に書き換える
+
+`js/07_sensor_voice.js` の `draw()` の中にある `let rate = constrain(map(mouseX, ...)` の1行を、センサー接続時は `Sensor.value` を使うように書き換えます。
+
+```javascript
+// 第3章の draw() 内の「let rate = ...」の1行を以下に書き換え
 if (Sensor.isConnected) {
   Sensor.update();
-  // センサー値（0.0〜1.0）を 0.5倍（低い声）〜 2.0倍（高い声）に変換
-  let rate = map(Sensor.value, 0.0, 1.0, 0.5, 2.0);
-  recordedAudio.playbackRate = rate;
-  hiyoko.ani.frameDelay = floor(map(rate, 0.5, 2.0, 14, 3));
 }
+let rate = Sensor.isConnected
+  ? map(Sensor.value, 0.0, 1.0, 0.5, 2.0)
+  : constrain(map(mouseX, 0, width, 0.5, 2.0), 0.5, 2.0);
 ```
 
 ---
 
-## ⭐️ 練習4：センサーで声と通知を操ってみよう
+## ⭐️ 練習5：センサーで声と通知を操ってみよう
 
 <aside>
 ⭐
 
-**【練習4の課題】**
+**【練習5の課題】**
 1. **連携パターンA**（または **パターンB**）を実際に Arduino と接続して動かしてみましょう。
 2. セリフの内容や反応のしきい値（`0.25`, `0.7`）を調整し、自分だけのインタラクティブ・ひよこにカスタマイズしてみましょう。
 
 </aside>
-
----
-
-# 7. 応用：音声認識（`SpeechRecognition`）と作品への合体アイデア
-
-## 7-1. マイクの日本語をテキストに変換する（`SpeechRecognition`）
-
-Web Speech API には、喋るだけでなく **「マイクに向かって話した日本語を文字に変換する（音声認識）」** 機能も備わっています（Google Chrome / Microsoft Edge の Live Server 環境で動作します）。
-
-```javascript
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const recognition = new SpeechRecognition();
-recognition.lang = 'ja-JP';
-recognition.continuous = true;
-
-recognition.onresult = (event) => {
-  const lastIndex = event.results.length - 1;
-  const text = event.results[lastIndex][0].transcript;
-  console.log('聞き取った言葉:', text);
-
-  if (text.includes('おはよう')) {
-    speak('おはようございます！今日も元気ピヨ！', 1.6, 1.1);
-  }
-};
-
-// 画面クリック等で recognition.start(); を呼ぶと聞き取り開始
-```
 
 ---
 
