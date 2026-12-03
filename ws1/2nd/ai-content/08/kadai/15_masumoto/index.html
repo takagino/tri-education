@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#39231d">
+    <title>Chocolate — 手のひらで、ほどける。</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.4/lib/p5.min.js"></script>
+    <script src="https://p5play.org/v3/planck.min.js"></script>
+    <script src="https://p5play.org/v3/p5play.js"></script>
+    <script src="js/sensor.js"></script>
+    <script src="js/sensor_ani.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100svh; padding: 36px 18px;
+            background: radial-gradient(ellipse at 50% 0%, #654235, #39231d 70%);
+            color: #f7ead5; font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .wrapper { width: min(600px, 100%); }
+        header { text-align: center; padding: 0 0 24px; }
+        .eyebrow { margin: 0 0 12px; color: #d6b68a; font-size: 10px; letter-spacing: .28em; }
+        h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 8vw, 57px);
+            font-weight: 400; letter-spacing: .13em; line-height: 1.2; }
+        .lead { margin: 12px 0 0; font-size: 12px; letter-spacing: .18em; color: #e8d2b5; }
+        .package { background: #f8eedb; padding: 12px; border: 1px solid #d2ae7d;
+            box-shadow: 0 20px 55px #1e0e0c66; border-radius: 3px; }
+        main { line-height: 0; width: 100%; border: 1px solid #d9b98e; }
+        canvas { display: block; width: 100% !important; height: auto !important; image-rendering: pixelated; }
+        .ribbon { margin-top: 12px; padding: 15px 14px; background: #a73431; color: #fff1dc;
+            text-align: center; font-size: 12px; letter-spacing: .05em; line-height: 1.7; }
+        .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+        button { border: 1px solid #a58061; border-radius: 3px; padding: 11px 15px; color: #f6e7d0;
+            background: #ffffff08; font: inherit; font-size: 12px; cursor: pointer; touch-action: manipulation;
+            transition: background .15s, border-color .15s; }
+        button:hover { background: #ffffff12; border-color: #ddbd91; }
+        button:focus-visible { outline: 2px solid #f2d2a4; outline-offset: 4px; }
+        button:disabled { opacity: .5; cursor: default; }
+        #connect-sensor { background: #f1dfc3; border-color: #f1dfc3; color: #4b3025; }
+        #connect-sensor:hover { background: #fff1da; }
+        #demo { user-select: none; -webkit-user-select: none; touch-action: none; }
+        .calibration { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 13px; }
+        .calibration button { font-size: 11px; border: 0; padding: 5px 2px; color: #d3b595;
+            text-decoration: underline; text-underline-offset: 5px; }
+        footer { margin-top: 17px; text-align: center; font-size: 11px; line-height: 1.9; color: #c6aa8f; }
+        footer p { margin: 0; }
+        #connection-status { color: #edd6b5; }
+        @media (max-width: 480px) { body { padding: 24px 14px; } .package { padding: 8px; }
+            header { padding-bottom: 20px; } .controls { margin-top: 19px; } }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <p class="eyebrow">A LITTLE MOMENT OF MAGIC</p>
+            <h1>CHOCOLATE</h1>
+            <p class="lead">手のひらで、ほどける。</p>
+        </header>
+        <section class="package" aria-label="チョコレートのアニメーション">
+            <main id="stage"></main>
+            <div class="ribbon">手を近づけて、少しずつ。<br>あなたの動きに合わせて、チョコが姿を変えます。</div>
+        </section>
+        <div class="controls">
+            <button id="connect-sensor" type="button">Arduinoに接続</button>
+            <button id="demo" type="button">押して試す / SPACE</button>
+        </div>
+        <div class="calibration" aria-label="センサーの距離調整">
+            <button id="calibrate-far" type="button">遠い位置を記録</button>
+            <button id="calibrate-near" type="button">近い位置を記録</button>
+        </div>
+        <footer>
+            <p id="connection-status" role="status">Arduino未接続</p>
+            <p id="sensor-status">スペースキーかボタンで試せます</p>
+        </footer>
+    </div>
+</body>
+</html>

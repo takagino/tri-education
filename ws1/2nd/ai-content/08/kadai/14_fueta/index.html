@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>センサーで動くキャラクター</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.4/lib/p5.min.js"></script>
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 12px; background: #111424; color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+    #connectButton {
+      border: 0; border-radius: 999px; padding: 10px 22px;
+      background: #fff; color: #171b2d; font-size: 14px; font-weight: 700;
+      cursor: pointer;
+    }
+    #connectButton:hover { opacity: .8; }
+    #help { margin: 0; color: #c9cde0; font-size: 12px; text-align: center; }
+    canvas { max-width: calc(100vw - 24px); height: auto !important; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <button id="connectButton" type="button">Arduinoに接続</button>
+  <p id="help">センサーに近づくと立ち止まり、離れると歩き回ります。（未接続時はスペースキーで切り替え）</p>
+</body>
+</html>
