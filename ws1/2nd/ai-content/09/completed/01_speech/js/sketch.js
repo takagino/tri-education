@@ -8,10 +8,10 @@ function setup() {
   hiyoko = new Sprite(250, 140, 64, 64);
   hiyoko.anis.frameDelay = 10;
   hiyoko.addAnis('assets/hiyoko_talk_sheet.png', {
-    idle:   { row: 0, frames: 4 },
-    talk:   { row: 1, frames: 4, frameDelay: 6 },
+    idle: { row: 0, frames: 4 },
+    talk: { row: 1, frames: 4, frameDelay: 6 },
     hungry: { row: 2, frames: 4 },
-    eat:    { row: 3, frames: 4 }
+    eat: { row: 3, frames: 4 }
   });
   hiyoko.changeAni('idle');
 }
@@ -35,8 +35,8 @@ function draw() {
 
 function keyPressed() {
   if (key === '1') speak('ピヨピヨ！ぼくはヒヨコだよ！', 1.7, 1.2);
-  if (key === '2') speak('通常の声でお話しします。', 1.0, 1.0);
-  if (key === '3') speak('ワレワレハ、ウチュウジンダ。', 0.4, 0.85);
+  if (key === '2') speak('普段はこんな声で話すよ。', 1.0, 1.0);
+  if (key === '3') speak('お腹が空いたらこんな声になるよ。', 0.4, 0.85);
 }
 
 function speak(message, pitch = 1.0, rate = 1.0) {
