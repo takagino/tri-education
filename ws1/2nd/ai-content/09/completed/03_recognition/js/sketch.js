@@ -1,8 +1,9 @@
-// 第4章：SpeechRecognition（マイクの言葉を聴き取って返事する）
+// 第4章・練習3の完成コード：SpeechRecognition（言葉で移動・サイズ・背景・返事）
 let hiyoko;
 let recognition;
 let isListening = false;
 let isSpeaking = false;
+let bgColor = '#1a1f36';
 let statusText = '画面をクリックしてマイクをONにしよう！';
 
 function setup() {
@@ -31,7 +32,34 @@ function setup() {
       const text = event.results[lastIndex][0].transcript;
       statusText = `聞き取った言葉：「${text}」`;
 
-      if (text.includes('おはよう')) {
+      // ① 言葉でひよこを移動させる
+      if (text.includes('右')) {
+        hiyoko.x = constrain(hiyoko.x + 60, 32, width - 32);
+        hiyoko.scale.x = Math.abs(hiyoko.scale.x);
+        speak('右へ動くピヨ！', 1.6, 1.1);
+      } else if (text.includes('左')) {
+        hiyoko.x = constrain(hiyoko.x - 60, 32, width - 32);
+        hiyoko.scale.x = -Math.abs(hiyoko.scale.x);
+        speak('左へ動くピヨ！', 1.6, 1.1);
+      }
+      // ② 言葉で大きさや背景色を変える
+      else if (text.includes('大きく')) {
+        let dir = hiyoko.scale.x < 0 ? -1 : 1;
+        hiyoko.scale.x = 1.6 * dir;
+        hiyoko.scale.y = 1.6;
+        speak('大きくなったピヨ！', 1.1, 0.9);
+      } else if (text.includes('小さく')) {
+        let dir = hiyoko.scale.x < 0 ? -1 : 1;
+        hiyoko.scale.x = 0.7 * dir;
+        hiyoko.scale.y = 0.7;
+        speak('小さくなったピヨ！', 1.9, 1.3);
+      } else if (text.includes('おやすみ') || text.includes('夜')) {
+        bgColor = '#0b0c18';
+        speak('おやすみなさいピヨ…', 1.2, 0.9);
+      }
+      // ③ 挨拶・おやつ・好きな言葉への返事
+      else if (text.includes('おはよう')) {
+        bgColor = '#2c3e70';
         speak('おはようございます！今日も元気ピヨ！', 1.6, 1.1);
       } else if (text.includes('おやつ') || text.includes('ごはん')) {
         hiyoko.changeAni(['eat', 'idle']);
@@ -39,6 +67,9 @@ function setup() {
       } else if (text.includes('おなか')) {
         hiyoko.changeAni('hungry');
         speak('ピヨもおなかすいちゃった…', 1.2, 0.9);
+      } else if (text.includes('かわいい')) {
+        hiyoko.changeAni(['eat', 'idle']);
+        speak('えへへ、ありがとうピヨ！', 1.8, 1.2);
       }
     };
   }
@@ -46,18 +77,18 @@ function setup() {
 
 function draw() {
   clear();
-  background('#1a1f36');
+  background(bgColor);
   fill('#ffffff');
   textAlign(CENTER, CENTER);
   textSize(15);
-  text(statusText, width / 2, 230);
+  text(statusText, width / 2, 240);
 }
 
 function mousePressed() {
   if (recognition && !isListening) {
     recognition.start();
     isListening = true;
-    statusText = '🎤 聞き取り中...「おはよう」「おやつ」と話しかけて！';
+    statusText = '🎤 聞き取り中...「右」「大きく」「おやつ」と話しかけて！';
   }
 }
 

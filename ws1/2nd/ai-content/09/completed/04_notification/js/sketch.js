@@ -1,7 +1,8 @@
-// 第4章：Notification API（お腹がすいたら通知＆涙目）
+// 第5章・練習4の完成コード：Notification API（2段階目の空腹最終警告通知を追加）
 let hiyoko;
 let hunger = 100;
 let hasNotified = false;
+let hasZeroNotified = false;
 
 function setup() {
   new Canvas(500, 300);
@@ -23,6 +24,7 @@ function draw() {
 
   hunger = max(0, hunger - 0.15);
 
+  // ① 満腹度30未満になった瞬間の1段階目通知
   if (hunger < 30 && !hasNotified) {
     hiyoko.changeAni('hungry');
 
@@ -33,6 +35,17 @@ function draw() {
     }
     speak('ピヨ！おなかすいたよー！', 1.7, 1.2);
     hasNotified = true;
+  }
+
+  // ② 満腹度0になった瞬間の2段階目（最終警告）通知
+  if (hunger === 0 && !hasZeroNotified) {
+    if (Notification.permission === 'granted') {
+      new Notification('⚠️ ピヨ！もう動けないよ…！', {
+        body: '今すぐエサをあげてください！'
+      });
+    }
+    speak('ピヨ…もうおなかペコペコで動けないよ…', 1.1, 0.85);
+    hasZeroNotified = true;
   }
 
   noStroke();
@@ -55,6 +68,7 @@ function mousePressed() {
 
   hunger = 100;
   hasNotified = false;
+  hasZeroNotified = false;
   hiyoko.changeAni(['eat', 'idle']);
   speak('もぐもぐ、おいしい！', 1.6, 1.1);
 }
