@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08_イベント委譲</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>イベントバブリングとイベント委譲</h1>
+
+    <!-- 演習1：文字サイズ変更（イベント委譲 × closest） -->
+    <section class="demo-box">
+      <h2>文字サイズ変更（親要素1箇所で一括監視）</h2>
+      <div id="font-switcher" class="font-switcher">
+        <button type="button" class="font-btn is-active" data-size="size-small"><span>小</span></button>
+        <button type="button" class="font-btn" data-size="size-medium"><span>標準</span></button>
+        <button type="button" class="font-btn" data-size="size-large"><span>大</span></button>
+      </div>
+      <p id="preview-text" class="preview-text size-small">
+        この文章の文字サイズが、上のボタンに合わせてリアルタイムに切り替わります。
+      </p>
+    </section>
+
+    <!-- 演習2：動的追加要素にも対応できるタスクリスト（イベント委譲の真価） -->
+    <section class="demo-box">
+      <h2>タスクリスト（後から追加された要素の操作）</h2>
+      <div class="input-row">
+        <input type="text" id="task-input" class="text-input" placeholder="新しいタスクを入力">
+        <button type="button" id="add-task-btn" class="action-btn">追加</button>
+      </div>
+      <ul id="task-list" class="task-list">
+        <li class="task-item">
+          <span class="task-title">HTMLとCSSの復習をする</span>
+          <button type="button" class="done-btn">完了</button>
+        </li>
+        <li class="task-item">
+          <span class="task-title">DOMトラバーサルを試す</span>
+          <button type="button" class="done-btn">完了</button>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

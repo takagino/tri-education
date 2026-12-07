@@ -1,0 +1,127 @@
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  padding: 40px 20px;
+  background-color: #f7fafc;
+  color: #2d3748;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.demo-box {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.demo-box h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+/* 演習1：メモカード */
+.memo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.memo-card {
+  padding: 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #f7fafc;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.memo-card.is-active {
+  border-color: #3182ce;
+  background-color: #ebf8ff;
+}
+
+.memo-btn {
+  padding: 8px 16px;
+  background-color: #4299e1;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.memo-detail {
+  display: none;
+  margin: 12px 0 0;
+  color: #4a5568;
+}
+
+.memo-detail.is-visible {
+  display: block;
+}
+
+/* 演習2：FAQアコーディオン */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #edf2f7;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #2d3748;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-question:hover {
+  background-color: #e2e8f0;
+}
+
+.faq-answer {
+  display: none;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.faq-answer p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 親の .faq-item に .is-open が付いたときだけ中身を表示 */
+.faq-item.is-open .faq-answer {
+  display: block;
+}
+
+.faq-item.is-open .faq-question {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08_DOMトラバーサル</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>DOMトラバーサル（要素の相対指定）</h1>
+
+    <!-- 演習1：親要素と隣の要素を辿る練習 -->
+    <section class="demo-box">
+      <h2>カード内の要素操作（parentElement / nextElementSibling）</h2>
+      <div class="memo-list">
+        <div class="memo-card">
+          <button type="button" class="memo-btn">お知らせ 1 を切り替える</button>
+          <p class="memo-detail">1つ目のお知らせの詳細テキストです。</p>
+        </div>
+        <div class="memo-card">
+          <button type="button" class="memo-btn">お知らせ 2 を切り替える</button>
+          <p class="memo-detail">2つ目のお知らせの詳細テキストです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 演習2：複数配置のFAQアコーディオン -->
+    <section class="demo-box">
+      <h2>よくある質問（FAQアコーディオン）</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Q. 営業時間は何時から何時までですか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>A. 平日の 10:00 〜 19:00 まで営業しております（土日祝日は定休です）。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Q. 駐車場は利用できますか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>A. 店舗の裏手に専用駐車場を5台分ご用意しております。無料でご利用いただけます。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Q. 支払い方法は何に対応していますか？</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>A. 現金のほか、各種クレジットカードおよび電子マネー決済に対応しております。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
