@@ -5,7 +5,7 @@
       <stop offset="100%" stop-color="#1e3a8a"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="420" rx="12" fill="url(#g_WIDEMEDIA)"/>
+  <rect width="1000" height="420" fill="url(#g_WIDEMEDIA)"/>
   <circle cx="800.0" cy="84.0" r="92.4" fill="#ffffff" opacity="0.12"/>
   <circle cx="200.0" cy="336.0" r="67.2" fill="#ffffff" opacity="0.1"/>
   <text x="500.0" y="204.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#ffffff">WIDE MEDIA</text>

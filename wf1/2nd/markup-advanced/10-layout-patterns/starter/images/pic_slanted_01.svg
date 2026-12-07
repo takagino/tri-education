@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="480" height="420">
-  <rect width="480" height="420" rx="16" fill="#ffffff"/>
+  <rect width="480" height="420" fill="#ffffff"/>
   <rect x="24" y="24" width="432" height="372" rx="12" fill="#fff7ed"/>
   <!-- Cloud & Server -->
   <g transform="translate(70, 70)">

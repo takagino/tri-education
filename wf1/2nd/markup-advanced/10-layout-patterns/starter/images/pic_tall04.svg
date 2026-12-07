@@ -5,7 +5,7 @@
       <stop offset="100%" stop-color="#0d9488"/>
     </linearGradient>
   </defs>
-  <rect width="400" height="260" rx="12" fill="url(#g_LANDSCAPE04)"/>
+  <rect width="400" height="260" fill="url(#g_LANDSCAPE04)"/>
   <circle cx="320.0" cy="52.0" r="57.2" fill="#ffffff" opacity="0.12"/>
   <circle cx="80.0" cy="208.0" r="41.6" fill="#ffffff" opacity="0.1"/>
   <text x="200.0" y="124.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#ffffff">LANDSCAPE 04</text>
