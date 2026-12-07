@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>複雑なレイアウト パターン集 | Complex Layout Patterns</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- =================================================================
+       Header
+       ================================================================= -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__logo">
+        <a class="header__logo-link" href="#">
+          <img src="./images/logo.svg" alt="LAYOUT PATTERNS" width="230" height="36">
+        </a>
+      </h1>
+      <nav class="gnav">
+        <ul class="gnav__list">
+          <li><a class="gnav__link" href="#grid">3. Grid</a></li>
+          <li><a class="gnav__link" href="#overlap">4. Overlap</a></li>
+          <li><a class="gnav__link" href="#clip">5. clip-path</a></li>
+          <li><a class="gnav__link" href="#scroll">6. Scroll</a></li>
+          <li><a class="gnav__link" href="#typo">7. Typography</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- =================================================================
+         3-1 [Step 1-1] & 7-1 [Step 4-2]: 片側フルブリードGrid ＋ 透かし文字
+         ================================================================= -->
+    <section class="hero-bleed" id="grid">
+      <p class="hero-bleed__watermark" aria-hidden="true">LAYOUT PATTERNS</p>
+
+      <div class="hero-bleed__body">
+        <p class="sec-label">3-1 // FULL-BLEED GRID (+ 7-1 WATERMARK)</p>
+        <h2 class="sec-title sec-title--lg">
+          片側だけ画面端まで広がる<br>フルブリード・グリッド
+        </h2>
+        <p class="sec-text">
+          <code>grid-template-columns: minmax(6%, 1fr) minmax(0, 600px) minmax(0, 600px) minmax(6%, 1fr);</code> で、テキストは1200pxインナーに揃えつつ右側の画像だけ画面端まで伸ばします。
+        </p>
+      </div>
+
+      <div class="hero-bleed__visual">
+        <img src="./images/pic_hero_bleed.svg" alt="フルブリードビジュアル" width="900" height="540">
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3-2 [Step 1-3]: Subgrid（文字数が違っても横ラインを揃える）
+         ================================================================= -->
+    <section class="plans" id="plans">
+      <div class="plans__inner">
+        <div class="sec-head sec-head--center">
+          <p class="sec-label">3-2 // CSS SUBGRID</p>
+          <h2 class="sec-title">文字数が違っても横ラインが揃う Subgrid</h2>
+          <p class="sec-lead">タイトルが1行のカードと2行のカード、本文が長いカードと短いカードが混在しても、すべての横ラインが一直線に揃います。</p>
+        </div>
+
+        <div class="plans__list">
+          <article class="plan-card">
+            <div class="plan-card__pic">
+              <img src="./images/pic_plan01.svg" alt="Starter Plan" width="400" height="220">
+            </div>
+            <h3 class="plan-card__title">スタータープラン</h3>
+            <p class="plan-card__text">個人開発や小規模チーム向けの標準プランです。</p>
+            <a class="plan-card__btn btn btn--primary" href="#">このプランを選ぶ</a>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-card__pic">
+              <img src="./images/pic_plan02.svg" alt="Business Plan" width="400" height="220">
+            </div>
+            <h3 class="plan-card__title">ビジネスプラン<br>（大規模チーム・複数拠点向け）</h3>
+            <p class="plan-card__text">専任サポートと高度なセキュリティ監査ログ、自動バックアップ機能を含む、成長企業に最も選ばれている充実のパッケージです。</p>
+            <a class="plan-card__btn btn btn--primary" href="#">このプランを選ぶ</a>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-card__pic">
+              <img src="./images/pic_plan03.svg" alt="Enterprise Plan" width="400" height="220">
+            </div>
+            <h3 class="plan-card__title">エンタープライズ</h3>
+            <p class="plan-card__text">専用の物理サーバー構築とSLA 99.999%保証を提供するカスタムプラン。</p>
+            <a class="plan-card__btn btn btn--primary" href="#">お問い合わせ</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3-3: ベントーグリッド（大小タイルの混合配置）
+         ================================================================= -->
+    <section class="bento-sec">
+      <div class="bento-sec__inner">
+        <div class="sec-head">
+          <p class="sec-label">3-3 // BENTO GRID</p>
+          <h2 class="sec-title">大小のタイルを組み合わせるベントーグリッド</h2>
+        </div>
+
+        <div class="bento">
+          <div class="bento__item bento__item--large">
+            <span class="bento__tag">span 2 × span 2</span>
+            <h3>メイン機能（大型タイル）</h3>
+            <p>grid-column: span 2; と grid-row: span 2; で縦横2倍のサイズに。</p>
+          </div>
+          <div class="bento__item">
+            <h3>高速処理</h3>
+            <p>1×1 標準タイル</p>
+          </div>
+          <div class="bento__item">
+            <h3>自動バックアップ</h3>
+            <p>1×1 標準タイル</p>
+          </div>
+          <div class="bento__item bento__item--wide">
+            <span class="bento__tag">grid-column: span 2</span>
+            <h3>横長ワイドタイル</h3>
+            <p>横2列分を占有してバナーやグラフを表示。</p>
+          </div>
+          <div class="bento__item">
+            <h3>24時間サポート</h3>
+            <p>1×1 標準タイル</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3-4: ピンタレスト風段組み（マルチカラム：column-count）
+         ================================================================= -->
+    <section class="masonry-sec">
+      <div class="masonry-sec__inner">
+        <div class="sec-head">
+          <p class="sec-label">3-4 // MULTI-COLUMN (MASONRY)</p>
+          <h2 class="sec-title">高さがバラバラな写真を隙間なく並べる</h2>
+        </div>
+
+        <div class="masonry">
+          <figure class="masonry__item"><img src="./images/pic_tall01.svg" alt="作品01" width="400" height="520"></figure>
+          <figure class="masonry__item"><img src="./images/pic_tall02.svg" alt="作品02" width="400" height="300"></figure>
+          <figure class="masonry__item"><img src="./images/pic_tall03.svg" alt="作品03" width="400" height="460"></figure>
+          <figure class="masonry__item"><img src="./images/pic_tall04.svg" alt="作品04" width="400" height="260"></figure>
+          <figure class="masonry__item"><img src="./images/pic_tall05.svg" alt="作品05" width="400" height="380"></figure>
+          <figure class="masonry__item"><img src="./images/pic_tall06.svg" alt="作品06" width="400" height="320"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4-1 [Step 1-2] & 5-1 [Step 2]: 斜め背景 ＋ Gridカード重ね
+         ================================================================= -->
+    <section class="slanted" id="overlap">
+      <div class="slanted__inner">
+        <div class="slanted__body">
+          <p class="sec-label sec-label--light">4-1 &amp; 5-1 // GRID OVERLAP &amp; CLIP-PATH</p>
+          <h2 class="sec-title sec-title--light">
+            斜めカット背景と<br>高さを保ったカード重ね
+          </h2>
+          <p class="sec-text sec-text--light">
+            <code>::before</code> ＋ <code>clip-path: polygon(...)</code> で斜め背景を作り、右側では 12列Gridの <code>grid-row: 1</code> を使って2枚のカードを重ねています。
+          </p>
+        </div>
+
+        <div class="slanted__visuals">
+          <div class="slanted__card slanted__card--main">
+            <img src="./images/pic_slanted_01.svg" alt="クラウドダッシュボード" width="480" height="420">
+          </div>
+          <div class="slanted__card slanted__card--sub">
+            <img src="./images/pic_slanted_02.svg" alt="サーバーステータス" width="380" height="240">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4-2 [Step 3]: 要素の上下にはみ出す画像（ネガティブマージン）
+         ================================================================= -->
+    <section class="protrude">
+      <div class="protrude__inner">
+        <div class="protrude__body">
+          <p class="sec-label sec-label--sky">4-2 // NEGATIVE MARGIN (PROTRUDE)</p>
+          <h2 class="sec-title sec-title--light">
+            帯セクションの上下を突き抜ける<br>立体的なはみ出しレイアウト
+          </h2>
+          <p class="sec-text sec-text--light">
+            帯状セクションの境界を画像が大きくはみ出す表現です。スマホでは崩れないよう、700px以上でのみネガティブマージンを適用します。
+          </p>
+        </div>
+
+        <div class="protrude__visual">
+          <img src="./images/pic_protrude.svg" alt="セキュリティ保護の立体イラスト" width="560" height="540">
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4-3: 写真の下に少し食い込むテキストカード
+         ================================================================= -->
+    <section class="overlap-sec">
+      <div class="overlap-sec__inner">
+        <div class="sec-head sec-head--center">
+          <p class="sec-label">4-3 // NEGATIVE MARGIN (OVERLAP CARD)</p>
+          <h2 class="sec-title">写真の下に少し食い込むテキストカード</h2>
+        </div>
+
+        <div class="overlap-demo">
+          <div class="overlap-demo__pic">
+            <img src="./images/pic_wide.svg" alt="背景写真" width="1000" height="420">
+          </div>
+          <div class="overlap-card">
+            <h3>margin-top: rem(-48); で写真に食い込ませる</h3>
+            <p><code>position: relative; z-index: 2;</code> をセットで指定することで、写真の手前に浮かび上がる定番のカード表現になります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4-4: セクションの途中で背景色をパキッと切り替える
+         ================================================================= -->
+    <section class="half-bg">
+      <div class="half-bg__inner">
+        <div class="sec-head sec-head--center">
+          <p class="sec-label">4-4 // LINEAR-GRADIENT 50% SPLIT</p>
+          <h2 class="sec-title">セクションの途中で背景色をパキッと切り替える</h2>
+        </div>
+
+        <div class="half-bg__card">
+          <p>ネガティブマージンを使わなくても、親の背景に <code>linear-gradient(to bottom, #e2e8f0 50%, #ffffff 50%)</code> を敷くだけで、カードが2色の境界を跨いでいるように見せられます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4-5 [Step 4-1]: 絶対配置による自由なランダム風配置
+         ================================================================= -->
+    <section class="floating">
+      <div class="floating__inner">
+        <div class="floating__body">
+          <p class="sec-label sec-label--accent">4-5 // POSITION: ABSOLUTE</p>
+          <h2 class="floating__title">
+            絶対配置による<br>自由なランダム風配置
+          </h2>
+          <p class="sec-text">
+            PC時は <code>aspect-ratio: 672 / 320;</code> のキャンバス内で <code>position: absolute;</code> 配置し、スマホ表示では2列Gridに自動整列させます。
+          </p>
+        </div>
+
+        <ul class="floating__stage">
+          <li class="floating__card"><img src="./images/logo_partner01.svg" alt="TapFlow" width="220" height="80"></li>
+          <li class="floating__card"><img src="./images/logo_partner02.svg" alt="AccuCore" width="220" height="80"></li>
+          <li class="floating__card"><img src="./images/logo_partner03.svg" alt="NexGrid" width="220" height="80"></li>
+          <li class="floating__card"><img src="./images/logo_partner04.svg" alt="TimeSync" width="220" height="80"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5-2 & 5-3: clip-path（多角形切り抜き）と mask-image（端ぼかし）
+         ================================================================= -->
+    <section class="clip-sec" id="clip">
+      <div class="clip-sec__inner">
+        <div class="sec-head">
+          <p class="sec-label">5-2 &amp; 5-3 // CLIP-PATH &amp; MASK-IMAGE</p>
+          <h2 class="sec-title">画像の多角形切り抜きと端の透明フェード</h2>
+        </div>
+
+        <div class="clip-grid">
+          <div class="clip-box">
+            <div class="skew-card">
+              <img src="./images/pic_plan01.svg" alt="平行四辺形" width="400" height="220">
+            </div>
+            <p class="clip-box__cap">平行四辺形：<code>clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);</code></p>
+          </div>
+
+          <div class="clip-box">
+            <div class="diamond-pic">
+              <img src="./images/pic_plan02.svg" alt="ひし形" width="400" height="220">
+            </div>
+            <p class="clip-box__cap">ひし形：<code>clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);</code></p>
+          </div>
+
+          <div class="clip-box">
+            <div class="fade-edge">
+              <img src="./images/pic_plan03.svg" alt="端フェード" width="400" height="220">
+            </div>
+            <p class="clip-box__cap">端フェード：<code>mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6-1: 片側固定＋片側スクロール（スプリット・スティッキー）
+         ================================================================= -->
+    <section class="sticky-sec" id="scroll">
+      <div class="sticky-sec__inner">
+        <div class="split-sticky">
+          <div class="split-sticky__side">
+            <p class="sec-label">6-1 // SPLIT STICKY</p>
+            <h2 class="sec-title">左側だけ追従固定して<br>右側をスクロールさせる</h2>
+            <p class="sec-text">
+              親Gridに <code>align-items: start;</code> を指定し、左カラムに <code>position: sticky; top: rem(100);</code> を設定しています。先祖に <code>overflow: hidden</code> がないことが必須条件です。
+            </p>
+          </div>
+
+          <div class="split-sticky__main">
+            <div class="sticky-card"><h3>Step 01. ヒアリング</h3><p>課題とゴールを明確にします。</p></div>
+            <div class="sticky-card"><h3>Step 02. 設計・プロトタイプ</h3><p>情報設計とワイヤーフレームを作成します。</p></div>
+            <div class="sticky-card"><h3>Step 03. デザイン・実装</h3><p>レスポンシブかつ高速なUIを構築します。</p></div>
+            <div class="sticky-card"><h3>Step 04. 公開・運用改善</h3><p>計測と改善を継続します。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6-2: 横スクロールカルーセル（scroll-snap-type）
+         ================================================================= -->
+    <section class="snap-sec">
+      <div class="snap-sec__inner">
+        <div class="sec-head">
+          <p class="sec-label">6-2 // SCROLL SNAP CAROUSEL</p>
+          <h2 class="sec-title">JS不要でピタッと止まる横スクロールカルーセル</h2>
+        </div>
+
+        <div class="snap-slider fade-edge">
+          <div class="snap-slider__item"><img src="./images/pic_plan01.svg" alt="Slide 1" width="400" height="220"></div>
+          <div class="snap-slider__item"><img src="./images/pic_plan02.svg" alt="Slide 2" width="400" height="220"></div>
+          <div class="snap-slider__item"><img src="./images/pic_plan03.svg" alt="Slide 3" width="400" height="220"></div>
+          <div class="snap-slider__item"><img src="./images/pic_slanted_02.svg" alt="Slide 4" width="380" height="240"></div>
+          <div class="snap-slider__item"><img src="./images/pic_plan01.svg" alt="Slide 5" width="400" height="220"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7-2, 7-3, 7-4: 文字の特殊表現（グラデ・縁取り・マーカー・縦書き）
+         ================================================================= -->
+    <section class="typo-sec" id="typo">
+      <div class="typo-sec__inner">
+        <div class="sec-head">
+          <p class="sec-label">7-2, 7-3, 7-4 // TYPOGRAPHY EFFECTS</p>
+          <h2 class="sec-title">文字の特殊表現（グラデ・縁取り・マーカー・縦書き）</h2>
+        </div>
+
+        <div class="typo-grid">
+          <div class="typo-card">
+            <p class="typo-card__label">7-2 グラデーション文字 &amp; 縁取り文字</p>
+            <p class="gradient-text">GRADIENT TEXT</p>
+            <p class="outline-text">OUTLINE TEXT</p>
+          </div>
+
+          <div class="typo-card">
+            <p class="typo-card__label">7-3 改行しても途切れないマーカー下線</p>
+            <p class="typo-card__sample">
+              長い見出しが<span class="marker">複数行に改行されても綺麗にラインが引ける</span>蛍光ペン風のマーカー装飾です。
+            </p>
+          </div>
+
+          <div class="typo-card typo-card--vertical">
+            <p class="typo-card__label">7-4 縦書き（PCのみ vertical-rl）</p>
+            <h3 class="vertical-title">静寂と余白の美学</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__copyright"><small>&copy; 2026 Complex Layout Patterns Reference.</small></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <defs>
+    <linearGradient id="g_PORTRAIT03" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#db2777"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="460" rx="12" fill="url(#g_PORTRAIT03)"/>
+  <circle cx="320.0" cy="92.0" r="88.0" fill="#ffffff" opacity="0.12"/>
+  <circle cx="80.0" cy="368.0" r="64.0" fill="#ffffff" opacity="0.1"/>
+  <text x="200.0" y="224.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#ffffff">PORTRAIT 03</text>
+  <text x="200.0" y="250.0" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" letter-spacing="1" fill="rgba(255,255,255,0.8)">400 x 460</text>
+</svg>

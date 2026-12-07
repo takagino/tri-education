@@ -1,0 +1,937 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 1rem;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  padding: 0.125rem 0.375rem;
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+/* =================================================================
+   Common Section Headings & Modules
+   ================================================================= */
+.sec-head {
+  margin-bottom: 2.5rem;
+}
+
+.sec-head--center {
+  max-width: 42.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.sec-label {
+  margin-bottom: 0.625rem;
+  color: #2563eb;
+  font-size: 0.8125rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.sec-label--light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sec-label--sky {
+  color: #93c5fd;
+}
+
+.sec-label--accent {
+  color: #f97316;
+}
+
+.sec-title {
+  margin-bottom: 1rem;
+  color: #0f172a;
+  font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.sec-title--lg {
+  font-size: clamp(1.625rem, 3.2vw, 2.625rem);
+}
+
+.sec-title--light {
+  color: #ffffff;
+}
+
+.sec-text {
+  color: #475569;
+}
+
+.sec-text--light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sec-text--light code {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.sec-lead {
+  color: #475569;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9em 2em;
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* =================================================================
+   Header & Footer
+   ================================================================= */
+.header {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (width >= 700px) {
+  .header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.gnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.gnav__link {
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.gnav__link:hover {
+  color: #2563eb;
+}
+
+.footer {
+  padding: 2rem 0;
+  background-color: #0f172a;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.footer__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =================================================================
+   3-1 [Step 1-1] & 7-1 [Step 4-2]: フルブリードGrid ＋ 透かし文字
+   ================================================================= */
+.hero-bleed {
+  position: relative;
+  padding: 3rem 0 4rem;
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: 6% 1fr 6%;
+  row-gap: 2rem;
+}
+
+@media (width >= 700px) {
+  .hero-bleed {
+    padding: 5rem 0 6rem;
+    grid-template-columns: minmax(6%, 1fr) minmax(0, 37.5rem) minmax(0, 37.5rem) minmax(6%, 1fr);
+    align-items: center;
+    row-gap: 0;
+  }
+}
+
+.hero-bleed__watermark {
+  display: none;
+}
+
+@media (width >= 700px) {
+  .hero-bleed__watermark {
+    display: block;
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: rgba(15, 23, 42, 0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.hero-bleed__body {
+  grid-column: 2 / 3;
+  position: relative;
+  z-index: 1;
+}
+
+@media (width >= 700px) {
+  .hero-bleed__body {
+    padding-right: 3rem;
+  }
+}
+
+.hero-bleed__visual {
+  grid-column: 2 / 3;
+  position: relative;
+  z-index: 1;
+}
+
+@media (width >= 700px) {
+  .hero-bleed__visual {
+    grid-column: 3 / 5;
+  }
+}
+
+.hero-bleed__visual img {
+  width: 100%;
+}
+
+@media (width >= 700px) {
+  .hero-bleed__visual img {
+  }
+}
+
+/* =================================================================
+   3-2 [Step 1-3]: Subgrid
+   ================================================================= */
+.plans {
+  padding: 4.5rem 0;
+}
+
+.plans__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.plans__list {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (width >= 700px) {
+  .plans__list {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: auto;
+  }
+}
+
+.plan-card {
+  display: grid;
+  row-gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+@media (width >= 700px) {
+  .plan-card {
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+}
+
+.plan-card__pic img {
+  width: 100%;
+}
+
+.plan-card__title {
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.plan-card__text {
+  font-size: 0.9375rem;
+}
+
+.plan-card__btn {
+  width: 100%;
+  align-self: end;
+}
+
+/* =================================================================
+   3-4: ベントーグリッド
+   ================================================================= */
+.bento-sec {
+  padding: 4.5rem 0;
+  background-color: #f8fafc;
+}
+
+.bento-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bento {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (width >= 700px) {
+  .bento {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(10rem, auto);
+  }
+}
+
+.bento__item {
+  padding: 1.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bento__item h3 {
+  color: #0f172a;
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.bento__item--large {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
+  border: none;
+}
+
+.bento__item--large h3 {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+@media (width >= 700px) {
+  .bento__item--large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.bento__item--wide {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+@media (width >= 700px) {
+  .bento__item--wide {
+    grid-column: span 2;
+  }
+}
+
+.bento__tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  background-color: rgba(15, 23, 42, 0.15);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* =================================================================
+   3-5: マルチカラム・Masonry風
+   ================================================================= */
+.masonry-sec {
+  padding: 4.5rem 0;
+}
+
+.masonry-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.masonry {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (width >= 700px) {
+  .masonry {
+    column-count: 3;
+  }
+}
+
+.masonry__item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+.masonry__item img {
+  width: 100%;
+}
+
+/* =================================================================
+   4-1 [Step 1-2] & 5-1 [Step 2]: 斜め背景 ＋ Gridカード重ね
+   ================================================================= */
+.slanted {
+  position: relative;
+  padding: 4.5rem 0 6rem;
+}
+
+@media (width >= 700px) {
+  .slanted {
+    padding: 6.25rem 0 7.5rem;
+  }
+}
+
+.slanted::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fb7185 0%, #f97316 55%, #f59e0b 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+  z-index: 0;
+}
+
+@media (width >= 700px) {
+  .slanted::before {
+    width: 78%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%);
+  }
+}
+
+.slanted__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (width >= 700px) {
+  .slanted__inner {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 3rem;
+  }
+}
+
+.slanted__visuals {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+}
+
+.slanted__card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.slanted__card img {
+  width: 100%;
+}
+
+.slanted__card--main {
+  grid-column: 3 / 13;
+  grid-row: 1;
+  z-index: 1;
+}
+
+.slanted__card--sub {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  z-index: 2;
+  transform: translateY(1.5rem);
+}
+
+/* =================================================================
+   4-2 [Step 3]: 要素の上下にはみ出す画像
+   ================================================================= */
+.protrude {
+  position: relative;
+  background-color: #1e40af;
+  color: #ffffff;
+  padding: 3rem 0;
+  margin-block: 3rem;
+}
+
+@media (width >= 700px) {
+  .protrude {
+    padding: 3.5rem 0;
+    margin-block: 7.5rem;
+  }
+}
+
+.protrude__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (width >= 700px) {
+  .protrude__inner {
+    grid-template-columns: 6fr 6fr;
+    column-gap: 3rem;
+  }
+}
+
+.protrude__visual {
+  position: relative;
+  z-index: 2;
+}
+
+@media (width >= 700px) {
+  .protrude__visual {
+    margin-top: -8.75rem;
+    margin-bottom: -8.75rem;
+  }
+}
+
+.protrude__visual img {
+  width: 100%;
+}
+
+/* =================================================================
+   4-3: 写真の下に食い込むカード
+   ================================================================= */
+.overlap-sec {
+  padding: 4.5rem 0;
+}
+
+.overlap-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.overlap-demo {
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+.overlap-demo__pic img {
+  width: 100%;
+}
+
+.overlap-card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  margin: -3rem auto 0;
+  padding: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.overlap-card h3 {
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* =================================================================
+   4-4: linear-gradient 50% 分割背景
+   ================================================================= */
+.half-bg {
+  padding: 4.5rem 0;
+  background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, #ffffff 50%, #ffffff 100%);
+}
+
+.half-bg__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.half-bg__card {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+/* =================================================================
+   4-5 [Step 4-1]: 絶対配置による自由配置
+   ================================================================= */
+.floating {
+  padding: 4.5rem 0;
+  background-color: #f8fafc;
+}
+
+.floating__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (width >= 700px) {
+  .floating__inner {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 3rem;
+  }
+}
+
+.floating__title {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  color: #0f172a;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: bold;
+  line-height: 1.35;
+  position: relative;
+}
+
+.floating__title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 4.5rem;
+  height: 0.1875rem;
+  background-color: #f97316;
+}
+
+.floating__stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (width >= 700px) {
+  .floating__stage {
+    display: block;
+    position: relative;
+    aspect-ratio: 672 / 320;
+  }
+}
+
+.floating__card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+
+.floating__card img {
+  width: 100%;
+}
+
+@media (width >= 700px) {
+  .floating__card {
+    position: absolute;
+    width: 44%;
+  }
+
+  .floating__card:nth-child(1) { top: 6%; left: 2%; }
+  .floating__card:nth-child(2) { top: 0%; right: 4%; }
+  .floating__card:nth-child(3) { bottom: 4%; left: 14%; }
+  .floating__card:nth-child(4) { bottom: 10%; right: 0%; }
+}
+
+/* =================================================================
+   5-2 & 5-3: clip-path 多角形切り抜き ＆ mask-image
+   ================================================================= */
+.clip-sec {
+  padding: 4.5rem 0;
+}
+
+.clip-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.clip-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (width >= 700px) {
+  .clip-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.clip-box__cap {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.skew-card img {
+  width: 100%;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.diamond-pic img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.fade-edge {
+  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.fade-edge img {
+  width: 100%;
+}
+
+/* =================================================================
+   6-1: スプリット・スティッキー
+   ================================================================= */
+.sticky-sec {
+  padding: 4.5rem 0;
+  background-color: #f8fafc;
+}
+
+.sticky-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.split-sticky {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (width >= 700px) {
+  .split-sticky {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  .split-sticky__side {
+    position: sticky;
+    top: 6.25rem;
+  }
+}
+
+.split-sticky__main {
+  display: grid;
+  row-gap: 1.5rem;
+}
+
+.sticky-card {
+  padding: 2.5rem 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.sticky-card h3 {
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* =================================================================
+   6-2: 横スクロールカルーセル（scroll-snap-type）
+   ================================================================= */
+.snap-sec {
+  padding: 4.5rem 0;
+}
+
+.snap-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.snap-slider {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+}
+
+.snap-slider__item {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+}
+
+@media (width >= 700px) {
+  .snap-slider__item {
+    flex: 0 0 36%;
+  }
+}
+
+.snap-slider__item img {
+  width: 100%;
+}
+
+/* =================================================================
+   7-2, 7-3, 7-4: 文字の特殊表現
+   ================================================================= */
+.typo-sec {
+  padding: 4.5rem 0 6rem;
+  background-color: #f8fafc;
+}
+
+.typo-sec__inner {
+  max-width: 1200px;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.typo-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (width >= 700px) {
+  .typo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.typo-card {
+  padding: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.typo-card__label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+.typo-card__sample {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #0f172a;
+  line-height: 1.8;
+}
+
+.typo-card--vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gradient-text {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, #2563eb, #ec4899);
+  background-clip: text;
+  color: transparent;
+}
+
+.outline-text {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.45);
+}
+
+.marker {
+  background: linear-gradient(transparent 60%, rgba(249, 115, 22, 0.35) 60%);
+}
+
+.vertical-title {
+  color: #0f172a;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+@media (width >= 700px) {
+  .vertical-title {
+    writing-mode: vertical-rl;
+    height: 13.75rem;
+  }
+}

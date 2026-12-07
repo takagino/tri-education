@@ -1,0 +1,923 @@
+@use "sass:math";
+@use "sass:map";
+
+// =================================================================
+//  Variables / Functions / Mixins (!kit 準拠)
+// =================================================================
+
+// --- Colors ---
+$color-text: #475569;
+$color-title: #0f172a;
+$color-base: #ffffff;
+$color-primary: #2563eb;
+$color-navy: #1e40af;
+$color-accent: #f97316;
+$color-bg-light: #f8fafc;
+$color-border: #e2e8f0;
+$color-white: #ffffff;
+
+// --- Typography ---
+$font-size-base: 16;
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+
+// --- Breakpoints ---
+$breakpoints: (
+  "md": 700px,
+);
+
+// --- Functions ---
+@function rem($px-value) {
+  @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+@function ls($xd-value) {
+  @return #{math.div($xd-value, 1000)}em;
+}
+
+@function pct($target-px, $parent-px) {
+  @return math.percentage(math.div($target-px, $parent-px));
+}
+
+// --- Mixins ---
+@mixin mq($breakpoint: md) {
+  $width: map.get($breakpoints, $breakpoint);
+
+  @media (width >= $width) {
+    @content;
+  }
+}
+
+@mixin inner($mw: 1200px, $w: 88%) {
+  max-width: $mw;
+  width: $w;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// =================================================================
+//  Base
+// =================================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: $color-base;
+  color: $color-text;
+  font-size: rem(16);
+  font-family: $font-family-gothic;
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  padding: rem(2) rem(6);
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+// =================================================================
+//  Common Section Headings & Modules
+// =================================================================
+.sec-head {
+  margin-bottom: rem(40);
+
+  &--center {
+    max-width: rem(680);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
+.sec-label {
+  margin-bottom: rem(10);
+  color: $color-primary;
+  font-size: rem(13);
+  font-weight: bold;
+  letter-spacing: ls(100);
+
+  &--light {
+    color: rgba($color-white, 0.9);
+  }
+
+  &--sky {
+    color: #93c5fd;
+  }
+
+  &--accent {
+    color: $color-accent;
+  }
+}
+
+.sec-title {
+  margin-bottom: rem(16);
+  color: $color-title;
+  font-size: clamp(rem(24), 2.8vw, rem(34));
+  font-weight: bold;
+  line-height: 1.35;
+
+  &--lg {
+    font-size: clamp(rem(26), 3.2vw, rem(42));
+  }
+
+  &--light {
+    color: $color-white;
+  }
+}
+
+.sec-text {
+  color: $color-text;
+
+  &--light {
+    color: rgba($color-white, 0.9);
+
+    code {
+      background-color: rgba($color-white, 0.18);
+      color: $color-white;
+    }
+  }
+}
+
+.sec-lead {
+  color: $color-text;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9em 2em;
+  font-size: rem(15);
+  font-weight: bold;
+  line-height: 1;
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+  }
+}
+
+// =================================================================
+//  Header & Footer
+// =================================================================
+.header {
+  padding: rem(20) 0;
+  border-bottom: 1px solid $color-border;
+  background-color: rgba($color-white, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__inner {
+    @include inner();
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: rem(12);
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+}
+
+.gnav {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(12) rem(24);
+  }
+
+  &__link {
+    font-size: rem(14);
+    font-weight: bold;
+    color: $color-title;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+.footer {
+  padding: rem(32) 0;
+  background-color: $color-title;
+  color: rgba($color-white, 0.7);
+  text-align: center;
+  font-size: rem(14);
+
+  &__inner {
+    @include inner();
+  }
+}
+
+// =================================================================
+//  3-1 [Step 1-1] & 7-1 [Step 4-2]: フルブリードGrid ＋ 透かし文字
+// =================================================================
+.hero-bleed {
+  position: relative;
+  padding: rem(48) 0 rem(64);
+  overflow-x: clip;
+
+  display: grid;
+  grid-template-columns: 6% 1fr 6%;
+  row-gap: rem(32);
+
+  @include mq(md) {
+    padding: rem(80) 0 rem(96);
+    grid-template-columns:
+      minmax(6%, 1fr)
+      minmax(0, rem(600))
+      minmax(0, rem(600))
+      minmax(6%, 1fr);
+    align-items: center;
+    row-gap: 0;
+  }
+
+  &__watermark {
+    display: none;
+
+    @include mq(md) {
+      display: block;
+      position: absolute;
+      top: rem(24);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(rem(80), 12vw, rem(160));
+      font-weight: 900;
+      letter-spacing: ls(40);
+      color: rgba($color-title, 0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+  }
+
+  &__body {
+    grid-column: 2 / 3;
+    position: relative;
+    z-index: 1;
+
+    @include mq(md) {
+      padding-right: rem(48);
+    }
+  }
+
+  &__visual {
+    grid-column: 2 / 3;
+    position: relative;
+    z-index: 1;
+
+    @include mq(md) {
+      grid-column: 3 / 5;
+    }
+
+    img {
+      width: 100%;
+
+    }
+  }
+}
+
+// =================================================================
+//  3-2 [Step 1-3]: Subgrid
+// =================================================================
+.plans {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(28);
+
+    @include mq(md) {
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: auto;
+    }
+  }
+}
+
+.plan-card {
+  display: grid;
+  row-gap: rem(16);
+  padding: rem(24);
+  border: 1px solid $color-border;
+  background-color: $color-white;
+
+  @include mq(md) {
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+
+  &__pic img {
+    width: 100%;
+  }
+
+  &__title {
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  &__text {
+    font-size: rem(15);
+  }
+
+  &__btn {
+    width: 100%;
+    align-self: end;
+  }
+}
+
+// =================================================================
+//  3-4: ベントーグリッド（Bento Grid）
+// =================================================================
+.bento-sec {
+  padding: rem(72) 0;
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.bento {
+  display: grid;
+  gap: rem(20);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(rem(160), auto);
+  }
+
+  &__item {
+    padding: rem(28);
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      color: $color-title;
+      font-size: rem(18);
+      font-weight: bold;
+      margin-bottom: rem(8);
+    }
+
+    &--large {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: $color-white;
+      border: none;
+
+      h3 {
+        color: $color-white;
+        font-size: rem(24);
+      }
+
+      @include mq(md) {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+
+    &--wide {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+
+      @include mq(md) {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  &__tag {
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: rem(12);
+    padding: rem(4) rem(10);
+    background-color: rgba($color-title, 0.15);
+    font-size: rem(12);
+    font-weight: bold;
+  }
+}
+
+// =================================================================
+//  3-5: マルチカラム・Masonry風（column-count）
+// =================================================================
+.masonry-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.masonry {
+  column-count: 1;
+  column-gap: rem(20);
+
+  @include mq(md) {
+    column-count: 3;
+  }
+
+  &__item {
+    break-inside: avoid;
+    margin-bottom: rem(20);
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// =================================================================
+//  4-1 [Step 1-2] & 5-1 [Step 2]: 斜め背景 ＋ Gridカード重ね
+// =================================================================
+.slanted {
+  position: relative;
+  padding: rem(72) 0 rem(96);
+
+  @include mq(md) {
+    padding: rem(100) 0 rem(120);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fb7185 0%, #f97316 55%, #f59e0b 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+    z-index: 0;
+
+    @include mq(md) {
+      width: 78%;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%);
+    }
+  }
+
+  &__inner {
+    @include inner();
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: rem(40);
+    align-items: center;
+
+    @include mq(md) {
+      grid-template-columns: 5fr 7fr;
+      column-gap: rem(48);
+    }
+  }
+
+  &__visuals {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+  }
+
+  &__card {
+    overflow: hidden;
+    border: 1px solid $color-border;
+    background-color: $color-white;
+
+    img {
+      width: 100%;
+    }
+
+    &--main {
+      grid-column: 3 / 13;
+      grid-row: 1;
+      z-index: 1;
+    }
+
+    &--sub {
+      grid-column: 1 / 8;
+      grid-row: 1;
+      z-index: 2;
+      transform: translateY(rem(24));
+    }
+  }
+}
+
+// =================================================================
+//  4-2 [Step 3]: 要素の上下にはみ出す画像
+// =================================================================
+.protrude {
+  position: relative;
+  background-color: $color-navy;
+  color: $color-white;
+  padding: rem(48) 0;
+  margin-block: rem(48);
+
+  @include mq(md) {
+    padding: rem(56) 0;
+    margin-block: rem(120);
+  }
+
+  &__inner {
+    @include inner();
+    position: relative;
+    display: grid;
+    gap: rem(32);
+    align-items: center;
+
+    @include mq(md) {
+      grid-template-columns: 6fr 6fr;
+      column-gap: rem(48);
+    }
+  }
+
+  &__visual {
+    position: relative;
+    z-index: 2;
+
+    @include mq(md) {
+      margin-top: rem(-140);
+      margin-bottom: rem(-140);
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// =================================================================
+//  4-3: 写真の下に食い込むカード
+// =================================================================
+.overlap-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.overlap-demo {
+  max-width: rem(800);
+  margin: 0 auto;
+
+  &__pic img {
+    width: 100%;
+  }
+}
+
+.overlap-card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  margin: rem(-48) auto 0;
+  padding: rem(32);
+  background-color: $color-white;
+  border: 1px solid $color-border;
+
+  h3 {
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: bold;
+    margin-bottom: rem(8);
+  }
+}
+
+// =================================================================
+//  4-4: linear-gradient 50% 分割背景
+// =================================================================
+.half-bg {
+  padding: rem(72) 0;
+  background: linear-gradient(
+    to bottom,
+    #e2e8f0 0%,
+    #e2e8f0 50%,
+    $color-white 50%,
+    $color-white 100%
+  );
+
+  &__inner {
+    @include inner();
+  }
+
+  &__card {
+    max-width: rem(720);
+    margin: 0 auto;
+    padding: rem(40);
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    text-align: center;
+  }
+}
+
+// =================================================================
+//  4-5 [Step 4-1]: 絶対配置による自由配置
+// =================================================================
+.floating {
+  padding: rem(72) 0;
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+    display: grid;
+    gap: rem(40);
+    align-items: center;
+
+    @include mq(md) {
+      grid-template-columns: 5fr 7fr;
+      column-gap: rem(48);
+    }
+  }
+
+  &__title {
+    margin-bottom: rem(20);
+    padding-bottom: rem(20);
+    color: $color-title;
+    font-size: clamp(rem(24), 2.8vw, rem(36));
+    font-weight: bold;
+    line-height: 1.35;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: rem(72);
+      height: rem(3);
+      background-color: $color-accent;
+    }
+  }
+
+  &__stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(16);
+
+    @include mq(md) {
+      display: block;
+      position: relative;
+      aspect-ratio: 672 / 320;
+    }
+  }
+
+  &__card {
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    overflow: hidden;
+
+
+    img {
+      width: 100%;
+    }
+
+    @include mq(md) {
+      position: absolute;
+      width: 44%;
+
+      &:nth-child(1) { top: 6%; left: 2%; }
+      &:nth-child(2) { top: 0%; right: 4%; }
+      &:nth-child(3) { bottom: 4%; left: 14%; }
+      &:nth-child(4) { bottom: 10%; right: 0%; }
+    }
+  }
+}
+
+// =================================================================
+//  5-2 & 5-3: clip-path 多角形切り抜き ＆ mask-image
+// =================================================================
+.clip-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.clip-grid {
+  display: grid;
+  gap: rem(32);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.clip-box {
+  &__cap {
+    margin-top: rem(16);
+    font-size: rem(14);
+  }
+}
+
+.skew-card img {
+  width: 100%;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.diamond-pic img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.fade-edge {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+
+  img {
+    width: 100%;
+  }
+}
+
+// =================================================================
+//  6-1: スプリット・スティッキー
+// =================================================================
+.sticky-sec {
+  padding: rem(72) 0;
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.split-sticky {
+  display: grid;
+  gap: rem(40);
+
+  @include mq(md) {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  &__side {
+    @include mq(md) {
+      position: sticky;
+      top: rem(100);
+    }
+  }
+
+  &__main {
+    display: grid;
+    row-gap: rem(24);
+  }
+}
+
+.sticky-card {
+  padding: rem(40) rem(32);
+  background-color: $color-white;
+  border: 1px solid $color-border;
+
+  h3 {
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: bold;
+    margin-bottom: rem(8);
+  }
+}
+
+// =================================================================
+//  6-2: 横スクロールカルーセル（scroll-snap-type）
+// =================================================================
+.snap-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.snap-slider {
+  display: flex;
+  gap: rem(20);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: rem(16);
+
+  &__item {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+
+    @include mq(md) {
+      flex: 0 0 36%;
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// =================================================================
+//  7-2, 7-3, 7-4: 文字の特殊表現
+// =================================================================
+.typo-sec {
+  padding: rem(72) 0 rem(96);
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.typo-grid {
+  display: grid;
+  gap: rem(28);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.typo-card {
+  padding: rem(32);
+  background-color: $color-white;
+  border: 1px solid $color-border;
+
+  &__label {
+    font-size: rem(12);
+    font-weight: bold;
+    color: $color-primary;
+    margin-bottom: rem(16);
+  }
+
+  &__sample {
+    font-size: rem(18);
+    font-weight: bold;
+    color: $color-title;
+    line-height: 1.8;
+  }
+
+  &--vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.gradient-text {
+  font-size: rem(32);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: rem(12);
+  background: linear-gradient(90deg, #2563eb, #ec4899);
+  background-clip: text;
+  color: transparent;
+}
+
+.outline-text {
+  font-size: rem(32);
+  font-weight: 900;
+  line-height: 1.2;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba($color-title, 0.45);
+}
+
+.marker {
+  background: linear-gradient(transparent 60%, rgba($color-accent, 0.35) 60%);
+}
+
+.vertical-title {
+  color: $color-title;
+  font-size: rem(24);
+  font-weight: bold;
+  letter-spacing: ls(120);
+
+  @include mq(md) {
+    writing-mode: vertical-rl;
+    height: rem(220);
+  }
+}

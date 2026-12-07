@@ -1,0 +1,796 @@
+@use "sass:math";
+@use "sass:map";
+
+// =================================================================
+//  Variables / Functions / Mixins (!kit 準拠)
+// =================================================================
+
+// --- Colors ---
+$color-text: #475569;
+$color-title: #0f172a;
+$color-base: #ffffff;
+$color-primary: #2563eb;
+$color-navy: #1e40af;
+$color-accent: #f97316;
+$color-bg-light: #f8fafc;
+$color-border: #e2e8f0;
+$color-white: #ffffff;
+
+// --- Typography ---
+$font-size-base: 16;
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+
+// --- Breakpoints ---
+$breakpoints: (
+  "md": 700px,
+);
+
+// --- Functions ---
+@function rem($px-value) {
+  @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+@function ls($xd-value) {
+  @return #{math.div($xd-value, 1000)}em;
+}
+
+@function pct($target-px, $parent-px) {
+  @return math.percentage(math.div($target-px, $parent-px));
+}
+
+// --- Mixins ---
+@mixin mq($breakpoint: md) {
+  $width: map.get($breakpoints, $breakpoint);
+
+  @media (width >= $width) {
+    @content;
+  }
+}
+
+@mixin inner($mw: 1200px, $w: 88%) {
+  max-width: $mw;
+  width: $w;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// =================================================================
+//  Base
+// =================================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: $color-base;
+  color: $color-text;
+  font-size: rem(16);
+  font-family: $font-family-gothic;
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  padding: rem(2) rem(6);
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+// =================================================================
+//  Common Section Headings & Modules
+// =================================================================
+.sec-head {
+  margin-bottom: rem(40);
+
+  &--center {
+    max-width: rem(680);
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
+.sec-label {
+  margin-bottom: rem(10);
+  color: $color-primary;
+  font-size: rem(13);
+  font-weight: bold;
+  letter-spacing: ls(100);
+
+  &--light {
+    color: rgba($color-white, 0.9);
+  }
+
+  &--sky {
+    color: #93c5fd;
+  }
+
+  &--accent {
+    color: $color-accent;
+  }
+}
+
+.sec-title {
+  margin-bottom: rem(16);
+  color: $color-title;
+  font-size: clamp(rem(24), 2.8vw, rem(34));
+  font-weight: bold;
+  line-height: 1.35;
+
+  &--lg {
+    font-size: clamp(rem(26), 3.2vw, rem(42));
+  }
+
+  &--light {
+    color: $color-white;
+  }
+}
+
+.sec-text {
+  color: $color-text;
+
+  &--light {
+    color: rgba($color-white, 0.9);
+
+    code {
+      background-color: rgba($color-white, 0.18);
+      color: $color-white;
+    }
+  }
+}
+
+.sec-lead {
+  color: $color-text;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9em 2em;
+  font-size: rem(15);
+  font-weight: bold;
+  line-height: 1;
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+  }
+}
+
+// =================================================================
+//  Header & Footer
+// =================================================================
+.header {
+  padding: rem(20) 0;
+  border-bottom: 1px solid $color-border;
+  background-color: rgba($color-white, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__inner {
+    @include inner();
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: rem(12);
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+}
+
+.gnav {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(12) rem(24);
+  }
+
+  &__link {
+    font-size: rem(14);
+    font-weight: bold;
+    color: $color-title;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+.footer {
+  padding: rem(32) 0;
+  background-color: $color-title;
+  color: rgba($color-white, 0.7);
+  text-align: center;
+  font-size: rem(14);
+
+  &__inner {
+    @include inner();
+  }
+}
+
+// =================================================================
+//  3-1 & 7-1: フルブリードGrid ＋ 透かし文字
+// =================================================================
+.hero-bleed {
+  position: relative;
+  padding: rem(48) 0 rem(64);
+  overflow-x: clip;
+
+  // TODO [3-1]: SPは「6% 1fr 6%」、PC（@include mq(md)）は4列フルブリードトラックを設定しよう！
+
+  &__watermark {
+    display: none;
+
+    // TODO [7-1]: PC時のみ背後に巨大な透かし文字を絶対配置しよう
+  }
+
+  &__body {
+    // TODO [3-1]: grid-column: 2 / 3; を指定しよう
+  }
+
+  &__visual {
+    // TODO [3-1]: SPは「2 / 3」、PCは「3 / 5」で右端まで伸ばそう
+  }
+}
+
+// =================================================================
+//  3-2: Subgrid
+// =================================================================
+.plans {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+
+  &__list {
+    display: grid;
+    gap: rem(28);
+
+    @include mq(md) {
+      grid-template-columns: repeat(3, 1fr);
+      // TODO [3-2]: grid-auto-rows: auto; を設定しよう
+    }
+  }
+}
+
+.plan-card {
+  display: grid;
+  row-gap: rem(16);
+  padding: rem(24);
+  border: 1px solid $color-border;
+  background-color: $color-white;
+
+  // TODO [3-2]: PC時のみ grid-template-rows: subgrid; と grid-row: span 4; を追加しよう！
+
+  &__pic img {
+    width: 100%;
+  }
+
+  &__title {
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  &__text {
+    font-size: rem(15);
+  }
+
+  &__btn {
+    width: 100%;
+    align-self: end;
+  }
+}
+
+// =================================================================
+//  3-3: ベントーグリッド（Bento Grid）
+// =================================================================
+.bento-sec {
+  padding: rem(72) 0;
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.bento {
+  display: grid;
+  gap: rem(20);
+
+  // TODO [3-3]: PC（@include mq(md)）で grid-template-columns: repeat(3, 1fr); と grid-auto-rows を設定しよう
+
+  &__item {
+    padding: rem(28);
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      color: $color-title;
+      font-size: rem(18);
+      font-weight: bold;
+      margin-bottom: rem(8);
+    }
+
+    &--large {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: $color-white;
+      border: none;
+
+      h3 {
+        color: $color-white;
+        font-size: rem(24);
+      }
+
+      // TODO [3-3]: PC時のみ grid-column: span 2; grid-row: span 2; を追加しよう！
+    }
+
+    &--wide {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+
+      // TODO [3-3]: PC時のみ grid-column: span 2; を追加しよう！
+    }
+  }
+
+  &__tag {
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: rem(12);
+    padding: rem(4) rem(10);
+    background-color: rgba($color-title, 0.15);
+    font-size: rem(12);
+    font-weight: bold;
+  }
+}
+
+// =================================================================
+//  3-4: マルチカラム・Masonry風（column-count）
+// =================================================================
+.masonry-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.masonry {
+  // TODO [3-4]: column-count: 1;（PC時: 3）と column-gap: rem(20); を設定しよう！
+
+  &__item {
+    margin-bottom: rem(20);
+    // TODO [3-4]: break-inside: avoid; を追加してカードが途中で千切れるのを防ごう！
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// =================================================================
+//  4-1 & 5-1: 斜め背景 ＋ Gridカード重ね
+// =================================================================
+.slanted {
+  position: relative;
+  padding: rem(72) 0 rem(96);
+  background-color: #f97316; // TODO [5-1]: &::before ＋ clip-path に置き換えよう！
+
+  @include mq(md) {
+    padding: rem(100) 0 rem(120);
+  }
+
+  // TODO [5-1]: &::before で幅78%のグラデーション背景＋clip-pathを作ろう
+
+  &__inner {
+    @include inner();
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: rem(40);
+    align-items: center;
+
+    @include mq(md) {
+      grid-template-columns: 5fr 7fr;
+      column-gap: rem(48);
+    }
+  }
+
+  &__visuals {
+    // TODO [4-1]: repeat(12, 1fr) のグリッドで2枚のカードを重ねよう！
+    display: grid;
+    gap: rem(16);
+  }
+
+  &__card {
+    overflow: hidden;
+    border: 1px solid $color-border;
+    background-color: $color-white;
+
+    img {
+      width: 100%;
+    }
+
+    // TODO [4-1]: &--main と &--sub に grid-column / grid-row / z-index を設定しよう
+  }
+}
+
+// =================================================================
+//  4-2: 要素の上下にはみ出す画像
+// =================================================================
+.protrude {
+  position: relative;
+  background-color: $color-navy;
+  color: $color-white;
+  padding: rem(48) 0;
+  margin-block: rem(48);
+
+  // TODO [4-2]: PC時は padding: rem(56) 0; margin-block: rem(120); に広げよう
+
+  &__inner {
+    @include inner();
+    position: relative;
+    display: grid;
+    gap: rem(32);
+    align-items: center;
+
+    @include mq(md) {
+      grid-template-columns: 6fr 6fr;
+      column-gap: rem(48);
+    }
+  }
+
+  &__visual {
+    position: relative;
+    z-index: 2;
+
+    // TODO [4-2]: PC時のみ margin-top: rem(-140); margin-bottom: rem(-140); を追加しよう！
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// =================================================================
+//  4-3: 写真の下に食い込むカード
+// =================================================================
+.overlap-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.overlap-demo {
+  max-width: rem(800);
+  margin: 0 auto;
+
+  &__pic img {
+    width: 100%;
+  }
+}
+
+.overlap-card {
+  padding: rem(32);
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  margin-top: rem(16);
+
+  // TODO [4-3]: position: relative; z-index: 2; width: 90%; margin: rem(-48) auto 0; で写真に食い込ませよう！
+
+  h3 {
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: bold;
+    margin-bottom: rem(8);
+  }
+}
+
+// =================================================================
+//  4-4: linear-gradient 50% 分割背景
+// =================================================================
+.half-bg {
+  padding: rem(72) 0;
+  // TODO [4-4]: background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, $color-white 50%, $color-white 100%); を設定しよう！
+
+  &__inner {
+    @include inner();
+  }
+
+  &__card {
+    max-width: rem(720);
+    margin: 0 auto;
+    padding: rem(40);
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    text-align: center;
+  }
+}
+
+// =================================================================
+//  4-5: 絶対配置による自由配置
+// =================================================================
+.floating {
+  padding: rem(72) 0;
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+    display: grid;
+    gap: rem(40);
+    align-items: center;
+
+    @include mq(md) {
+      grid-template-columns: 5fr 7fr;
+      column-gap: rem(48);
+    }
+  }
+
+  &__title {
+    margin-bottom: rem(20);
+    padding-bottom: rem(20);
+    color: $color-title;
+    font-size: clamp(rem(24), 2.8vw, rem(36));
+    font-weight: bold;
+    line-height: 1.35;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: rem(72);
+      height: rem(3);
+      background-color: $color-accent;
+    }
+  }
+
+  &__stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(16);
+
+    // TODO [4-5]: PC時のみ display: block; position: relative; aspect-ratio: 672 / 320; に切り替えよう！
+  }
+
+  &__card {
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+    }
+
+    // TODO [4-5]: PC時のみ position: absolute; width: 44%; にし、&:nth-child(1)〜(4) で座標を指定しよう！
+  }
+}
+
+// =================================================================
+//  5-2 & 5-3: clip-path 多角形切り抜き ＆ mask-image
+// =================================================================
+.clip-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.clip-grid {
+  display: grid;
+  gap: rem(32);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.clip-box {
+  &__cap {
+    margin-top: rem(16);
+    font-size: rem(14);
+  }
+}
+
+.skew-card img {
+  width: 100%;
+  // TODO [5-2]: clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); を設定しよう！
+}
+
+.diamond-pic img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  // TODO [5-2]: clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); を設定しよう！
+}
+
+.fade-edge {
+  // TODO [5-3]: mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%); を設定しよう！
+
+  img {
+    width: 100%;
+  }
+}
+
+// =================================================================
+//  6-1: スプリット・スティッキー
+// =================================================================
+.sticky-sec {
+  padding: rem(72) 0;
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.split-sticky {
+  display: grid;
+  gap: rem(40);
+
+  @include mq(md) {
+    grid-template-columns: 5fr 7fr;
+    // TODO [6-1]: align-items: start; を設定しよう！（これがないと sticky が効かない）
+  }
+
+  &__side {
+    // TODO [6-1]: PC時のみ position: sticky; top: rem(100); を設定しよう！
+  }
+
+  &__main {
+    display: grid;
+    row-gap: rem(24);
+  }
+}
+
+.sticky-card {
+  padding: rem(40) rem(32);
+  background-color: $color-white;
+  border: 1px solid $color-border;
+
+  h3 {
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: bold;
+    margin-bottom: rem(8);
+  }
+}
+
+// =================================================================
+//  6-2: 横スクロールカルーセル（scroll-snap-type）
+// =================================================================
+.snap-sec {
+  padding: rem(72) 0;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.snap-slider {
+  display: grid;
+  gap: rem(20);
+
+  // TODO [6-2]: display: flex; overflow-x: auto; scroll-snap-type: x mandatory; に変更しよう！
+
+  &__item {
+    // TODO [6-2]: flex: 0 0 80%;（PC: 36%）と scroll-snap-align: start; を設定しよう！
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// =================================================================
+//  7-2, 7-3, 7-4: 文字の特殊表現
+// =================================================================
+.typo-sec {
+  padding: rem(72) 0 rem(96);
+  background-color: $color-bg-light;
+
+  &__inner {
+    @include inner();
+  }
+}
+
+.typo-grid {
+  display: grid;
+  gap: rem(28);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.typo-card {
+  padding: rem(32);
+  background-color: $color-white;
+  border: 1px solid $color-border;
+
+  &__label {
+    font-size: rem(12);
+    font-weight: bold;
+    color: $color-primary;
+    margin-bottom: rem(16);
+  }
+
+  &__sample {
+    font-size: rem(18);
+    font-weight: bold;
+    color: $color-title;
+    line-height: 1.8;
+  }
+
+  &--vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.gradient-text {
+  font-size: rem(32);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: rem(12);
+  color: $color-title;
+
+  // TODO [7-2]: background: linear-gradient(90deg, #2563eb, #ec4899); background-clip: text; color: transparent; を設定しよう！
+}
+
+.outline-text {
+  font-size: rem(32);
+  font-weight: 900;
+  line-height: 1.2;
+  color: $color-title;
+
+  // TODO [7-2]: color: transparent; -webkit-text-stroke: 1.5px rgba($color-title, 0.45); を設定しよう！
+}
+
+.marker {
+  // TODO [7-3]: background: linear-gradient(transparent 60%, rgba($color-accent, 0.35) 60%); を設定しよう！
+}
+
+.vertical-title {
+  color: $color-title;
+  font-size: rem(24);
+  font-weight: bold;
+  letter-spacing: ls(120);
+
+  // TODO [7-4]: PC時のみ writing-mode: vertical-rl; height: rem(220); を設定しよう！
+}
