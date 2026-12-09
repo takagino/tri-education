@@ -15,9 +15,11 @@ const MUZZLE_DIST = 66;
 
 const HORIZONTAL_TOLERANCE = 12; // 水平とみなす角度範囲 (-12° 〜 +12°)
 const FIRE_ANGLE = 18;           // 腕を上げて発射する角度 (+18° 以上)
-const CHARGE_RATE = 0.0095;      // 約1.8秒でフルチャージ
+const CHARGE_RATE = 0.0095;       // 約1.8秒でフルチャージ
+const FULL_CHARGE_HOLD_MS = 1000; // フルチャージ後、水平解除から解除までの猶予（1秒）
 
 let charge = 0; // 0.0 〜 1.0
+let nonHorizontalSince = null;
 let muzzleFlash = 0;
 let shakeTimer = 0;
 let showHud = true;
@@ -34,6 +36,7 @@ function preload() {
 
 function setup() {
   new Canvas(960, 540);
+  angleMode(RADIANS);
   noSmooth();
 }
 
@@ -41,12 +44,25 @@ function draw() {
   Sensor.update();
   const angle = Sensor.angle; // +で上向き、-で下向き
 
-  // 水平ならチャージ、それ以外は少しずつ減衰
-  const isHorizontal = abs(angle) <= HORIZONTAL_TOLERANCE;
+  // X・Yが500に近ければチャージ、未完了かつ水平から外れたら少しずつ減衰
+  // フルチャージ到達後は水平解除から1秒間は維持し、1秒経過でチャージ解除する
+  const isHorizontal = Sensor.isChargingReady;
+  const isFireTriggered = Sensor.isFireTriggered;
   if (isHorizontal) {
+    nonHorizontalSince = null;
     charge = min(1.0, charge + CHARGE_RATE);
-  } else if (angle < FIRE_ANGLE) {
-    charge = max(0.0, charge - 0.004);
+  } else if (charge >= 1.0) {
+    if (nonHorizontalSince === null) {
+      nonHorizontalSince = millis();
+    } else if (millis() - nonHorizontalSince >= FULL_CHARGE_HOLD_MS) {
+      charge = 0;
+      nonHorizontalSince = null;
+    }
+  } else {
+    nonHorizontalSince = null;
+    if (!isFireTriggered) {
+      charge = max(0.0, charge - 0.004);
+    }
   }
 
   // バズーカの銃口位置を計算（p5の回転は時計回りが正なので -angle）
@@ -63,10 +79,11 @@ function draw() {
     }
   }
 
-  // フルチャージ状態で腕を上げたら発射！
-  if (charge >= 1.0 && angle >= FIRE_ANGLE) {
-    fireChargeShot(muzzleX, muzzleY, rad);
+  // フルチャージ状態でZ軸（腕を振り上げる）に反応したら水平まっすぐ発射！
+  if (charge >= 1.0 && isFireTriggered) {
+    fireChargeShot(muzzleX, muzzleY);
     charge = 0;
+    nonHorizontalSince = null;
   }
 
   // 画面描画（発射時は少し揺らす）
@@ -78,17 +95,17 @@ function draw() {
 
   image(stageBg, 0, 0, width, height);
 
-  // キャラクター本体
+  // 回転するバズーカ腕（体の奥に描画）
   imageMode(CENTER);
-  image(heroBody, HERO_X, HERO_Y);
-
-  // 回転するバズーカ腕
   push();
   translate(SHOULDER_X, SHOULDER_Y);
   rotate(rad);
   // 肩のピボット位置に合わせて描画
   image(heroArm, 24, 0);
   pop();
+
+  // キャラクター本体（腕の手前に描画）
+  image(heroBody, HERO_X, HERO_Y);
   imageMode(CORNER);
 
   // 銃口のチャージオーラ
@@ -128,7 +145,7 @@ function draw() {
   }
 }
 
-function fireChargeShot(mx, my, rad) {
+function fireChargeShot(mx, my) {
   const shot = new Sprite(mx, my, 64, 64);
   shot.collider = 'none';
   shot.addAnis(shotSheet, {
@@ -136,10 +153,10 @@ function fireChargeShot(mx, my, rad) {
   });
   shot.changeAni('fly');
   shot.scale = 1.45;
-  shot.rotation = degrees(rad);
+  shot.rotation = 0;
   const speed = 15;
-  shot.vel.x = cos(rad) * speed;
-  shot.vel.y = sin(rad) * speed;
+  shot.vel.x = speed;
+  shot.vel.y = 0;
   shots.push(shot);
 
   muzzleFlash = 8;
@@ -147,7 +164,7 @@ function fireChargeShot(mx, my, rad) {
   playFireSound();
 
   for (let i = 0; i < 18; i++) {
-    const a = rad + random(-0.7, 0.7);
+    const a = random(-0.7, 0.7);
     const spd = random(3, 9);
     particles.push({
       x: mx,
@@ -262,10 +279,14 @@ function drawChargeMeter(angle, isHorizontal) {
   fill('#ffffff');
   textAlign(LEFT, BOTTOM);
   textSize(14);
-  let msg = 'バズーカを水平（-12°〜+12°）にしてチャージ！';
+  let msg = Sensor.isConnected
+    ? 'X・Yを500付近（水平）にしてチャージ！'
+    : 'バズーカを水平（-12°〜+12°）にしてチャージ！';
   if (charge >= 1.0) {
     fill('#fde047');
-    msg = 'MAX CHARGE! 腕を上げると発射！（角度 +18°以上）';
+    msg = Sensor.isConnected
+      ? 'MAX CHARGE! 腕を振り上げて発射！（Z反応）'
+      : 'MAX CHARGE! 腕を上げると発射！（角度 +18°以上）';
   } else if (isHorizontal && charge > 0) {
     fill('#7dd3fc');
     msg = `CHARGING... ${Math.floor(charge * 100)}%`;
