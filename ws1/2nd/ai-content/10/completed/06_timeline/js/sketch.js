@@ -1,4 +1,4 @@
-// 第6章：gsap.timeline() でシーンを連続再生するリリックPV風
+// 第7章：gsap.timeline() でシーンを連続再生するリリックPV風
 const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
 
 // シーン1：下から登場して上へ消える

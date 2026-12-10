@@ -1,4 +1,4 @@
-// 第8章：距離センサー（A7）× インタラクティブ・ポスター
+// 第9章：距離センサー（A7）× インタラクティブ・ポスター
 const headlineEl = document.getElementById('headline');
 const subEl = document.getElementById('sub');
 const hudEl = document.getElementById('hud');

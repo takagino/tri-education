@@ -1,4 +1,4 @@
-// 第7章：入力した文字を表示し、クリックで弾け飛ばす
+// 第8章：入力した文字を表示し、クリックで弾け飛ばす
 const wordEl = document.getElementById('word');
 const formEl = document.getElementById('form');
 const inputEl = document.getElementById('text-input');
