@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_08_sensor_typo - 距離センサー×インタラクティブポスター</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .poster {
+      text-align: center;
+    }
+    .headline {
+      font-size: clamp(2.6rem, 8.5vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .char {
+      display: inline-block;
+    }
+    .sub {
+      margin-top: 20px;
+      font-size: 1.15rem;
+      color: #38bdf8;
+      opacity: 0;
+    }
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .connect-btn {
+      position: fixed;
+      bottom: 24px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #0f172a;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud" class="hud">マウス横移動でテスト中（Arduino接続でセンサー反応）</div>
+
+  <div class="poster">
+    <div id="headline" class="headline">COME CLOSER</div>
+    <p id="sub" class="sub">近づくとメッセージが現れるインタラクティブ・ポスター</p>
+  </div>
+
+  <button id="btn-connect" class="connect-btn">Arduinoに接続する</button>
+
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+</body>
+</html>

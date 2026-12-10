@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_01_basic - GSAPの基本</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      overflow: hidden;
+    }
+    .title {
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      margin: 0;
+      cursor: pointer;
+    }
+    .sub {
+      margin-top: 16px;
+      font-size: 1.1rem;
+      color: #94a3b8;
+    }
+    .hint {
+      position: fixed;
+      bottom: 24px;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="title">HELLO TYPO!</h1>
+  <p class="sub">HTMLの文字をGSAPで自由に動かそう</p>
+  <p class="hint">文字または画面をクリックすると再アニメーションします</p>
+
+  <script src="js/sketch.js"></script>
+</body>
+</html>

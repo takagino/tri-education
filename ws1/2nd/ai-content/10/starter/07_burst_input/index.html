@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_07_burst_input - 入力＆クリックで弾ける文字</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      overflow: hidden;
+    }
+    .word {
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      font-weight: 900;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.04em;
+      cursor: pointer;
+      user-select: none;
+    }
+    .char {
+      display: inline-block;
+    }
+    .panel {
+      position: fixed;
+      bottom: 28px;
+      display: flex;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 1rem;
+      width: 220px;
+      padding: 4px 8px;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      background: #f472b6;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="word" class="word">CLICK TO BURST!</div>
+
+  <form id="form" class="panel">
+    <input id="text-input" type="text" placeholder="好きな文字を入力..." maxlength="20">
+    <button type="submit">表示する</button>
+  </form>
+
+  <script src="js/sketch.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_04_variable_font - 可変フォント×CSS変数</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --weight: 400;
+      --tracking: 0.02em;
+      --skew: 0deg;
+    }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #111827;
+      color: #f9fafb;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .morph-text {
+      font-size: clamp(3rem, 11vw, 8rem);
+      font-variation-settings: "wght" var(--weight);
+      letter-spacing: var(--tracking);
+      transform: skewX(var(--skew));
+      line-height: 1;
+      text-align: center;
+      user-select: none;
+    }
+    .info {
+      position: fixed;
+      bottom: 24px;
+      font-size: 0.9rem;
+      color: #9ca3af;
+      font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="morph" class="morph-text">MORPH</div>
+  <p id="info" class="info">マウスを左右・上下に動かして太さと傾きを変形してみよう</p>
+
+  <script src="js/sketch.js"></script>
+</body>
+</html>

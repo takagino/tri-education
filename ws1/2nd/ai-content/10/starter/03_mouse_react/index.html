@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_03_mouse_react - マウスから逃げる文字</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fffbeb;
+      color: #1e293b;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .line {
+      font-size: clamp(2.2rem, 6.5vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+    .char {
+      display: inline-block;
+    }
+    .hint {
+      position: fixed;
+      bottom: 24px;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="line">DONT TOUCH</div>
+    <div class="line">MY LETTERS!</div>
+  </div>
+  <p class="hint">文字にマウスカーソルを近づけてみよう！</p>
+
+  <script src="js/sketch.js"></script>
+</body>
+</html>
