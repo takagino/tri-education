@@ -23,6 +23,7 @@ let nonHorizontalSince = null;
 let wasFullCharge = false;
 let muzzleFlash = 0;
 let shakeTimer = 0;
+let speechTimer = 0;
 let showHud = true;
 let soundEnabled = true;
 let audioCtx = null;
@@ -144,6 +145,16 @@ function draw() {
   }
 
   allSprites.draw();
+
+  // ドット吹き出しセリフ（発射時は「くらえっ！」、チャージ完了中は「準備OK!」）
+  if (speechTimer > 0) {
+    const popOffset = speechTimer > 49 ? (speechTimer - 49) * 2 : 0;
+    drawSpeechBubble(HERO_X - 18, HERO_Y - 118, 'くらえっ！', popOffset);
+    speechTimer--;
+  } else if (charge >= 1.0) {
+    drawSpeechBubble(HERO_X - 18, HERO_Y - 118, '準備OK！', 0);
+  }
+
   pop();
 
   // 足元のチャージゲージ（キャラクターの頭上または右下）
@@ -170,6 +181,7 @@ function fireChargeShot(mx, my) {
 
   muzzleFlash = 8;
   shakeTimer = 10;
+  speechTimer = 55;
   playFireSound();
 
   for (let i = 0; i < 18; i++) {
@@ -263,6 +275,48 @@ function drawMuzzleFlash(mx, my, timer) {
   circle(mx, my, timer * 12);
   fill(255, 230, 80, timer * 24);
   circle(mx, my, timer * 18);
+  pop();
+}
+
+function drawSpeechBubble(x, y, label, popOffset = 0) {
+  push();
+  noStroke();
+  const px = 4; // ドット単位
+  const bw = 136; // 34ドット
+  const bh = 44;  // 11ドット
+  const bx = Math.round(x);
+  const by = Math.round(y + popOffset);
+
+  // 外枠（濃い紺）
+  fill('#0f172a');
+  rect(bx + px, by, bw - px * 2, bh);
+  rect(bx, by + px, bw, bh - px * 2);
+
+  // 内側（白）
+  fill('#ffffff');
+  rect(bx + px, by + px, bw - px * 2, bh - px * 2);
+
+  // 下段のドット影
+  fill('#dbeafe');
+  rect(bx + px, by + bh - px * 2, bw - px * 2, px);
+
+  // 吹き出しのしっぽ（左下向き・階段状ドット）
+  const tx = bx + px * 5;
+  const ty = by + bh;
+  fill('#0f172a');
+  rect(tx - px, ty, px * 4, px);
+  rect(tx - px, ty + px, px * 3, px);
+  rect(tx - px, ty + px * 2, px * 2, px);
+  fill('#ffffff');
+  rect(tx, ty - px, px * 2, px * 2);
+  rect(tx, ty + px, px, px);
+
+  // セリフ文字
+  fill('#0f172a');
+  textAlign(CENTER, CENTER);
+  textStyle(BOLD);
+  textSize(20);
+  text(label, bx + bw / 2 + 2, by + bh / 2 - 1);
   pop();
 }
 
