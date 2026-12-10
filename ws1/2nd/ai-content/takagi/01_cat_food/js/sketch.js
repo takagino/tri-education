@@ -17,6 +17,7 @@ const WALK_SPEED = 3.2;
 
 let prevHasLeft = false;
 let prevHasRight = false;
+let activeSide = null; // 'left' | 'right' | null（後から置いた側を優先）
 let eatTimer = 0;
 let isHappy = false;
 let showHud = true;
@@ -113,29 +114,29 @@ function draw() {
   const hasLeft = Sensor.hasLeft;
   const hasRight = Sensor.hasRight;
 
-  // お皿の有無に合わせて餌の表示を同期
-  leftFood.visible = hasLeft;
-  rightFood.visible = hasRight;
-
-  // お皿を新しく置いた瞬間は「full」にリセット
+  // お皿を新しく置いた瞬間は、その側を優先し「full」にリセット（反対側は非表示）
   if (hasLeft && !prevHasLeft) {
+    activeSide = 'left';
     leftFood.changeAni('full');
     leftFood.ani.frame = 0;
     leftFood.ani.play();
     isHappy = false;
     eatTimer = 0;
-  } else if (!hasLeft && prevHasLeft) {
+  } else if (!hasLeft && prevHasLeft && activeSide === 'left') {
+    activeSide = hasRight ? 'right' : null;
     isHappy = false;
     eatTimer = 0;
   }
 
   if (hasRight && !prevHasRight) {
+    activeSide = 'right';
     rightFood.changeAni('full');
     rightFood.ani.frame = 0;
     rightFood.ani.play();
     isHappy = false;
     eatTimer = 0;
-  } else if (!hasRight && prevHasRight) {
+  } else if (!hasRight && prevHasRight && activeSide === 'right') {
+    activeSide = hasLeft ? 'left' : null;
     isHappy = false;
     eatTimer = 0;
   }
@@ -143,16 +144,16 @@ function draw() {
   prevHasLeft = hasLeft;
   prevHasRight = hasRight;
 
-  // 猫のターゲット決定
+  // 優先側のお皿だけを表示し、猫のターゲットにする
+  const showLeft = activeSide === 'left' && hasLeft;
+  const showRight = activeSide === 'right' && hasRight;
+  leftFood.visible = showLeft;
+  rightFood.visible = showRight;
+
   let targetFood = null;
-  if (hasLeft && hasRight) {
-    // 両方ある場合は近い方へ
-    const distL = abs(cat.x - leftFood.x);
-    const distR = abs(cat.x - rightFood.x);
-    targetFood = distL <= distR ? leftFood : rightFood;
-  } else if (hasLeft) {
+  if (showLeft) {
     targetFood = leftFood;
-  } else if (hasRight) {
+  } else if (showRight) {
     targetFood = rightFood;
   }
 
@@ -243,8 +244,10 @@ function mousePressed() {
 function keyPressed() {
   if (key === '1' || keyCode === 49 || key === 'a' || key === 'A') {
     Sensor.simLeft = !Sensor.simLeft;
+    if (Sensor.simLeft) Sensor.simRight = false;
   } else if (key === '2' || keyCode === 50 || key === 'd' || key === 'D') {
     Sensor.simRight = !Sensor.simRight;
+    if (Sensor.simRight) Sensor.simLeft = false;
   } else if (key === 'h' || key === 'H') {
     showHud = !showHud;
   }

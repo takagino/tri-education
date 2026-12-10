@@ -20,6 +20,7 @@ const FULL_CHARGE_HOLD_MS = 1000; // フルチャージ後、水平解除から�
 
 let charge = 0; // 0.0 〜 1.0
 let nonHorizontalSince = null;
+let wasFullCharge = false;
 let muzzleFlash = 0;
 let shakeTimer = 0;
 let showHud = true;
@@ -71,9 +72,16 @@ function draw() {
   const muzzleY = SHOULDER_Y + sin(rad) * MUZZLE_DIST;
 
   // チャージ中のエネルギー粒子＆効果音
+  if (charge >= 1.0 && !wasFullCharge) {
+    playChargeReady();
+    wasFullCharge = true;
+  } else if (charge < 1.0) {
+    wasFullCharge = false;
+  }
+
   if (isHorizontal && charge > 0.05) {
     spawnChargeParticles(muzzleX, muzzleY, charge);
-    if (frameCount - lastChargeTick > (charge >= 1.0 ? 10 : 14)) {
+    if (frameCount - lastChargeTick > (charge >= 1.0 ? 12 : 10)) {
       playChargeTick(charge);
       lastChargeTick = frameCount;
     }
@@ -84,6 +92,7 @@ function draw() {
     fireChargeShot(muzzleX, muzzleY);
     charge = 0;
     nonHorizontalSince = null;
+    wasFullCharge = false;
   }
 
   // 画面描画（発射時は少し揺らす）
@@ -337,32 +346,82 @@ function ensureAudio() {
 function playChargeTick(level) {
   const ctx = ensureAudio();
   if (!ctx) return;
+  const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  osc.type = 'square';
-  osc.frequency.setValueAtTime(260 + level * 520, ctx.currentTime);
-  gain.gain.setValueAtTime(0.03, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+  osc.type = level >= 1.0 ? 'sine' : 'triangle';
+  const baseFreq = level >= 1.0 ? 920 : 240 + level * 560;
+  osc.frequency.setValueAtTime(baseFreq, now);
+  osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.09);
+  gain.gain.setValueAtTime(level >= 1.0 ? 0.08 : 0.11, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
   osc.connect(gain);
   gain.connect(ctx.destination);
-  osc.start();
-  osc.stop(ctx.currentTime + 0.08);
+  osc.start(now);
+  osc.stop(now + 0.10);
+}
+
+function playChargeReady() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [880, 1320].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + i * 0.05);
+    gain.gain.setValueAtTime(0.16, now + i * 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + i * 0.05);
+    osc.stop(now + i * 0.05 + 0.22);
+  });
 }
 
 function playFireSound() {
   const ctx = ensureAudio();
   if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // 重低音の砲撃スイープ
   const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+  const oscGain = ctx.createGain();
   osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(680, ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.28);
-  gain.gain.setValueAtTime(0.12, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start();
-  osc.stop(ctx.currentTime + 0.28);
+  osc.frequency.setValueAtTime(240, now);
+  osc.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+  oscGain.gain.setValueAtTime(0.28, now);
+  oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+  osc.connect(oscGain);
+  oscGain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.38);
+
+  // 爆発ノイズ（ローパスフィルタ付き）
+  const duration = 0.42;
+  const sampleCount = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < sampleCount; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(1600, now);
+  filter.frequency.exponentialRampToValueAtTime(180, now + duration);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.32, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  noise.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+  noise.start(now);
+  noise.stop(now + duration);
 }
 
 function mousePressed() {
@@ -373,6 +432,7 @@ function mousePressed() {
 }
 
 function keyPressed() {
+  ensureAudio();
   if (key === 'c' || key === 'C') {
     Sensor.calibrateHorizontal();
   } else if (key === 'i' || key === 'I') {
