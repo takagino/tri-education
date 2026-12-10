@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09_ブラウザ標準APIとセンサー連携</title>
+
+    <!-- ① p5.js 本体 -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.4/lib/p5.min.js"></script>
+    <!-- ② 物理演算エンジン Planck.js -->
+    <script src="https://p5play.org/v3/planck.min.js"></script>
+    <!-- ③ p5play v3 本体 -->
+    <script src="https://p5play.org/v3/p5play.js"></script>
+    <!-- ④ メインスケッチ（章ごとにここを切り替えます） -->
+    <script src="js/sensor.js"></script>
+    <script src="js/sketch.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #171a2b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        #game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        #game {
+            width: 760px;
+            height: 600px;
+        }
+
+        #game canvas {
+            display: block;
+        }
+
+        /* メッセージウィンドウ */
+        #message-window {
+            position: relative;
+            box-sizing: border-box;
+            width: 760px;
+            min-height: 120px;
+
+            background: #080808;
+            border: 4px solid #eeeeee;
+            border-radius: 7px;
+
+            padding: 12px 25px 24px;
+
+            box-shadow:
+                inset 0 0 0 3px #555555,
+                0 0 0 2px #222222;
+
+            color: white;
+        }
+
+        /* メッセージ本文 */
+        #message-text {
+            font-family: 'DotGothic16', monospace;
+            font-size: 17px;
+            line-height: 1.6;
+            letter-spacing: 1px;
+
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+
+            min-height: 0;
+        }
+
+        /* 点滅する矢印 */
+        #message-cursor {
+            position: absolute;
+            bottom: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            color: white;
+            font-size: 18px;
+
+            animation: cursorBlink 0.7s infinite;
+        }
+
+        @keyframes cursorBlink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="game-container">
+
+        <div id="game"></div>
+
+        <div id="message-window">
+
+            <div id="message-text"></div>
+
+            <span id="message-cursor">▼</span>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

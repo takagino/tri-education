@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手かざし駐車ゲーム</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/p5.min.js" defer></script>
+  <script src="js/sensor.js" defer></script>
+  <script src="js/parking.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div class="parking-sign" aria-hidden="true">P</div>
+      <div>
+        <h1>手かざし駐車ゲーム</h1>
+        <p>手を近づけるとバック、離すと前進</p>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <section class="play-area" aria-label="駐車場">
+        <div class="board-view">
+          <div id="parking-board"></div>
+          <div id="result-banner" class="result-banner" aria-hidden="true" hidden>
+            <span id="result-mark" class="result-mark"></span>
+            <strong id="result-title"></strong>
+            <span id="result-detail" class="result-detail"></span>
+          </div>
+        </div>
+        <div class="hold-panel">
+          <div>
+            <label for="hold-meter">キープゲージ</label>
+            <output id="hold-time">残り 1.0 秒</output>
+          </div>
+          <progress id="hold-meter" max="1000" value="0"></progress>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="ゲームの操作">
+        <div class="round">
+          <div class="round-clock" role="timer" aria-labelledby="round-time-label">
+            <span id="round-time-label">残り時間</span>
+            <strong id="round-time">10.0 秒</strong>
+          </div>
+          <p id="game-status" role="status">車体全体を枠に入れて、1秒キープ。</p>
+          <button id="game-action" class="primary" type="button" disabled>ゲーム開始</button>
+          <p id="notification-status" class="notification-status"></p>
+        </div>
+
+        <section class="control-group" aria-labelledby="input-heading">
+          <h2 id="input-heading">操作入力</h2>
+          <p id="active-input">スライダーで操作</p>
+          <div class="range-control">
+            <label for="manual-input">試遊スライダー</label>
+            <input id="manual-input" type="range" min="0" max="100" value="0">
+            <div class="range-ends"><span>遠い / 前進</span><span>近い / バック</span></div>
+          </div>
+        </section>
+
+        <section class="control-group" aria-labelledby="arduino-heading">
+          <h2 id="arduino-heading">距離センサー</h2>
+          <button id="connect-arduino" class="secondary" type="button">Arduino に接続</button>
+          <p id="serial-status" role="status">未接続</p>
+          <dl class="readings">
+            <div><dt>現在値（生値）</dt><dd><output id="raw-value">—</output></dd></div>
+            <div><dt>Sensor.value</dt><dd><output id="sensor-value">—</output></dd></div>
+          </dl>
+
+          <details id="calibration">
+            <summary>センサーの調整</summary>
+            <div class="settings">
+              <label>遠いときの生値 <input id="far-value" type="number" step="1" value="120"></label>
+              <label>近いときの生値 <input id="near-value" type="number" step="1" value="600"></label>
+              <p id="calibration-note" role="status">手を離したときと近づけたときの生値を入力。</p>
+            </div>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
