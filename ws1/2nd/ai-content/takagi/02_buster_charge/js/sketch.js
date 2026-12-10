@@ -486,7 +486,7 @@ function speakLine(text) {
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'ja-JP';
   utter.rate = 2.2;  // かなり早口（必要に応じて調整可）
-  utter.pitch = 1.6;  // 高い声
+  utter.pitch = 2.0;  // 高い声
   utter.volume = 1.0;
   window.speechSynthesis.speak(utter);
 }
