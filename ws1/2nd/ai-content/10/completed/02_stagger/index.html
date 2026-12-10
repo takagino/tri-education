@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_02_stagger - 1文字ずつ動かす</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+      color: #ffffff;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      overflow: hidden;
+    }
+    .logo {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .char {
+      display: inline-block;
+      cursor: pointer;
+    }
+    .controls {
+      margin-top: 40px;
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <div id="logo" class="logo">CREATIVE CODING</div>
+
+  <div class="controls">
+    <button id="btn-wave">ウェーブ登場</button>
+    <button id="btn-bounce">ランダム跳ね</button>
+    <button id="btn-spin">くるっと回転</button>
+  </div>
+
+  <script src="js/sketch.js"></script>
+</body>
+</html>
