@@ -75,6 +75,7 @@ function draw() {
   // チャージ中のエネルギー粒子＆効果音
   if (charge >= 1.0 && !wasFullCharge) {
     playChargeReady();
+    speakLine('準備オッケー！');
     wasFullCharge = true;
   } else if (charge < 1.0) {
     wasFullCharge = false;
@@ -183,6 +184,7 @@ function fireChargeShot(mx, my) {
   shakeTimer = 10;
   speechTimer = 55;
   playFireSound();
+  speakLine('くらえっ！');
 
   for (let i = 0; i < 18; i++) {
     const a = random(-0.7, 0.7);
@@ -476,6 +478,17 @@ function playFireSound() {
   noiseGain.connect(ctx.destination);
   noise.start(now);
   noise.stop(now + duration);
+}
+
+function speakLine(text) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ja-JP';
+  utter.rate = 2.2;  // かなり早口（必要に応じて調整可）
+  utter.pitch = 1.6;  // 高い声
+  utter.volume = 1.0;
+  window.speechSynthesis.speak(utter);
 }
 
 function mousePressed() {
