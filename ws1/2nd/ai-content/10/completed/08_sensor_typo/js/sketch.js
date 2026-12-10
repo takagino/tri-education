@@ -1,4 +1,4 @@
-// 第9章：距離センサー（A7）× インタラクティブ・ポスター
+// 第9章：距離センサー（A7）× タイムライン連携ポスター
 const headlineEl = document.getElementById('headline');
 const subEl = document.getElementById('sub');
 const hudEl = document.getElementById('hud');
@@ -7,21 +7,43 @@ const btnConnect = document.getElementById('btn-connect');
 const text = headlineEl.textContent;
 headlineEl.innerHTML = '';
 
-// 各文字ごとに「遠い時のバラバラな位置・角度」を記憶させておく
-const charData = [];
 for (const ch of text) {
   const span = document.createElement('span');
   span.className = 'char';
   span.textContent = ch === ' ' ? '\u00A0' : ch;
   headlineEl.appendChild(span);
-
-  charData.push({
-    el: span,
-    randX: gsap.utils.random(-280, 280),
-    randY: gsap.utils.random(-180, 180),
-    randRot: gsap.utils.random(-120, 120)
-  });
 }
+
+// 1. タイムラインを一時停止状態（paused: true）で作っておく
+const tl = gsap.timeline({ paused: true });
+
+// ステップA：バラバラに散らばった文字が順番に集まる
+tl.from('.char', {
+  x: () => gsap.utils.random(-280, 280),
+  y: () => gsap.utils.random(-180, 180),
+  rotation: () => gsap.utils.random(-120, 120),
+  scale: 0.6,
+  opacity: 0.25,
+  duration: 1.0,
+  stagger: 0.04,
+  ease: 'power2.out'
+})
+// ステップB：文字がシアンに光り、背景も少し明るくなる
+.to('.char', {
+  color: '#38bdf8',
+  scale: 1.12,
+  duration: 0.5,
+  stagger: 0.02
+})
+.to('body', {
+  backgroundColor: '#1e293b',
+  duration: 0.5
+}, '<')
+// ステップC：サブタイトルが下から浮かび上がる
+.fromTo(subEl,
+  { y: 24, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.5 }
+);
 
 let simValue = 0; // 未接続時のマウステスト値（0.0〜1.0）
 
@@ -36,30 +58,14 @@ btnConnect.addEventListener('click', async () => {
   }
 });
 
-// 毎フレーム更新して「遠い＝散らばる」「近い＝ピタッと整列」を制御
+// 2. センサー値（0.0〜1.0）でタイムラインの再生位置を直接コントロール！
 function loop() {
   if (Sensor.isConnected) {
     Sensor.update();
   }
   const v = Sensor.isConnected ? Sensor.value : simValue;
-  const scatter = 1.0 - v; // 遠いほど 1.0、近いほど 0.0
 
-  for (const item of charData) {
-    gsap.set(item.el, {
-      x: item.randX * scatter,
-      y: item.randY * scatter,
-      rotation: item.randRot * scatter,
-      scale: 0.7 + v * 0.45,
-      opacity: 0.25 + v * 0.75,
-      color: v > 0.75 ? '#38bdf8' : '#f8fafc'
-    });
-  }
-
-  // 近づいたらサブタイトルが浮かび上がる
-  gsap.set(subEl, {
-    opacity: v > 0.7 ? (v - 0.7) / 0.3 : 0,
-    y: (1 - v) * 20
-  });
+  tl.progress(v);
 
   if (Sensor.isConnected) {
     hudEl.textContent = `Arduino接続中 | Sensor: ${v.toFixed(2)} (raw: ${Sensor.rawValue})`;
