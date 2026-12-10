@@ -6,10 +6,10 @@ const Sensor = {
   leftValue: 0,    // 0.0（お皿なし）〜 1.0（お皿あり）
   rightValue: 0,   // 0.0（お皿なし）〜 1.0（お皿あり）
 
-  // 距離センサーのアナログ値の範囲（環境・箱の高さに合わせて調整）
-  minVal: 50,     // 遠い時（お皿を乗せていない時）
-  maxVal: 600,     // 近い時（お皿を乗せた時）
-  threshold: 0.45, // お皿ありと判定するしきい値（0.0〜1.0）
+  // 距離センサーのしきい値範囲（この範囲内でお皿あり＝餌が出る）
+  minTriggerVal: 250,
+  maxTriggerVal: 400,
+  threshold: 0.5,  // お皿ありと判定する内部しきい値（0.0〜1.0）
 
   // キーボードテスト用フラグ（未接続時の動作確認・撮影用）
   simLeft: false,
@@ -58,13 +58,13 @@ const Sensor = {
 
   update() {
     if (this.isConnected) {
-      const clampedL = constrain(this.leftRaw, this.minVal, this.maxVal);
-      const mappedL = map(clampedL, this.minVal, this.maxVal, 0.0, 1.0);
-      this.leftValue = lerp(this.leftValue, mappedL, 0.25);
+      const targetL =
+        this.leftRaw >= this.minTriggerVal && this.leftRaw <= this.maxTriggerVal ? 1.0 : 0.0;
+      this.leftValue = lerp(this.leftValue, targetL, 0.35);
 
-      const clampedR = constrain(this.rightRaw, this.minVal, this.maxVal);
-      const mappedR = map(clampedR, this.minVal, this.maxVal, 0.0, 1.0);
-      this.rightValue = lerp(this.rightValue, mappedR, 0.25);
+      const targetR =
+        this.rightRaw >= this.minTriggerVal && this.rightRaw <= this.maxTriggerVal ? 1.0 : 0.0;
+      this.rightValue = lerp(this.rightValue, targetR, 0.35);
     } else {
       // 未接続時はキーボードのテスト状態を使う
       this.leftValue = lerp(this.leftValue, this.simLeft ? 1.0 : 0.0, 0.25);
