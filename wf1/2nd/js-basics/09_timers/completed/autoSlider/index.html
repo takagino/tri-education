@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09_課題：自動再生スライドショー</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="slider-wrapper">
+    <header class="page-header">
+      <h1>季節の風景ギャラリー</h1>
+      <p id="slider-status" class="status-badge">自動再生中（3秒間隔）</p>
+    </header>
+
+    <!-- スライドショー本体 -->
+    <div id="slider-box" class="slider-box">
+      <div class="slide-view">
+        <img id="slide-img" class="slide-img" src="https://picsum.photos/id/1015/800/420" alt="風景写真">
+        <div class="slide-caption">
+          <span id="slide-tag" class="slide-tag">SPRING</span>
+          <h2 id="slide-title">タイトル</h2>
+        </div>
+      </div>
+
+      <!-- 前へ / 次へ ボタン -->
+      <button type="button" id="prev-btn" class="nav-btn prev-btn">‹</button>
+      <button type="button" id="next-btn" class="nav-btn next-btn">›</button>
+    </div>
+
+    <!-- インジケーター（丸ボタン） -->
+    <div id="dots-container" class="dots-container">
+      <button type="button" class="dot-btn is-active"></button>
+      <button type="button" class="dot-btn"></button>
+      <button type="button" class="dot-btn"></button>
+      <button type="button" class="dot-btn"></button>
+    </div>
+  </div>
+</body>
+</html>

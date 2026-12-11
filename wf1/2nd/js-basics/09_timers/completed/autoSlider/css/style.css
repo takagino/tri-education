@@ -1,0 +1,146 @@
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #edf2f7;
+  color: #2d3748;
+  padding: 40px 20px;
+}
+
+.slider-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.status-badge {
+  margin: 0;
+  padding: 6px 14px;
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.status-badge.is-paused {
+  background-color: #fefcbf;
+  color: #975a16;
+}
+
+/* スライドショー本体 */
+.slider-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background-color: #1a202c;
+}
+
+.slide-view {
+  position: relative;
+}
+
+.slide-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  color: #ffffff;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  background-color: #3182ce;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.slide-caption h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* 前へ / 次へ ボタン */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #2d3748;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.nav-btn:hover {
+  background-color: #ffffff;
+}
+
+.prev-btn {
+  left: 16px;
+}
+
+.next-btn {
+  right: 16px;
+}
+
+/* ドットインジケーター */
+.dots-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dot-btn {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background-color: #cbd5e0;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.dot-btn.is-active {
+  background-color: #3182ce;
+  transform: scale(1.3);
+}

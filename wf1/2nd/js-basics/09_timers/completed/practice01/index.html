@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09_タイマー処理の基本</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>タイマー処理の基本（setTimeout / setInterval）</h1>
+
+    <!-- 演習1：2秒間だけ表示が変わるコピーボタン -->
+    <section class="demo-box">
+      <h2>シェア用URLコピー（setTimeout）</h2>
+      <p class="sub-text">ボタンを押すと2秒間だけ「コピーしました」と表示され、自動で元に戻ります。</p>
+      <button type="button" id="copy-btn" class="action-btn">URLをコピー</button>
+    </section>
+
+    <!-- 演習2：ボタンで始まる1秒カウンター -->
+    <section class="demo-box">
+      <h2>1秒カウンター（setInterval）</h2>
+      <p id="counter-display" class="counter-text">現在のカウント：0</p>
+      <button type="button" id="counter-start-btn" class="action-btn">カウント開始</button>
+    </section>
+
+    <!-- 演習3：3秒後に自動で消えるトースト通知 -->
+    <section class="demo-box">
+      <h2>自動消去トースト通知（setTimeout ＋ clearTimeout）</h2>
+      <p class="sub-text">ボタンを押すと右下に通知が表示され、3秒後に自動で消えます。</p>
+      <button type="button" id="save-btn" class="action-btn">データを保存する</button>
+    </section>
+
+    <!-- 演習4：ストップウォッチ（setInterval / clearInterval） -->
+    <section class="demo-box">
+      <h2>シンプルストップウォッチ（setInterval）</h2>
+      <div id="timer-display" class="timer-display">0</div>
+      <div class="btn-group">
+        <button type="button" id="start-btn" class="action-btn">スタート</button>
+        <button type="button" id="stop-btn" class="sub-btn">ストップ</button>
+        <button type="button" id="reset-btn" class="sub-btn">リセット</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- トースト通知本体 -->
+  <div id="toast" class="toast">変更内容を保存しました。</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09_カウントダウンとホバー連携</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>条件自動停止とマウスイベント連携</h1>
+
+    <!-- 演習1：5秒カウントダウン＆自動停止 -->
+    <section class="demo-box">
+      <h2>5秒カウントダウン（0で自動停止）</h2>
+      <div id="countdown-display" class="countdown-display">5</div>
+      <p id="countdown-status" class="sub-text">スタートボタンを押してください</p>
+      <button type="button" id="countdown-btn" class="action-btn">カウントダウン開始</button>
+    </section>
+
+    <!-- 演習2：マウスホバーで一時停止するニュースティッカー -->
+    <section class="demo-box">
+      <h2>ホバーで止まるニュースティッカー</h2>
+      <div id="ticker-box" class="ticker-box">
+        <span class="ticker-badge">NEWS</span>
+        <span id="ticker-text" class="ticker-text">最新情報を読み込み中...</span>
+      </div>
+      <p id="hover-status" class="sub-text">状態：自動再生中（マウスを乗せると一時停止）</p>
+    </section>
+  </div>
+</body>
+</html>
