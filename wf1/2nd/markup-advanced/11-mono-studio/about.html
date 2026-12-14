@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | MONO STUDIO</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Header Module（共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo">
+        <a href="./index.html">
+          <img src="./images/logo.svg" alt="MONO STUDIO" width="220" height="32">
+        </a>
+      </div>
+      <nav class="gnav">
+        <ul class="gnav__list">
+          <li><a class="gnav__link" href="./index.html">Home</a></li>
+          <li><a class="gnav__link gnav__link--active" href="./about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- =================================================================
+         Section 1: Partners（ワイドキャンバスでのサイズ違いランダム風配置）
+         ================================================================= -->
+    <section class="partners">
+      <div class="partners__inner">
+        <div class="sec-head sec-head--center">
+          <p class="sec-head__label">OUR PARTNERS</p>
+          <h1 class="sec-head__title sec-head__title--lg">多様な領域の企業と共創するネットワーク</h1>
+          <p class="sec-head__lead">
+            スタートアップから大手メーカーまで、幅広い業界のパートナーと共に新しいデジタル体験を生み出しています。
+          </p>
+        </div>
+
+        <ul class="partners__stage">
+          <li class="partners__card">
+            <img src="./images/pic_partner01.svg" alt="Partner 01" width="240" height="96">
+          </li>
+          <li class="partners__card">
+            <img src="./images/pic_partner02.svg" alt="Partner 02" width="240" height="96">
+          </li>
+          <li class="partners__card">
+            <img src="./images/pic_partner03.svg" alt="Partner 03" width="240" height="96">
+          </li>
+          <li class="partners__card">
+            <img src="./images/pic_partner04.svg" alt="Partner 04" width="240" height="96">
+          </li>
+          <li class="partners__card">
+            <img src="./images/pic_partner05.svg" alt="Partner 05" width="240" height="96">
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         Section 2: Plans（文字数が違っても横ラインが揃う Subgrid）
+         ================================================================= -->
+    <section class="plans">
+      <div class="plans__inner">
+        <div class="sec-head sec-head--center">
+          <p class="sec-head__label">SERVICE PLANS</p>
+          <h2 class="sec-head__title">目的に合わせた制作プラン</h2>
+          <p class="sec-head__lead">プロジェクトの規模やフェーズに応じて、最適な体制をご提案します。</p>
+        </div>
+
+        <div class="plans__list">
+          <!-- 共通 card モジュール + subgrid 用 card--plan モディファイヤー -->
+          <article class="card card--plan">
+            <div class="card__pic">
+              <img src="./images/pic_plan01.svg" alt="Starter Plan" width="400" height="240">
+            </div>
+            <h3 class="card__title">ライトプラン</h3>
+            <p class="card__text">小規模なLPやコーポレートサイトをスピーディに立ち上げるプランです。</p>
+            <a class="card__btn btn btn--outline" href="#">詳しく見る</a>
+          </article>
+
+          <article class="card card--plan">
+            <div class="card__pic">
+              <img src="./images/pic_plan02.svg" alt="Standard Plan" width="400" height="240">
+            </div>
+            <h3 class="card__title">スタンダードプラン<br>（ブランド刷新・CMS構築）</h3>
+            <p class="card__text">情報設計・アートディレクション・レスポンシブ実装・CMS導入までを一貫してサポートする、最も選ばれている標準パッケージです。</p>
+            <a class="card__btn btn btn--primary" href="#">詳しく見る</a>
+          </article>
+
+          <article class="card card--plan">
+            <div class="card__pic">
+              <img src="./images/pic_plan03.svg" alt="Enterprise Plan" width="400" height="240">
+            </div>
+            <h3 class="card__title">デザインパートナー</h3>
+            <p class="card__text">専任チームが継続的に伴走し、プロダクトのUI改善やデザインシステム運用を行う月額プラン。</p>
+            <a class="card__btn btn btn--outline" href="#">詳しく見る</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Module（共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__copyright"><small>&copy; 2026 MONO STUDIO.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
