@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96" width="240" height="96">
-  <rect width="240" height="96" fill="#1e3a8a"/>
-  <line x1="0" y1="0" x2="240" y2="96" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-  <line x1="240" y1="0" x2="0" y2="96" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-  <text x="120" y="42" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#ffffff">PARTNER 05</text>
-  <text x="120" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,0.7)">240 x 96 px</text>
+  <rect width="240" height="96" fill="#ffffff"/>
+  <g transform="translate(28, 28)">
+    <circle cx="16" cy="22" r="10" fill="#f97316"/>
+    <line x1="2" y1="26" x2="30" y2="26" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="42" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#0f172a">SOLA</text>
+    <text x="42" y="38" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="2.5" fill="#64748b">PUBLISHING</text>
+  </g>
 </svg>
