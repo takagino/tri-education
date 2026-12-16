@@ -1,0 +1,465 @@
+@use "sass:math";
+@use "sass:map";
+
+// --- Variables ---
+
+// Colors
+$color-text: #475569;
+$color-title: #0F172A;
+$color-accent: #2563EB;
+$color-bg: #F1F5F9;
+$color-border: #E2E8F0;
+
+// Typography
+$font-size-base: 16;
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+$font-family-mincho: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+
+// Breakpoints
+$breakpoints: (
+    "md": 700px,
+    // 一般的なタブレット
+);
+
+// --- Functions ---
+
+// pxをemに変換
+@function em($px-value, $font-size-self: 16) {
+    @return #{math.div($px-value, $font-size-self)}em;
+}
+
+
+// pxをremに変換
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XD/Figmaのトラッキング値をemに変換
+@function ls($xd-value) {
+    @return #{math.div($xd-value, 1000)}em;
+}
+
+// 親要素の幅に対する「%」を自動計算
+@function pct($target-px, $parent-px) {
+    @return math.percentage(math.div($target-px, $parent-px));
+}
+
+// --- Mixins ---
+
+// メディアクエリ（モバイルファースト）
+@mixin mq($breakpoint: md) {
+    $width: map.get($breakpoints, $breakpoint);
+
+    @media (width >=$width) {
+        @content;
+    }
+}
+
+// インナーコンテナ幅の指定
+@mixin inner($mw: 1200px, $w: 88%) {
+    max-width: $mw;
+    width: $w;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body {
+    color: $color-text;
+    font-size: rem(16);
+    font-family: $font-family-gothic;
+    line-height: math.div(28, 16);
+    letter-spacing: ls(0);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+/* Module */
+.intro {
+    &__label {
+        margin-bottom: rem(16);
+        color: $color-accent;
+        font-size: rem(12);
+        font-weight: bold;
+        letter-spacing: ls(120);
+        text-transform: uppercase;
+    }
+
+    &__title {
+        margin-bottom: rem(32);
+        color: $color-title;
+        font-size: clamp(rem(26), 3.3vw, rem(40));
+        font-weight: bold;
+        line-height: math.div(32, 26);
+    }
+}
+
+.card {
+    padding: rem(24);
+    border: 1px solid $color-border;
+    display: grid;
+    gap: rem(16);
+
+    &__body {
+        display: grid;
+        gap: rem(20);
+    }
+
+    &__label {
+        display: inline-block;
+        width: fit-content;
+        padding: rem(4) rem(10);
+        color: $color-accent;
+        font-size: rem(11);
+        font-weight: bold;
+        letter-spacing: ls(80);
+        text-transform: uppercase;
+        background-color: $color-bg;
+    }
+
+    &__title {
+        color: $color-title;
+        font-size: rem(20);
+        font-weight: bold;
+        line-height: math.div(24, 20);
+    }
+
+    &__text {
+        font-size: rem(14);
+    }
+}
+
+.btn {
+    display: block;
+    width: rem(172);
+    padding: rem(14);
+    border: 1px solid;
+    color: $color-title;
+    font-size: rem(14);
+    font-weight: bold;
+    line-height: 1;
+    letter-spacing: ls(50);
+    text-align: center;
+    transition: .2s;
+
+    &:hover {
+        color: #fff;
+        background-color: $color-title;
+    }
+}
+
+/* layout */
+.header {
+    position: sticky;
+    top: 0;
+    padding: rem(24) 0;
+    border-bottom: 1px solid $color-border;
+    background-color: #fff;
+
+    &__inner {
+        @include inner();
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.gnav {
+    &__list {
+        display: grid;
+        grid-auto-flow: column;
+        gap: rem(24);
+
+        a {
+            font-weight: bold;
+
+            &:hover {
+                padding-bottom: rem(4);
+                border-bottom: 2px solid;
+            }
+        }
+    }
+
+    &__active {
+        padding-bottom: rem(4);
+        border-bottom: 2px solid;
+    }
+}
+
+.footer {
+    padding: rem(32) 0;
+    background-color: $color-title;
+    color: #fff;
+    text-align: center;
+
+    &__inner {
+        @include inner();
+    }
+
+    &__copy {
+        font-size: rem(13);
+        line-height: 1;
+    }
+}
+
+/* index.html */
+.hero {
+    padding-top: clamp(rem(120), 16.5vw, rem(198));
+    padding-bottom: clamp(rem(160), 20.8vw, rem(250));
+    background: url(../images/bg_hero.png) no-repeat center / cover;
+
+    &__inner {
+        @include inner();
+    }
+
+    &__lead {
+        color: #fff;
+        font-size: clamp(rem(36), 5.3vw, rem(64));
+        font-weight: bold;
+        line-height: math.div(42, 36);
+        letter-spacing: ls(20);
+        text-align: center;
+    }
+
+    .outline {
+        color: transparent;
+        -webkit-text-stroke: 1.5px #fff;
+    }
+}
+
+.works {
+    padding: rem(64) 0;
+
+    @include mq() {
+        padding: rem(96) 0;
+    }
+
+    &__inner {
+        @include inner();
+        display: grid;
+        align-items: start;
+        row-gap: rem(40);
+
+        @include mq() {
+            grid-template-columns: 520fr 616fr;
+            column-gap: rem(64);
+        }
+    }
+
+    &__intro {
+
+        @include mq() {
+            position: sticky;
+            top: rem(100);
+        }
+
+        .btn {
+            margin-top: rem(40);
+        }
+    }
+
+    &__list {
+        display: grid;
+        gap: rem(32);
+    }
+}
+
+.services {
+    padding: rem(64) 0;
+    background-color: $color-bg;
+
+    @include mq() {
+        padding: rem(96) 0;
+    }
+
+    &__inner {
+        @include inner();
+    }
+
+    &__intro {
+        margin-bottom: rem(40);
+        text-align: center;
+    }
+
+    &__list {
+        display: grid;
+        gap: rem(16);
+
+        @include mq() {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: minmax(rem(180), auto);
+        }
+    }
+
+    &__item {
+        padding: rem(32);
+        border: 1px solid $color-border;
+        background-color: #fff;
+
+        &--large {
+            background-color: $color-title;
+            color: #fff;
+
+            @include mq() {
+                grid-row: span 2;
+            }
+
+            .services__name {
+                color: #fff;
+            }
+        }
+
+        &--wide {
+            background-color: $color-accent;
+            color: #fff;
+
+            @include mq() {
+                grid-column: span 2;
+            }
+
+            .services__name {
+                color: #fff;
+            }
+        }
+    }
+
+    &__name {
+        margin-bottom: rem(20);
+        color: $color-title;
+        font-size: rem(20);
+        font-weight: bold;
+        line-height: math.div(24, 20);
+    }
+
+    &__info {
+        font-size: rem(14);
+    }
+}
+
+/* about.html */
+.partners {
+    padding: rem(64) 0;
+    background-color: $color-bg;
+
+    @include mq() {
+        padding: rem(96) 0;
+    }
+
+    &__inner {
+        @include inner();
+    }
+
+    &__intro {
+        margin-bottom: rem(40);
+        text-align: center;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: rem(16);
+
+        @include mq() {
+            display: block;
+            max-width: rem(1032);
+            margin: auto;
+            aspect-ratio: 1032 / 336;
+            position: relative;
+        }
+    }
+
+    &__item {
+        @include mq() {
+            position: absolute;
+
+            &:nth-of-type(1) {
+                left: 0%;
+                top: 10.1%;
+                width: 29.0%;
+            }
+
+            &:nth-of-type(2) {
+                left: 17.3%;
+                bottom: 4.7%;
+                width: 25.2%;
+            }
+
+            &:nth-of-type(3) {
+                left: 36.4%;
+                top: 0%;
+                width: 32.9%;
+            }
+
+            &:nth-of-type(4) {
+                right: 20.0%;
+                bottom: 0%;
+                width: 29.0%;
+            }
+
+            &:nth-of-type(5) {
+                right: 0;
+                top: 18.2%;
+                width: 25.2%;
+            }
+        }
+
+        img {
+            width: 100%;
+        }
+    }
+}
+
+.plans {
+    padding: rem(64) 0;
+
+    @include mq() {
+        padding: rem(96) 0;
+    }
+
+    &__inner {
+        @include inner();
+    }
+
+    &__intro {
+        margin-bottom: rem(40);
+        text-align: center;
+    }
+
+    &__list {
+        display: grid;
+        gap: rem(32);
+
+        @include mq() {
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: auto;
+        }
+    }
+
+    &__item {
+        @include mq() {
+            grid-template-rows: subgrid;
+            grid-row: span 4;
+        }
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
