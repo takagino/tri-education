@@ -1,0 +1,523 @@
+@use "sass:math";
+
+// =================================================================
+//  Base / Mixins
+// =================================================================
+$color-text: #475569;
+$color-title: #0f172a;
+$color-primary: #2563eb;
+$color-accent: #f97316;
+$color-border: #cbd5e1;
+$color-bg: #f8fafc;
+
+@function rem($px) {
+  @return #{math.div($px, 16)}rem;
+}
+
+@mixin mq() {
+  @media (width >= 700px) {
+    @content;
+  }
+}
+
+:root {
+  accent-color: $color-primary; // [7-1 ②]
+  scroll-padding-top: rem(80);
+  --space-sec: #{rem(32)};
+
+  @include mq() {
+    --space-sec: #{rem(56)}; // [5-2 ①]
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  color: $color-text;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.7;
+  background-color: $color-bg;
+}
+
+// [3-1 ③] モーダル表示中は背面スクロール停止
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+// destyle.css により消えたチェックボックス・ラジオボタンを標準UIに戻す
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: auto;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #dbeafe;
+  color: $color-primary;
+  font-size: 0.9em;
+}
+
+// --- 最小限の共通レイアウト ---
+.inner {
+  max-width: 1040px;
+  width: 90%;
+  margin-inline: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #fff;
+  border-bottom: 1px solid $color-border;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: rem(64);
+  }
+}
+
+.gnav {
+  display: none;
+  gap: rem(16);
+  font-size: rem(14);
+  font-weight: 700;
+
+  @include mq() {
+    display: flex;
+  }
+}
+
+.sec {
+  padding-block: var(--space-sec);
+
+  &__title {
+    margin-bottom: rem(20);
+    color: $color-title;
+    font-size: rem(22);
+    font-weight: 700;
+  }
+}
+
+.box {
+  padding: rem(20);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+  background-color: #fff;
+
+  & + & {
+    margin-top: rem(16);
+  }
+
+  &__title {
+    margin-bottom: rem(12);
+    color: $color-title;
+    font-size: rem(15);
+    font-weight: 700;
+  }
+}
+
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: rem(16);
+}
+
+.grid-2 {
+  @include mq() {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-3 {
+  @include mq() {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10);
+  margin-top: rem(10);
+}
+
+.btn {
+  padding: rem(8) rem(16);
+  border-radius: rem(6);
+  background-color: $color-primary;
+  color: #fff;
+  font-size: rem(14);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+// =================================================================
+//  3章: :has() / :not()
+// =================================================================
+
+// [3-1 ①] 画像の有無でカードを変える
+.card {
+  display: grid;
+  gap: rem(12);
+  padding: rem(16);
+  border: 1px solid $color-border;
+  border-radius: rem(8);
+
+  &:has(.card__img) {
+    @include mq() {
+      grid-template-columns: 120px 1fr;
+      align-items: center;
+    }
+  }
+
+  &:not(:has(.card__img)) {
+    background-color: #eff6ff;
+    border-left: 4px solid $color-primary;
+  }
+}
+
+// [3-1 ②] チェックされた親カードを強調
+.plan {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  padding: rem(14);
+  border: 2px solid $color-border;
+  border-radius: rem(8);
+  font-weight: 700;
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: $color-primary;
+    background-color: #eff6ff;
+  }
+}
+
+.dialog {
+  margin: auto;
+  padding: rem(24);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.45);
+  }
+
+  p {
+    margin-bottom: rem(12);
+  }
+}
+
+// [3-1 ④] サブメニューがある項目だけ矢印
+.nav-demo {
+  display: flex;
+  gap: rem(12);
+
+  &__item:has(> .sub) > a::after {
+    content: " ▼";
+    font-size: 0.8em;
+    color: $color-primary;
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid $color-border;
+    border-radius: 6px;
+    font-size: rem(14);
+    font-weight: 700;
+  }
+
+  .sub {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background-color: $color-bg;
+    border-radius: 6px;
+    font-size: rem(13);
+  }
+}
+
+// [3-1 ⑤] 4個以上なら3列
+.qty {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+
+  &:has(> :nth-child(4)) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  > div {
+    padding: 8px;
+    background-color: #dbeafe;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+}
+
+// [3-2] :not()
+.list__item {
+  padding-block: 6px;
+  font-size: rem(14);
+
+  &:not(:last-child) {
+    border-bottom: 1px solid $color-border;
+  }
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: $color-primary;
+  color: #fff;
+  font-size: rem(13);
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:disabled,
+  &.is-disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled, .is-disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+// =================================================================
+//  4章: :is() / :where()
+// =================================================================
+.article {
+  :is(h4, h5) {
+    margin-top: 6px;
+    color: $color-title;
+    font-weight: 700;
+  }
+
+  &__link:is(:hover, :focus-visible) {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+:where(.base) :where(h4, p) {
+  color: $color-text;
+  font-weight: 700;
+}
+
+.text-accent {
+  color: $color-accent;
+}
+
+// =================================================================
+//  5章: CSSカスタムプロパティ（--var）
+// =================================================================
+.badge {
+  --bg: #e2e8f0;
+  --fg: #1e293b;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: rem(12);
+  font-weight: 700;
+
+  &--info {
+    --bg: #dbeafe;
+    --fg: #1d4ed8;
+  }
+
+  &--warn {
+    --bg: #fef3c7;
+    --fg: #b45309;
+  }
+}
+
+.var-box {
+  --hue: 220;
+
+  input {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  &__preview {
+    padding: 10px;
+    border-radius: 6px;
+    background-color: hsl(var(--hue), 85%, 52%);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+// =================================================================
+//  6章: コンテナクエリ（@container）
+// =================================================================
+.container-wrap {
+  display: grid;
+  gap: rem(16);
+
+  @include mq() {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.card-wrap {
+  container-type: inline-size;
+  container-name: card;
+}
+
+.media {
+  display: grid;
+  gap: rem(12);
+  padding: rem(16);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+  background-color: #fff;
+
+  @container card (width >= 420px) {
+    grid-template-columns: 160px 1fr;
+    align-items: center;
+  }
+
+  &__title {
+    color: $color-title;
+    font-size: clamp(1rem, 3.5cqi, 1.3rem);
+    font-weight: 700;
+  }
+}
+
+// =================================================================
+//  7章: フォームUI完成系サンプル
+// =================================================================
+.contact-form {
+  max-width: rem(640);
+
+  &__group {
+    margin-bottom: rem(20);
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: rem(6);
+    color: $color-title;
+    font-size: rem(14);
+    font-weight: 700;
+  }
+
+  &__input {
+    width: 100%;
+    padding: rem(8) rem(12);
+    border: 2px solid $color-border;
+    border-radius: rem(6);
+    font-size: rem(16); // iOS Safari の自動ズーム防止
+
+    &:user-invalid {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+  }
+
+  &__textarea {
+    resize: vertical; // 縦方向のみリサイズ許可
+  }
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: rem(8) rem(12);
+  border: 2px solid $color-border;
+  border-radius: rem(6);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+  }
+
+  input {
+    width: 100%;
+    outline: none;
+  }
+}
+
+// [7-2] 自作ラジオボタン ＆ チェックボックス
+.control-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: rem(14);
+  cursor: pointer;
+}
+
+.custom-radio {
+  appearance: none;
+  width: rem(20);
+  height: rem(20);
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  &:checked {
+    border-color: $color-primary;
+    background-color: $color-primary;
+    box-shadow: inset 0 0 0 4px #fff;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+  }
+}
+
+.custom-check {
+  appearance: none;
+  position: relative;
+  width: rem(20);
+  height: rem(20);
+  border: 2px solid #94a3b8;
+  border-radius: rem(4);
+  background-color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  &:checked {
+    border-color: $color-primary;
+    background-color: $color-primary;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      width: 5px;
+      height: 10px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+    }
+  }
+}

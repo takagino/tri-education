@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="36" viewBox="0 0 230 36" fill="none">
+  <rect width="36" height="36" rx="8" fill="#2563EB"/>
+  <path d="M11 18L16 13M11 18L16 23M11 18H25" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="24" fill="#0F172A" font-family="sans-serif" font-size="17" font-weight="700" letter-spacing="0.04em">MODERN CSS</text>
+</svg>

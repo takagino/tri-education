@@ -1,0 +1,424 @@
+@use "sass:math";
+
+// =================================================================
+//  Base / Mixins
+// =================================================================
+$color-text: #475569;
+$color-title: #0f172a;
+$color-primary: #2563eb;
+$color-accent: #f97316;
+$color-border: #cbd5e1;
+$color-bg: #f8fafc;
+
+@function rem($px) {
+  @return #{math.div($px, 16)}rem;
+}
+
+@mixin mq() {
+  @media (width >= 700px) {
+    @content;
+  }
+}
+
+:root {
+  // TODO [7-1 ②]: accent-color: $color-primary; を追加しよう
+  scroll-padding-top: rem(80);
+  --space-sec: #{rem(32)};
+
+  @include mq() {
+    --space-sec: #{rem(56)}; // [5-2 ①]
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  color: $color-text;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.7;
+  background-color: $color-bg;
+}
+
+// TODO [3-1 ③]: body:has(dialog[open]) { overflow: hidden; } を追加しよう
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+// destyle.css により消えたチェックボックス・ラジオボタンを標準UIに戻す
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: auto;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #dbeafe;
+  color: $color-primary;
+  font-size: 0.9em;
+}
+
+// --- 最小限の共通レイアウト ---
+.inner {
+  max-width: 1040px;
+  width: 90%;
+  margin-inline: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #fff;
+  border-bottom: 1px solid $color-border;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: rem(64);
+  }
+}
+
+.gnav {
+  display: none;
+  gap: rem(16);
+  font-size: rem(14);
+  font-weight: 700;
+
+  @include mq() {
+    display: flex;
+  }
+}
+
+.sec {
+  padding-block: var(--space-sec);
+
+  &__title {
+    margin-bottom: rem(20);
+    color: $color-title;
+    font-size: rem(22);
+    font-weight: 700;
+  }
+}
+
+.box {
+  padding: rem(20);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+  background-color: #fff;
+
+  & + & {
+    margin-top: rem(16);
+  }
+
+  &__title {
+    margin-bottom: rem(12);
+    color: $color-title;
+    font-size: rem(15);
+    font-weight: 700;
+  }
+}
+
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: rem(16);
+}
+
+.grid-2 {
+  @include mq() {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-3 {
+  @include mq() {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10);
+  margin-top: rem(10);
+}
+
+.btn {
+  padding: rem(8) rem(16);
+  border-radius: rem(6);
+  background-color: $color-primary;
+  color: #fff;
+  font-size: rem(14);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+// =================================================================
+//  3章: :has() / :not()
+// =================================================================
+
+// [3-1 ①] 画像の有無でカードを変える
+.card {
+  display: grid;
+  gap: rem(12);
+  padding: rem(16);
+  border: 1px solid $color-border;
+  border-radius: rem(8);
+
+  // TODO [3-1 ①]: &:has(.card__img) で横2列（120px 1fr）に、
+  // &:not(:has(.card__img)) で背景色 #eff6ff ＋ 左ボーダーを追加しよう
+}
+
+// [3-1 ②] チェックされた親カードを強調
+.plan {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  padding: rem(14);
+  border: 2px solid $color-border;
+  border-radius: rem(8);
+  font-weight: 700;
+  cursor: pointer;
+
+  // TODO [3-1 ②]: &:has(input:checked) で枠線と背景色を変えよう
+}
+
+.dialog {
+  margin: auto;
+  padding: rem(24);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.45);
+  }
+
+  p {
+    margin-bottom: rem(12);
+  }
+}
+
+// [3-1 ④] サブメニューがある項目だけ矢印
+.nav-demo {
+  display: flex;
+  gap: rem(12);
+
+  // TODO [3-1 ④]: &__item:has(> .sub) > a::after で " ▼" を追加しよう
+
+  a {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid $color-border;
+    border-radius: 6px;
+    font-size: rem(14);
+    font-weight: 700;
+  }
+
+  .sub {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background-color: $color-bg;
+    border-radius: 6px;
+    font-size: rem(13);
+  }
+}
+
+// [3-1 ⑤] 4個以上なら3列
+.qty {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+
+  // TODO [3-1 ⑤]: &:has(> :nth-child(4)) で 3列（repeat(3, 1fr)）に切り替えよう
+
+  > div {
+    padding: 8px;
+    background-color: #dbeafe;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+}
+
+// [3-2] :not()
+.list__item {
+  padding-block: 6px;
+  font-size: rem(14);
+
+  // TODO [3-2 ①]: &:not(:last-child) にだけ border-bottom を付けよう
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: $color-primary;
+  color: #fff;
+  font-size: rem(13);
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:disabled,
+  &.is-disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  // TODO [3-2 ②]: &:not(:disabled, .is-disabled):hover のときだけ上に浮かそう
+}
+
+// =================================================================
+//  4章: :is() / :where()
+// =================================================================
+.article {
+  // TODO [4-1]: :is(h4, h5) と &__link:is(:hover, :focus-visible) を追加しよう
+}
+
+// TODO [4-2]: :where(.base) :where(h4, p) を書いて .text-accent が勝つことを確認しよう
+
+.text-accent {
+  color: $color-accent;
+}
+
+// =================================================================
+//  5章: CSSカスタムプロパティ（--var）
+// =================================================================
+.badge {
+  --bg: #e2e8f0;
+  --fg: #1e293b;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: rem(12);
+  font-weight: 700;
+
+  // TODO [5-2 ②]: &--info と &--warn で --bg と --fg を差し替えよう
+}
+
+.var-box {
+  --hue: 220;
+
+  input {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  &__preview {
+    padding: 10px;
+    border-radius: 6px;
+    background-color: hsl(var(--hue), 85%, 52%);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+// =================================================================
+//  6章: コンテナクエリ（@container）
+// =================================================================
+.container-wrap {
+  display: grid;
+  gap: rem(16);
+
+  @include mq() {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.card-wrap {
+  // TODO [6-2]: container-type: inline-size; と container-name: card; を設定しよう
+}
+
+.media {
+  display: grid;
+  gap: rem(12);
+  padding: rem(16);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+  background-color: #fff;
+
+  // TODO [6-2]: @container card (width >= 420px) で横並び2カラムにしよう
+
+  &__title {
+    color: $color-title;
+    // TODO [6-3]: font-size: clamp(1rem, 3.5cqi, 1.3rem); を追加しよう
+    font-weight: 700;
+  }
+}
+
+// =================================================================
+//  7章: フォームUI完成系サンプル
+// =================================================================
+.contact-form {
+  max-width: rem(640);
+
+  &__group {
+    margin-bottom: rem(20);
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: rem(6);
+    color: $color-title;
+    font-size: rem(14);
+    font-weight: 700;
+  }
+
+  &__input {
+    width: 100%;
+    padding: rem(8) rem(12);
+    border: 2px solid $color-border;
+    border-radius: rem(6);
+    font-size: rem(16); // iOS Safari の自動ズーム防止
+
+    // TODO [7-1 ③]: &:user-invalid で不正入力後の枠線と背景色を変えよう
+  }
+
+  &__textarea {
+    // TODO [7-3 ④]: resize: vertical; を追加しよう
+  }
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: rem(8) rem(12);
+  border: 2px solid $color-border;
+  border-radius: rem(6);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  // TODO [7-1 ①]: &:focus-within で親枠の色と影を変えよう
+
+  input {
+    width: 100%;
+    outline: none;
+  }
+}
+
+// [7-2] 自作ラジオボタン ＆ チェックボックス
+.control-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.custom-radio {
+  // TODO [7-2 ①]: appearance: none; にして丸サイズ・枠線を作り、&:checked で box-shadow: inset 0 0 0 4px #fff; を付けよう
+}
+
+.custom-check {
+  // TODO [7-2 ②]: appearance: none; にして四角を作り、&:checked::after でチェックマークを描画しよう
+}

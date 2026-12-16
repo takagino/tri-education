@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>モダンCSSテクニック ハンズオン | Modern CSS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="inner header__inner">
+      <h1 class="header__logo">
+        <img src="./images/logo.svg" alt="MODERN CSS" width="180" height="28">
+      </h1>
+      <nav class="gnav">
+        <a href="#sec3">3. :has / :not</a>
+        <a href="#sec4">4. :is / :where</a>
+        <a href="#sec5">5. --var</a>
+        <a href="#sec6">6. @container</a>
+        <a href="#sec7">7. Form UI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner main">
+    <!-- 3章: :has() / :not() -->
+    <section class="sec" id="sec3">
+      <h2 class="sec__title">3. 条件分岐するセレクタ（<code>:has()</code> / <code>:not()</code>）</h2>
+
+      <div class="box">
+        <h3 class="box__title">3-1 ① 画像の有無でカードを変える（<code>:has(.card__img)</code>）</h3>
+        <div class="grid-2">
+          <article class="card">
+            <img class="card__img" src="./images/pic_sample01.svg" alt="サンプル" width="600" height="400">
+            <div>
+              <h4>画像ありカード</h4>
+              <p>画像があるため横2列になります。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <h4>画像なしカード</h4>
+              <p>画像がないため強調スタイルになります。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3 class="box__title">3-1 ② 選択したカード全体を光らせる（<code>:has(input:checked)</code>）</h3>
+        <div class="grid-3">
+          <label class="plan"><input type="radio" name="plan" checked> <span>ライト</span></label>
+          <label class="plan"><input type="radio" name="plan"> <span>スタンダード</span></label>
+          <label class="plan"><input type="radio" name="plan"> <span>プロ</span></label>
+        </div>
+      </div>
+
+      <div class="box grid-2">
+        <div>
+          <h3 class="box__title">3-1 ③ モーダルで背面ロック（<code>body:has(dialog[open])</code>）</h3>
+          <button type="button" class="btn" id="js-open">モーダルを開く</button>
+          <dialog class="dialog" id="js-dialog">
+            <p>背面スクロールが止まっています。</p>
+            <button type="button" class="btn" id="js-close">閉じる</button>
+          </dialog>
+        </div>
+
+        <div>
+          <h3 class="box__title">3-1 ④ サブメニューありだけ矢印（<code>:has(&gt; .sub)</code>）</h3>
+          <ul class="nav-demo">
+            <li class="nav-demo__item"><a href="#sec3">HOME</a></li>
+            <li class="nav-demo__item">
+              <a href="#sec3">SERVICES</a>
+              <ul class="sub">
+                <li>Design</li>
+                <li>Code</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box grid-2">
+        <div>
+          <h3 class="box__title">3-1 ⑤ 4個以上で3列（<code>:has(&gt; :nth-child(4))</code>）</h3>
+          <div class="qty">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+          </div>
+          <div class="qty">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="box__title">3-2 最後以外の線 ＆ 無効ボタン除外（<code>:not()</code>）</h3>
+          <ul class="list">
+            <li class="list__item">お知らせ 01</li>
+            <li class="list__item">お知らせ 02</li>
+            <li class="list__item">お知らせ 03</li>
+          </ul>
+          <div class="row">
+            <button type="button" class="action-btn">有効</button>
+            <button type="button" class="action-btn" disabled>disabled</button>
+            <a class="action-btn is-disabled" href="#sec3">.is-disabled</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4章: :is() / :where() -->
+    <section class="sec" id="sec4">
+      <h2 class="sec__title">4. セレクタ整理と詳細度制御（<code>:is()</code> / <code>:where()</code>）</h2>
+      <div class="box grid-2">
+        <article class="article">
+          <h3 class="box__title">4-1 <code>:is()</code> でまとめる</h3>
+          <h4>見出し h4</h4>
+          <h5>見出し h5</h5>
+          <a class="article__link" href="#sec4">リンク（:hover / :focus-visible）</a>
+        </article>
+
+        <div class="base">
+          <h3 class="box__title">4-2 <code>:where()</code>（詳細度 0）</h3>
+          <h4>ベース見出し</h4>
+          <h4 class="text-accent">単体クラス .text-accent で上書き</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5章: CSS変数 -->
+    <section class="sec" id="sec5">
+      <h2 class="sec__title">5. CSSカスタムプロパティ（<code>--var</code>）</h2>
+      <div class="box grid-2">
+        <div>
+          <h3 class="box__title">5-2 ② ローカル変数でModifier管理</h3>
+          <div class="row">
+            <span class="badge">DEFAULT</span>
+            <span class="badge badge--info">INFO</span>
+            <span class="badge badge--warn">WARN</span>
+          </div>
+        </div>
+
+        <div class="var-box" id="js-var">
+          <h3 class="box__title">5-2 ③ JSで <code>--hue</code> を動的変更</h3>
+          <input id="js-hue" type="range" min="0" max="360" value="220">
+          <div class="var-box__preview">hsl(var(--hue), 85%, 52%)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6章: @container -->
+    <section class="sec" id="sec6">
+      <h2 class="sec__title">6. コンテナクエリ（<code>@container</code>）</h2>
+      <div class="container-wrap">
+        <div class="card-wrap">
+          <article class="media">
+            <img src="./images/pic_sample02.svg" alt="画像" width="600" height="400">
+            <div>
+              <h3 class="media__title">広い枠（横並び ＋ cqi）</h3>
+              <p>親幅が 420px 以上なら横並びになります。</p>
+            </div>
+          </article>
+        </div>
+        <aside class="card-wrap">
+          <article class="media">
+            <img src="./images/pic_sample02.svg" alt="画像" width="600" height="400">
+            <div>
+              <h3 class="media__title">狭い枠（縦並び）</h3>
+              <p>同じHTMLのまま自動で縦並びになります。</p>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7章: 実際のフォーム完成系 -->
+    <section class="sec" id="sec7">
+      <h2 class="sec__title">7. 最終課題で差がつく！フォームUIのモダンCSS（完成系サンプル）</h2>
+      <form class="box contact-form" onsubmit="return false;">
+        <div class="contact-form__group">
+          <label class="contact-form__label" for="f-name">お名前（アイコン枠に <code>:focus-within</code>）</label>
+          <div class="input-wrap">
+            <span aria-hidden="true">👤</span>
+            <input id="f-name" type="text" placeholder="山田 太郎">
+          </div>
+        </div>
+
+        <div class="contact-form__group">
+          <label class="contact-form__label" for="f-email">メールアドレス（不正入力後に離れると <code>:user-invalid</code>）</label>
+          <input class="contact-form__input" id="f-email" type="email" required autocomplete="email" placeholder="example@domain.com">
+        </div>
+
+        <fieldset class="contact-form__group">
+          <legend class="contact-form__label">ご連絡方法（<code>&lt;fieldset&gt;</code> + 自作ラジオボタン）</legend>
+          <div class="row">
+            <label class="control-item">
+              <input class="custom-radio" type="radio" name="contact" value="email" checked>
+              <span>メールで返信希望</span>
+            </label>
+            <label class="control-item">
+              <input class="custom-radio" type="radio" name="contact" value="tel">
+              <span>お電話で返信希望</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="contact-form__group">
+          <label class="contact-form__label" for="f-message">お問い合わせ内容（<code>resize: vertical;</code>）</label>
+          <textarea class="contact-form__input contact-form__textarea" id="f-message" rows="3" placeholder="ご自由にご記入ください"></textarea>
+        </div>
+
+        <div class="contact-form__group">
+          <label class="control-item">
+            <input class="custom-check" type="checkbox" required>
+            <span>プライバシーポリシーに同意する（自作チェックボックス：<code>appearance: none;</code>）</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn">送信する</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const dialog = document.getElementById('js-dialog');
+    document.getElementById('js-open').onclick = () => dialog.showModal();
+    document.getElementById('js-close').onclick = () => dialog.close();
+
+    const varBox = document.getElementById('js-var');
+    document.getElementById('js-hue').oninput = (e) => varBox.style.setProperty('--hue', e.target.value);
+  </script>
+</body>
+
+</html>
