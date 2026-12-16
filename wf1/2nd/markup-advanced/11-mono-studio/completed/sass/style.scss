@@ -95,6 +95,11 @@ p {
     color: #fff;
 }
 
+:focus-visible {
+    outline: 3px solid $color-accent;
+    outline-offset: 2px;
+}
+
 /* Module */
 .intro {
     &__label {

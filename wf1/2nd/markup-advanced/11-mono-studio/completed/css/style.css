@@ -35,6 +35,11 @@ p {
   color: #fff;
 }
 
+:focus-visible {
+  outline: 3px solid #2563EB;
+  outline-offset: 2px;
+}
+
 /* Module */
 .intro__label {
   margin-bottom: 1rem;
