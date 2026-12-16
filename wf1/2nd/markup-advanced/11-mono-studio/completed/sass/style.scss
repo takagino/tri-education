@@ -102,6 +102,10 @@ p {
 
 /* Module */
 .intro {
+    max-width: rem(700);
+    margin-left: auto;
+    margin-right: auto;
+
     &__label {
         margin-bottom: rem(16);
         color: $color-accent;
