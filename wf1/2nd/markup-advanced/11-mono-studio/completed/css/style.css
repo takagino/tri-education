@@ -25,6 +25,16 @@ p {
   text-wrap: pretty;
 }
 
+::-moz-selection {
+  background-color: #2563EB;
+  color: #fff;
+}
+
+::selection {
+  background-color: #2563EB;
+  color: #fff;
+}
+
 /* Module */
 .intro__label {
   margin-bottom: 1rem;

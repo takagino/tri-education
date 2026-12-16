@@ -90,6 +90,11 @@ p {
     text-wrap: pretty;
 }
 
+::selection {
+    background-color: $color-accent;
+    color: #fff;
+}
+
 /* Module */
 .intro {
     &__label {
