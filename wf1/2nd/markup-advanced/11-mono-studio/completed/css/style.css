@@ -96,6 +96,7 @@ p {
 .header {
   position: sticky;
   top: 0;
+  z-index: 9999;
   padding: 1.5rem 0;
   border-bottom: 1px solid #E2E8F0;
   background-color: #fff;
