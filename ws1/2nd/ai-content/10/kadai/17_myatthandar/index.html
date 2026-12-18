@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PLAY — The Living Typography</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Flex:opsz,wght,wdth@8..144,100..1000,25..151&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <style>
+        /* =================================
+       01. RESET
+    ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #101014;
+            --cream: #f7f3eb;
+            --muted: #85858f;
+            --orange: #ff6b4a;
+            --yellow: #f5c451;
+            --green: #c5ef73;
+            --purple: #9c8cff;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            background: var(--background);
+            color: var(--cream);
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        /* =================================
+       02. BACKGROUND
+    ================================= */
+
+        .background-circle {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            background: radial-gradient(circle,
+                    rgba(156, 140, 255, 0.17),
+                    transparent 70%);
+
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            z-index: 10;
+
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+        }
+
+        /* =================================
+       03. HEADER
+    ================================= */
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            z-index: 5;
+        }
+
+        .logo {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .edition {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.15em;
+        }
+
+        .status {
+            font-size: 10px;
+            color: var(--green);
+            letter-spacing: 0.15em;
+        }
+
+        /* =================================
+       04. MAIN STAGE
+    ================================= */
+
+        main {
+            position: relative;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 2;
+        }
+
+        .stage {
+            width: 100%;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .eyebrow {
+            margin-bottom: 25px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            color: var(--muted);
+        }
+
+        /* =================================
+       05. MAIN TYPOGRAPHY
+    ================================= */
+
+        .title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.025em;
+
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(8rem, 25vw, 23rem);
+            font-weight: 400;
+            line-height: 0.85;
+            letter-spacing: -0.025em;
+
+            perspective: 1000px;
+        }
+
+        .letter {
+            display: inline-block;
+            cursor: pointer;
+            transform-origin: center;
+            will-change: transform;
+
+            font-family: "Roboto Flex", sans-serif;
+            font-variation-settings:
+                "wght" 900,
+                "wdth" 100;
+        }
+
+        .letter:nth-child(1) {
+            color: var(--orange);
+        }
+
+        .letter:nth-child(2) {
+            color: var(--yellow);
+        }
+
+        .letter:nth-child(3) {
+            color: var(--green);
+        }
+
+        .letter:nth-child(4) {
+            color: var(--purple);
+        }
+
+        /* =================================
+       06. SUBTITLE
+    ================================= */
+
+        .subtitle {
+            margin-top: 38px;
+
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.4em;
+
+            color: var(--cream);
+        }
+
+        .description {
+            margin-top: 12px;
+
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+
+            color: var(--muted);
+        }
+
+        /* =================================
+       07. SIDE INFORMATION
+    ================================= */
+
+        .sensor-label {
+            position: fixed;
+            top: 100px;
+            right: 5%;
+
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+
+            text-align: right;
+            z-index: 5;
+        }
+
+        .sensor-value {
+            display: block;
+            margin-top: 8px;
+
+            font-size: 20px;
+            font-weight: 600;
+
+            color: var(--green);
+        }
+
+        .side-note {
+            position: fixed;
+            left: 5%;
+            bottom: 120px;
+
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        /* =================================
+       08. CONTROLS
+    ================================= */
+
+        .hint {
+            position: fixed;
+            bottom: 105px;
+            left: 0;
+            width: 100%;
+
+            text-align: center;
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+
+            z-index: 5;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 35px;
+            left: 0;
+            width: 100%;
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            padding: 0 15px;
+            z-index: 5;
+        }
+
+        button {
+            padding: 12px 22px;
+
+            border: 1px solid #44444d;
+            border-radius: 3px;
+
+            background: transparent;
+            color: var(--cream);
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover,
+        button.active {
+            background: var(--cream);
+            color: var(--background);
+            border-color: var(--cream);
+        }
+
+        /* =================================
+       09. FOOTER
+    ================================= */
+
+        footer {
+            position: fixed;
+            bottom: 12px;
+            left: 5%;
+            right: 5%;
+
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 8px;
+            letter-spacing: 0.15em;
+            color: #555560;
+
+            z-index: 5;
+        }
+
+        /* =================================
+       10. RESPONSIVE
+    ================================= */
+
+        @media (max-width: 600px) {
+            header {
+                padding: 22px 5%;
+            }
+
+            .title {
+                font-size: 22vw;
+            }
+
+            .subtitle {
+                font-size: 9px;
+                letter-spacing: 0.25em;
+            }
+
+            .description {
+                font-size: 8px;
+            }
+
+            .sensor-label {
+                top: 75px;
+            }
+
+            .side-note {
+                display: none;
+            }
+
+            .controls {
+                bottom: 38px;
+                gap: 6px;
+            }
+
+            button {
+                padding: 10px 12px;
+                font-size: 8px;
+            }
+
+            .hint {
+                bottom: 95px;
+                font-size: 8px;
+            }
+
+            footer {
+                font-size: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background-circle"></div>
+    <div class="grain"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">TYPE / LAB.</div>
+
+        <div class="header-right">
+            <span class="edition">INTERACTIVE STUDY 01</span>
+            <span class="status">● LIVE EXPERIMENT</span>
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+        <section class="stage">
+
+            <p class="eyebrow">A STUDY OF MOVEMENT & LETTERS</p>
+
+            <h1 class="title" aria-label="PLAY">
+                <span class="letter">P</span>
+                <span class="letter">L</span>
+                <span class="letter">A</span>
+                <span class="letter">Y</span>
+            </h1>
+
+            <p class="subtitle">
+                THE LIVING TYPOGRAPHY
+            </p>
+
+            <p class="description">
+                LETTERS HAVE THEIR OWN PERSONALITY.
+            </p>
+
+        </section>
+    </main>
+
+    <!-- Side Note -->
+    <div class="side-note">
+        EXPLORE / EXPERIMENT / INTERACT
+    </div>
+
+    <!-- Interaction Hint -->
+    <p class="hint">
+        MOVE YOUR MOUSE · CLICK A LETTER · PRESS SPACE
+    </p>
+
+    <!-- Buttons -->
+    <nav class="controls">
+        <button id="danceBtn">01 / DANCE</button>
+        <button id="randomBtn">02 / RANDOM</button>
+        <button id="burstBtn">03 / BURST</button>
+        <button id="resetBtn">04 / RESET</button>
+    </nav>
+
+    <!-- Footer -->
+    <footer>
+        <span>CREATIVE CODING PROJECT</span>
+        <span>TYPOGRAPHY × INTERACTION</span>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/sketch.js"></script>
+
+</body>
+
+</html>

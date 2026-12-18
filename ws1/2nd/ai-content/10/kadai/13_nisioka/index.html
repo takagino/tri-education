@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BREATHE - Interactive Typography</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =====================================
+           BASE
+        ===================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: #17152B;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      transition: background-color 0.3s;
+    }
+
+    /* =====================================
+           BACKGROUND
+        ===================================== */
+
+    .background-shapes {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.45;
+    }
+
+    .shape1 {
+      width: 350px;
+      height: 350px;
+      background: #E94FA8;
+      top: -100px;
+      left: -100px;
+    }
+
+    .shape2 {
+      width: 280px;
+      height: 280px;
+      background: #7B61FF;
+      bottom: -80px;
+      right: -50px;
+    }
+
+    .shape3 {
+      width: 180px;
+      height: 180px;
+      background: #FFE66D;
+      top: 35%;
+      right: 10%;
+      opacity: 0.2;
+    }
+
+    .shape4 {
+      width: 220px;
+      height: 220px;
+      background: #75F4D0;
+      bottom: 15%;
+      left: 8%;
+      opacity: 0.2;
+    }
+
+    /* =====================================
+           POSTER
+        ===================================== */
+
+    .poster {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      padding: 35px 6%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================
+           HEADER
+        ===================================== */
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .system {
+      font-size: 10px;
+      letter-spacing: 3px;
+      opacity: 0.6;
+    }
+
+    /* =====================================
+           MAIN CONTENT
+        ===================================== */
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 35px 0;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: #FFE66D;
+      margin-bottom: 20px;
+    }
+
+    /* =====================================
+           TYPOGRAPHY
+        ===================================== */
+
+    .headline-area {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 280px;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .breathe-text {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 5px 2px;
+
+      font-family: 'DotGothic16', sans-serif;
+      font-size: clamp(30px, 6vw, 76px);
+      font-weight: 900;
+      line-height: 1.6;
+      text-align: center;
+      color: #fff;
+
+      position: relative;
+      transform-origin: center;
+    }
+
+    .breathe-text .letter {
+      display: inline-block;
+      position: relative;
+      white-space: pre;
+      will-change: transform;
+    }
+
+    .breathe-text .letter:nth-child(4n + 1) {
+      color: #FF69B4;
+    }
+
+    .breathe-text .letter:nth-child(4n + 2) {
+      color: #FFE66D;
+    }
+
+    .breathe-text .letter:nth-child(4n + 3) {
+      color: #75F4D0;
+    }
+
+    .breathe-text .letter:nth-child(4n) {
+      color: #B69CFF;
+    }
+
+    .description {
+      margin-top: 20px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      opacity: 0.65;
+    }
+
+    /* =====================================
+           STATUS
+        ===================================== */
+
+    .breath-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 45px;
+      font-size: 12px;
+      letter-spacing: 4px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #B69CFF;
+      box-shadow: 0 0 12px #B69CFF;
+    }
+
+    /* =====================================
+           SENSOR PANEL
+        ===================================== */
+
+    .sensor-panel {
+      width: 220px;
+      margin-top: 25px;
+    }
+
+    .sensor-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+
+    .sensor-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .sensor-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg,
+          #B69CFF,
+          #FF69B4,
+          #FFE66D);
+      border-radius: 10px;
+    }
+
+    /* =====================================
+           BUTTON
+        ===================================== */
+
+    #btn-connect {
+      margin-top: 25px;
+      padding: 13px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 30px;
+      background: transparent;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #btn-connect:hover {
+      background: #fff;
+      color: #17152B;
+      transform: scale(1.05);
+    }
+
+    /* =====================================
+           FOOTER
+        ===================================== */
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.45;
+    }
+
+    /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+    @media (max-width: 600px) {
+
+      .poster {
+        padding: 25px 5%;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .system {
+        font-size: 8px;
+      }
+
+      .headline-area {
+        min-height: 220px;
+      }
+
+      .breathe-text {
+        font-size: 36px;
+        gap: 3px 1px;
+      }
+
+      .description {
+        font-size: 11px;
+      }
+
+      .footer {
+        font-size: 8px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="background-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+    <div class="shape shape4"></div>
+  </div>
+
+  <!-- POSTER -->
+  <div class="poster">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">BREATHE.</div>
+      <div class="system">INTERACTIVE ART / 001</div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <p class="eyebrow">
+        INTERACTIVE TYPOGRAPHY
+      </p>
+
+      <div class="headline-area">
+        <h1 id="breatheText" class="breathe-text">
+          近づくほど、世界が動き出す。
+        </h1>
+      </div>
+
+      <p class="description">
+        あなたの距離に反応して、文字が呼吸する。
+      </p>
+
+      <div class="breath-status">
+        <span class="status-dot"></span>
+        <span id="breathText">RESTING</span>
+      </div>
+
+      <div class="sensor-panel">
+        <div class="sensor-label">
+          <span>DISTANCE</span>
+          <span id="sensorValue">VALUE : 0.00</span>
+        </div>
+
+        <div class="sensor-track">
+          <div id="sensorBar" class="sensor-bar"></div>
+        </div>
+      </div>
+
+      <button id="btn-connect">
+        CONNECT SENSOR
+      </button>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>JUST BREATHE</span>
+      <span>IN. OUT.</span>
+    </footer>
+
+  </div>
+
+  <!-- LIBRARIES -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <!-- PROJECT SCRIPTS -->
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+
+</body>
+
+</html>

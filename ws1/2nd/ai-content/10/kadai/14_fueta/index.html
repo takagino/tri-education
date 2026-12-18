@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRI//PULSE — Interactive Type</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@400..900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="js/sensor.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --acid: #c8ff00;
+      --glow: #c8ff00;
+      --ink: #070908;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow: hidden;
+      color: #f6f7ed;
+      background:
+        radial-gradient(ellipse at 50% 47%,
+          color-mix(in srgb, var(--glow) 22%, transparent),
+          transparent 58%),
+        var(--ink);
+      font-family: "Zen Kaku Gothic New", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.17;
+      background: repeating-linear-gradient(0deg,
+          transparent 0 3px,
+          #c8ff0017 4px);
+      mix-blend-mode: screen;
+    }
+
+    .frame {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(18px, 4vw, 56px);
+      margin: 10px;
+      border: 1px solid #c8ff0070;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top,
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 6;
+      font: 700 10px "Orbitron", sans-serif;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      border: 1px solid var(--acid);
+      padding: 8px 11px;
+      color: var(--acid);
+    }
+
+    .live {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: #d7d9ce;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6e706a;
+    }
+
+    .connected .dot {
+      background: var(--acid);
+      box-shadow: 0 0 14px var(--acid);
+    }
+
+    main {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      position: relative;
+      text-align: center;
+    }
+
+    .kicker {
+      z-index: 2;
+      margin: 0 0 12px;
+      color: var(--acid);
+      font: 700 clamp(10px, 1.2vw, 14px) "Orbitron", sans-serif;
+      letter-spacing: 0.42em;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100%, 1000px);
+      height: clamp(190px, 34vw, 390px);
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(45px) scale(0.78) rotateX(18deg);
+      will-change: transform, opacity;
+    }
+
+    .word {
+      margin: 0;
+      line-height: 0.82;
+      font-family: "Anton", "Orbitron", sans-serif;
+      font-size: clamp(74px, 17vw, 220px);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+    }
+
+    .number .word {
+      color: #f3f4ec;
+      font-style: italic;
+      -webkit-text-stroke: 1px #fff;
+      text-shadow:
+        7px 7px 0 #111,
+        12px 12px 0 #ff3155,
+        0 0 28px #c8ff0080;
+      transform: scaleX(1.1) skewX(-8deg);
+    }
+
+    .superx .word {
+      color: #f42c47;
+      -webkit-text-stroke: 1px #ff6676;
+      text-shadow:
+        0 3px 0 #750916,
+        0 0 26px #ff183f;
+      letter-spacing: -0.065em;
+      transform: scaleX(1.07);
+    }
+
+    .call .word {
+      color: #eafaff;
+      -webkit-text-stroke: 1px #77e4ff;
+      text-shadow:
+        0 0 8px #8eeaff,
+        0 0 28px #25baff,
+        5px 5px 0 #16345c;
+      font-size: clamp(56px, 12vw, 156px);
+      letter-spacing: -0.035em;
+    }
+
+    .scene-tag {
+      position: absolute;
+      bottom: 8%;
+      font: 700 clamp(10px, 1.2vw, 14px) "Orbitron", sans-serif;
+      letter-spacing: 0.42em;
+      color: var(--acid);
+    }
+
+    .number .scene-tag {
+      color: #ff3155;
+    }
+
+    .superx .scene-tag {
+      color: #c8ff00;
+    }
+
+    .call .scene-tag {
+      color: #85e9ff;
+    }
+
+    .streak {
+      position: absolute;
+      left: -15%;
+      top: 50%;
+      width: 130%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--glow), transparent);
+      box-shadow: 0 0 24px var(--glow);
+      transform: rotate(-18deg);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(56vw, 520px);
+      aspect-ratio: 1;
+      border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent);
+      border-radius: 50%;
+      box-shadow:
+        0 0 45px color-mix(in srgb, var(--glow) 16%, transparent),
+        inset 0 0 45px color-mix(in srgb, var(--glow) 12%, transparent);
+      animation: spin 18s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      border: 1px dashed #c8ff0050;
+      border-radius: 50%;
+      transform: rotateX(62deg) rotate(-24deg);
+    }
+
+    .orbit::after {
+      inset: 20%;
+      transform: rotateX(68deg) rotate(38deg);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .caption {
+      z-index: 2;
+      margin: 4px 0 0;
+      color: #d1d4c8;
+      font-size: clamp(12px, 1.6vw, 17px);
+      letter-spacing: 0.13em;
+    }
+
+    .readout {
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
+      font: 700 10px "Orbitron", sans-serif;
+      letter-spacing: 0.12em;
+    }
+
+    .meter {
+      width: min(220px, 34vw);
+      height: 6px;
+      border: 1px solid var(--acid);
+      padding: 1px;
+    }
+
+    .fill {
+      width: 0%;
+      height: 100%;
+      background: var(--acid);
+      box-shadow: 0 0 14px var(--acid);
+    }
+
+    button {
+      background: var(--acid);
+      color: #090a08;
+      border: 0;
+      padding: 12px 16px;
+      font: 900 10px "Orbitron", sans-serif;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 4px 4px #648000;
+    }
+
+    button:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px #648000;
+    }
+
+    .hint {
+      color: #a9ad9e;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 600px) {
+      .frame {
+        padding: 22px 14px;
+        margin: 6px;
+      }
+
+      .stage {
+        height: 240px;
+      }
+
+      .word {
+        font-size: 20vw;
+      }
+
+      .call .word {
+        font-size: 15vw;
+      }
+
+      .bottom {
+        align-items: flex-end;
+      }
+
+      .hint {
+        max-width: 120px;
+        text-align: right;
+      }
+
+      .orbit {
+        width: 78vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="frame" id="frame">
+    <header class="top">
+      <span class="brand">TRI / PULSE 001</span>
+      <span class="live" id="status">
+        <i class="dot"></i>
+        <span>Sensor Offline</span>
+      </span>
+    </header>
+
+    <main>
+      <p class="kicker">MOVE / SHIFT / IGNITE</p>
+
+      <div class="stage" id="stage">
+        <div class="orbit"></div>
+        <div class="streak"></div>
+
+        <section class="scene number" id="scene-number">
+          <h1 class="word">NUMBER</h1>
+          <span class="scene-tag">Digital Release</span>
+        </section>
+
+        <section class="scene superx" id="scene-superx">
+          <h1 class="word">SUPER X</h1>
+          <span class="scene-tag">1st Album</span>
+        </section>
+
+        <section class="scene call" id="scene-call">
+          <h1 class="word">Call Me<br>Asap</h1>
+          <span class="scene-tag">6th Single</span>
+        </section>
+      </div>
+
+      <p class="caption">手を近づけると、3つのシーンが加速して切り替わる。</p>
+
+      <div class="readout">
+        <span>DISTANCE</span>
+        <div class="meter">
+          <div class="fill" id="fill"></div>
+        </div>
+        <span id="percent">00%</span>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <span class="hint">画面をクリックしてセンサーに接続</span>
+    </footer>
+  </div>
+
+  <script src="js/sketch.js"></script>
+</body>
+
+</html>

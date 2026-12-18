@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8e9">
+  <title>プリン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root { --cream: #fff8e9; --caramel: #99552f; --custard: #ffd76d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--caramel); font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; overflow: hidden; }
+    .poster { position: relative; height: calc(100svh - 90px); min-height: 230px; display: grid; place-items: center; isolation: isolate; touch-action: pan-y; }
+    .poster::before { content: ''; position: absolute; inset: 0; z-index: -2; background-image: radial-gradient(#eacdb1 1.3px, transparent 1.3px); background-size: 30px 30px; opacity: .24; mask-image: radial-gradient(ellipse, transparent 25%, black 90%); }
+    .pudding-glow { position: absolute; width: min(70vw, 680px); height: min(40vw, 370px); border-radius: 48% 52% 57% 43% / 55% 44% 56% 45%; background: #ffeabb; z-index: -1; transform: rotate(-9deg); }
+    .title-wrap { position: relative; padding: 30px 0; transform-origin: 50% 80%; will-change: transform; }
+    .headline { display: flex; margin: 0; gap: 0; font-size: clamp(72px, 23vw, 230px); line-height: 1.35; letter-spacing: -.09em; padding-right: .09em; font-weight: 900; user-select: none; }
+    .char { display: inline-block; color: var(--custard); -webkit-text-stroke: 2px var(--caramel); paint-order: stroke fill; text-shadow: 0 5px 0 var(--caramel), 0 11px 0 #eacdb14d; transform-origin: 50% 85%; will-change: transform; }
+    .sound-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .sound { position: absolute; margin: 0; font-weight: 700; font-size: clamp(20px, 3.6vw, 38px); letter-spacing: .08em; line-height: 1.5; white-space: nowrap; }
+    .sound::after { content: ''; display: block; height: 5px; width: 72%; margin: 3px auto 0; border-bottom: 2px solid currentColor; border-radius: 50%; opacity: .35; }
+    .sound-char { display: inline-block; transform-origin: 50% 80%; }
+    .connect-btn { position: fixed; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); padding: 11px 23px; border: 1px solid #99552f38; border-radius: 999px; background: #ffffff80; color: var(--caramel); font: 500 12px 'M PLUS Rounded 1c', sans-serif; white-space: nowrap; cursor: pointer; transition: background .2s; }
+    .connect-btn:hover { background: #ffeabb; }
+    .connect-btn:disabled { opacity: .65; cursor: default; }
+    :focus-visible { outline: 2px solid var(--caramel); outline-offset: 5px; }
+    @media (max-width: 600px) { .char { -webkit-text-stroke-width: 1.5px; text-shadow: 0 3px 0 var(--caramel), 0 7px 0 #eacdb14d; } .pudding-glow { width: 86vw; height: 55vw; } }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="マウスやタッチで、プリンがぷるぷる動きます">
+    <div class="pudding-glow" aria-hidden="true"></div>
+    <div class="title-wrap"><h1 id="headline" class="headline" aria-label="プリン">プリン</h1></div>
+    <div id="sounds" class="sound-layer" aria-hidden="true"></div>
+  </main>
+  <button id="btn-connect" class="connect-btn" type="button">Arduinoに接続</button>
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+</body>
+</html>

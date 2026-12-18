@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>10_08_sensor_typo - 距離センサー×インタラクティブポスター</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background:
+        radial-gradient(ellipse at 50% 50%, #252525 0%, #111 45%, #050505 100%);
+
+      color: #fff;
+
+      font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
+
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 背景グリッド */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+
+      background-size: 60px 60px;
+
+      mask-image: linear-gradient(transparent, black, transparent);
+
+      pointer-events: none;
+    }
+
+    /* 背景の光 */
+
+    .background-glow {
+      position: fixed;
+
+      width: 650px;
+      height: 650px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(circle,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.02) 40%,
+          transparent 70%);
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 回転リング */
+
+    .ring {
+      position: fixed;
+
+      top: 50%;
+      left: 50%;
+
+      border-radius: 50%;
+
+      border: 1px solid rgba(255, 255, 255, 0.09);
+
+      transform: translate(-50%, -50%);
+
+      pointer-events: none;
+    }
+
+    .ring-1 {
+      width: 500px;
+      height: 500px;
+    }
+
+    .ring-2 {
+      width: 650px;
+      height: 650px;
+
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .ring-3 {
+      width: 800px;
+      height: 800px;
+
+      border-color: rgba(255, 255, 255, 0.035);
+    }
+
+    /* ポスター */
+
+    .poster {
+      position: relative;
+      z-index: 3;
+
+      text-align: center;
+
+      padding: 40px;
+    }
+
+    /* 上部ラベル */
+
+    .top-label {
+      font-size: 0.65rem;
+
+      letter-spacing: 0.4em;
+
+      color: #777;
+
+      margin-bottom: 35px;
+
+      opacity: 0;
+    }
+
+    /* メインタイトル */
+
+    .headline {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: clamp(3rem, 9vw, 7.5rem);
+
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      color: #f5f5f5;
+
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+    }
+
+    .char {
+      display: inline-block;
+
+      will-change: transform, opacity;
+
+      transform-style: preserve-3d;
+    }
+
+    /* サブタイトル */
+
+    .sub {
+      margin-top: 30px;
+
+      font-family: "Noto Sans JP", sans-serif;
+
+      font-size: 0.85rem;
+
+      font-weight: 400;
+
+      letter-spacing: 0.2em;
+
+      color: #aaa;
+
+      opacity: 0;
+    }
+
+    /* センサー情報 */
+
+    .hud {
+      position: fixed;
+
+      top: 25px;
+      left: 25px;
+
+      background: rgba(20, 20, 20, 0.75);
+
+      border: 1px solid rgba(255, 255, 255, 0.15);
+
+      padding: 12px 18px;
+
+      font-size: 0.7rem;
+
+      letter-spacing: 0.08em;
+
+      color: #ccc;
+
+      backdrop-filter: blur(15px);
+
+      z-index: 10;
+    }
+
+    /* 接続ボタン */
+
+    .connect-btn {
+      position: fixed;
+
+      bottom: 35px;
+
+      padding: 14px 32px;
+
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: 0.75rem;
+
+      font-weight: 600;
+
+      letter-spacing: 0.15em;
+
+      border: 1px solid #aaa;
+
+      background: rgba(255, 255, 255, 0.03);
+
+      color: #fff;
+
+      cursor: pointer;
+
+      transition: 0.4s;
+
+      z-index: 10;
+    }
+
+    .connect-btn:hover {
+      background: #fff;
+
+      color: #111;
+
+      box-shadow: 0 0 35px rgba(255, 255, 255, 0.25);
+
+      transform: translateY(-3px);
+    }
+
+    /* 左右のライン */
+
+    .line {
+      position: fixed;
+
+      top: 50%;
+
+      width: 15%;
+      height: 1px;
+
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.5));
+
+      transform-origin: left center;
+
+      z-index: 2;
+    }
+
+    .line.left {
+      left: 0;
+    }
+
+    .line.right {
+      right: 0;
+
+      transform-origin: right center;
+
+      background: linear-gradient(90deg,
+          rgba(255, 255, 255, 0.5),
+          transparent);
+    }
+
+    /* 下部ラベル */
+
+    .bottom-label {
+      position: fixed;
+
+      bottom: 25px;
+      left: 25px;
+
+      font-size: 0.6rem;
+
+      letter-spacing: 0.25em;
+
+      color: #666;
+
+      z-index: 5;
+    }
+
+    /* 右上の装飾 */
+
+    .corner {
+      position: fixed;
+
+      width: 35px;
+      height: 35px;
+
+      border-color: rgba(255, 255, 255, 0.4);
+
+      border-style: solid;
+
+      pointer-events: none;
+
+      z-index: 5;
+    }
+
+    .corner.tl {
+      top: 25px;
+      right: 25px;
+
+      border-width: 1px 1px 0 0;
+    }
+
+    .corner.br {
+      bottom: 25px;
+      right: 25px;
+
+      border-width: 0 1px 1px 0;
+    }
+
+    /* 光のスキャンライン */
+
+    .scan-line {
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 1px;
+
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent);
+
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+
+      pointer-events: none;
+
+      z-index: 4;
+
+      opacity: 0;
+    }
+
+    /* 浮遊粒子 */
+
+    .particle {
+      position: fixed;
+
+      background: #fff;
+
+      border-radius: 50%;
+
+      pointer-events: none;
+
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+
+      .headline {
+        font-size: 2.8rem;
+      }
+
+      .sub {
+        font-size: 0.7rem;
+      }
+
+      .ring-3 {
+        width: 600px;
+        height: 600px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="hud" class="hud">
+    マウス横移動でテスト中（Arduino接続でセンサー反応）
+  </div>
+
+  <div class="background-glow"></div>
+
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  <div class="ring ring-3"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner br"></div>
+
+  <div class="line left"></div>
+  <div class="line right"></div>
+
+  <div class="scan-line"></div>
+
+  <div class="poster">
+
+    <div class="top-label">
+      MOJIGA HIKARIMASU
+    </div>
+
+    <div id="headline" class="headline">文字が光ります</div>
+
+    <p id="sub" class="sub">
+      近づくとメッセージが現れるインタラクティブ・ポスター
+    </p>
+
+  </div>
+
+  <div class="bottom-label">
+    文字が光ります / MOJIGA HIKARIMASU
+  </div>
+
+  <button id="btn-connect" class="connect-btn">
+    Arduinoに接続する
+  </button>
+
+  <script src="js/sencor.js"></script>
+  <script src="js/sketch.js"></script>
+
+</body>
+
+</html>

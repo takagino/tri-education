@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_08_sensor_typo - センサー×インタラクティブタイポグラフィ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --weight: 400;
+      --tracking: 0.12em;
+      --skew: 0deg;
+      --sensor-level: 0;
+      --glow: 0px;
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 28px clamp(20px, 5vw, 76px) 30px;
+      overflow: hidden;
+      background: #080b10;
+      color: #f3f5ef;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      user-select: none;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, #000 8%, transparent 82%);
+      content: "";
+      pointer-events: none;
+    }
+    body::after {
+      position: fixed;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(72vw, 860px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(182, 239, 68, 0.1);
+      border-radius: 50%;
+      box-shadow: 0 0 100px rgba(34, 211, 238, 0.045), inset 0 0 100px rgba(182, 239, 68, 0.025);
+      content: "";
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .topbar,
+    .bottom-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f3f5ef;
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+    }
+    .brand-index {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(182, 239, 68, 0.6);
+      border-radius: 50%;
+      color: #b6ef44;
+      font-size: 0.72rem;
+    }
+    .system-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: #95a0a9;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .status-dot {
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+    }
+    .status-dot.is-connected {
+      background: #b6ef44;
+      box-shadow: 0 0 12px rgba(182, 239, 68, 0.8);
+    }
+    .connect-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 16px;
+      border: 1px solid rgba(182, 239, 68, 0.55);
+      border-radius: 3px;
+      background: rgba(182, 239, 68, 0.08);
+      color: #d7f99a;
+      font-family: "Inter", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+    .connect-btn:hover {
+      transform: translateY(-2px);
+      border-color: #b6ef44;
+      background: rgba(182, 239, 68, 0.16);
+    }
+    .connect-arrow {
+      color: #b6ef44;
+      font-size: 1rem;
+    }
+    .poster {
+      position: relative;
+      align-self: center;
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 0 clamp(28px, 5vh, 58px);
+      color: #9ba5a9;
+      font-family: "Inter", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      width: clamp(24px, 5vw, 62px);
+      height: 1px;
+      background: rgba(182, 239, 68, 0.55);
+      content: "";
+    }
+    .headline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.12em;
+      margin: 0;
+      color: #f3f5ef;
+      font-family: "Inter", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: clamp(3.1rem, 13.2vw, 10.5rem);
+      font-variation-settings: "wght" var(--weight);
+      letter-spacing: var(--tracking);
+      line-height: 0.92;
+      text-shadow: 0 0 var(--glow) rgba(182, 239, 68, 0.58);
+      transform: skewX(var(--skew));
+      cursor: pointer;
+    }
+    .word {
+      display: inline-flex;
+      gap: 0.025em;
+      white-space: nowrap;
+    }
+    .char {
+      display: inline-block;
+    }
+    .sub {
+      margin: clamp(24px, 4vh, 42px) 0 0;
+      color: #9ba5a9;
+      font-size: clamp(0.82rem, 1.4vw, 0.95rem);
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+    }
+    .metrics {
+      display: flex;
+      justify-content: center;
+      gap: clamp(28px, 7vw, 96px);
+      margin-top: clamp(32px, 6vh, 68px);
+    }
+    .metric {
+      min-width: 92px;
+      text-align: left;
+    }
+    .metric-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #68737d;
+      font-family: "Inter", sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+    .metric-value {
+      color: #dce2d9;
+      font-family: "Inter", sans-serif;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .sensor-meter {
+      width: min(280px, 50vw);
+      height: 2px;
+      margin: 20px auto 0;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.2);
+    }
+    .sensor-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #b6ef44;
+      box-shadow: 0 0 12px rgba(182, 239, 68, 0.8);
+      transform: scaleX(var(--sensor-level));
+      transform-origin: left center;
+    }
+    .bottom-dock {
+      align-items: end;
+    }
+    .panel {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(360px, 100%);
+      padding: 8px 8px 8px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 3px;
+      background: rgba(15, 20, 27, 0.8);
+    }
+    .panel input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #f3f5ef;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .panel input::placeholder {
+      color: #6f7a82;
+    }
+    .panel button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 2px;
+      background: #b6ef44;
+      color: #11170a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 180ms ease;
+      white-space: nowrap;
+    }
+    .panel button:hover {
+      background: #d4ff78;
+    }
+    .interaction-hint {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 18px;
+      max-width: 460px;
+      color: #7e8991;
+      font-size: 0.7rem;
+      line-height: 1.6;
+      text-align: right;
+    }
+    .hint-key {
+      margin-right: 5px;
+      color: #b6ef44;
+      font-family: "Inter", sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 18px 20px;
+      }
+      .topbar {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .brand {
+        font-size: 0.68rem;
+      }
+      .system-status {
+        order: 3;
+        width: 100%;
+        font-size: 0.68rem;
+      }
+      .connect-btn {
+        gap: 8px;
+        padding: 10px;
+        font-size: 0.62rem;
+      }
+      .poster {
+        padding: 34px 0;
+      }
+      .eyebrow {
+        margin-bottom: 34px;
+        font-size: 0.55rem;
+        letter-spacing: 0.16em;
+      }
+      .headline {
+        font-size: clamp(3rem, 16vw, 6rem);
+      }
+      .sub {
+        max-width: 320px;
+        margin-right: auto;
+        margin-left: auto;
+      }
+      .metrics {
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .metric {
+        min-width: 68px;
+      }
+      .metric-label {
+        font-size: 0.5rem;
+      }
+      .metric-value {
+        font-size: 0.82rem;
+      }
+      .bottom-dock {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .panel {
+        width: 100%;
+      }
+      .interaction-hint {
+        justify-content: center;
+        max-width: none;
+        font-size: 0.64rem;
+        text-align: center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="system-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="hud" aria-live="polite">Arduinoの距離センサーを接続してください</span>
+    </div>
+    <button id="btn-connect" class="connect-btn" type="button">
+      <span class="connect-label">センサーを接続</span><span class="connect-arrow" aria-hidden="true">↗</span>
+    </button>
+  </header>
+
+  <main class="poster">
+    <p class="eyebrow">Proximity / Typography Study</p>
+    <h1 id="headline" class="headline">COME CLOSER</h1>
+    <p class="sub">距離が変わる。文字の存在感が変わる。</p>
+
+    <div class="metrics" aria-label="センサーによる文字の変化">
+      <div class="metric">
+        <span class="metric-label">PROXIMITY</span>
+        <span id="sensor-value" class="metric-value">00%</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">WEIGHT</span>
+        <span id="weight-value" class="metric-value">400</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">TRACKING</span>
+        <span id="tracking-value" class="metric-value">0.120em</span>
+      </div>
+    </div>
+    <div class="sensor-meter" role="meter" aria-label="センサー反応" aria-valuemin="0" aria-valuemax="100">
+      <span id="sensor-fill" class="sensor-fill"></span>
+    </div>
+  </main>
+
+  <footer class="bottom-dock">
+    <form id="form" class="panel">
+      <input id="text-input" type="text" placeholder="好きな文字を入力..." maxlength="20" aria-label="表示する文字">
+      <button type="submit">文字を表示 ↗</button>
+    </form>
+    <div class="interaction-hint">
+      <span><span class="hint-key">MOVE</span>カーソルで引き寄せ</span>
+      <span><span class="hint-key">CLICK</span>文字をバースト</span>
+    </div>
+  </footer>
+
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+</body>
+</html>

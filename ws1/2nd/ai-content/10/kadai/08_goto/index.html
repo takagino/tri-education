@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e20">
+  <title>君の知らない物語 — 距離で紡ぐタイポグラフィ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root { color-scheme: dark; --paper: #f1eee3; --muted: #9aa8be; --gold: #d9c69a; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100svh; overflow: hidden; background: #080e20; color: var(--paper); font-family: "Noto Serif JP", serif; font-weight: 400; }
+    button { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+    button:disabled { cursor: wait; opacity: .5; }
+    .sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 82%, #1e304b 0%, #0d172d 38%, #080e20 78%); }
+    .sky::after { content: ""; position: absolute; inset: 8%; border: 1px solid #c8d7ee0b; border-radius: 50%; transform: scale(1.6); }
+    .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #e0e8fa; box-shadow: 0 0 6px #c2d6ff66; }
+    .masthead { position: fixed; top: 30px; left: 36px; right: 36px; display: flex; justify-content: space-between; gap: 16px; font-family: sans-serif; font-size: 10px; letter-spacing: .23em; color: var(--muted); z-index: 2; }
+    .screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 76px 24px 100px; }
+    .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .4em; margin: 0 0 25px; }
+    .title { font-size: clamp(30px, 5.5vw, 70px); font-weight: 400; line-height: 1.85; letter-spacing: .18em; margin: 0; padding-left: .18em; }
+    .title span { display: block; }
+    .title-rule { width: 1px; height: clamp(24px, 5vh, 50px); background: linear-gradient(transparent, #d9c69a88); margin: 20px 0; }
+    .intro { font-size: 12px; letter-spacing: .16em; line-height: 2.2; color: var(--muted); margin: 0 0 26px; }
+    .connect-btn { padding: 14px 32px; border: 1px solid #d9c69a77; background: #d9c69a09; color: var(--paper); font-size: 12px; letter-spacing: .16em; transition: background .2s, border-color .2s; }
+    .connect-btn:hover { background: #d9c69a19; border-color: var(--gold); }
+    .text-btn { padding: 10px; border: 0; background: transparent; color: var(--muted); font-size: 11px; letter-spacing: .1em; }
+    .text-btn:hover { color: var(--paper); }
+    .connection-message { min-height: 2.6em; max-width: 34em; margin: 12px 0 0; color: var(--muted); font: 11px/1.8 sans-serif; }
+    .footer-note { position: fixed; bottom: 26px; left: 24px; right: 24px; text-align: center; color: #8291aa; font-size: 10px; letter-spacing: .2em; }
+    #experience { padding: 0; }
+    .scene-number { position: absolute; top: 18%; color: var(--gold); font: 11px/1 sans-serif; letter-spacing: .3em; }
+    .lyric-stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; perspective: 1000px; perspective-origin: 50% 50%; }
+    .headline { display: flex; flex-wrap: nowrap; justify-content: center; margin: 0; font-size: clamp(20px, 4.9vw, 70px); font-weight: 400; line-height: 1.5; white-space: nowrap; }
+    .lyric-stage .headline { grid-area: 1 / 1; }
+    .char { display: inline-block; flex: 0 0 auto; width: 1.13em; text-align: center; opacity: 0; will-change: transform, opacity; text-shadow: 0 0 26px #c2d6ff30; }
+    .headline--spread .char { width: 1.35em; }
+    .headline--emphasis { font-size: clamp(28px, 6vw, 86px); font-weight: 500; }
+    .headline--final { font-size: clamp(26px, 5.8vw, 82px); font-weight: 500; align-items: baseline; }
+    .headline--final .char--feeling { font-size: 1.2em; width: 1.1em; color: var(--gold); }
+    .stage-bottom { position: absolute; bottom: 34px; left: 24px; right: 24px; display: flex; flex-direction: column; align-items: center; }
+    #hint { color: var(--muted); font-size: 12px; letter-spacing: .16em; margin: 0 0 20px; }
+    .distance-track { width: 110px; height: 1px; background: #ffffff20; margin-bottom: 18px; }
+    .distance-fill { height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+    .stage-actions { display: flex; gap: 16px; }
+    @media (max-width: 540px) {
+      .masthead { top: 22px; left: 20px; right: 20px; font-size: 8px; letter-spacing: .13em; }
+      .stage-bottom { bottom: 24px; }
+      .intro { font-size: 11px; }
+    }
+    @media (max-height: 620px) {
+      #title-screen { padding-top: 52px; padding-bottom: 35px; }
+      .title { font-size: clamp(26px, 4vw, 44px); line-height: 1.4; }
+      .eyebrow { margin-bottom: 12px; }
+      .title-rule { height: 18px; margin: 10px 0; }
+      .intro { margin-bottom: 12px; }
+      .footer-note { bottom: 10px; font-size: 8px; }
+      .scene-number { top: 16%; }
+      .stage-bottom { bottom: 12px; }
+      #hint { margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <header class="masthead"><span>DISTANCE / TYPOGRAPHY</span><span id="connection-label">星と、ことばと、距離。</span></header>
+  <main>
+    <section id="title-screen" class="screen" aria-labelledby="work-title">
+      <p class="eyebrow">手をかざして、物語をひらく。</p>
+      <h1 id="work-title" class="title"><span>君の知らない</span><span>物語</span></h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p class="intro">近づくほど、ことばが降りてくる。<br>夜空に、あなたの手を伸ばして。</p>
+      <button id="btn-connect" class="connect-btn" type="button">Arduinoを接続</button>
+      <p id="connection-message" class="connection-message" role="status"></p>
+      <div class="footer-note">君の知らない物語 / supercell</div>
+    </section>
+    <section id="experience" class="screen" aria-label="歌詞のアニメーション" hidden>
+      <span id="scene-number" class="scene-number" aria-hidden="true">01</span>
+      <div class="lyric-stage">
+        <h2 id="headline" class="headline" aria-label="夜空は星が降るようで"></h2>
+        <h2 id="next-headline" class="headline" aria-label="いつからだろう" hidden></h2>
+        <h2 id="third-headline" class="headline" aria-label="きみのことを" hidden></h2>
+        <h2 id="fourth-headline" class="headline" aria-label="追いかける私がいた" hidden></h2>
+        <h2 id="fifth-headline" class="headline" aria-label="どうかおねがい" hidden></h2>
+        <h2 id="sixth-headline" class="headline headline--spread" aria-label="おどろかないで" hidden></h2>
+        <h2 id="seventh-headline" class="headline" aria-label="きいてよ" hidden></h2>
+        <h2 id="eighth-headline" class="headline headline--emphasis" aria-label="私の" hidden></h2>
+        <h2 id="ninth-headline" class="headline headline--final" aria-label="この想いを" hidden></h2>
+      </div>
+      <div class="stage-bottom">
+        <p id="hint" role="status">そっと、手を近づけて</p>
+        <div class="distance-track" aria-hidden="true"><div id="distance-fill" class="distance-fill"></div></div>
+        <div class="stage-actions">
+          <button id="btn-replay" class="text-btn" type="button" hidden>もう一度見る</button>
+          <button id="btn-title" class="text-btn" type="button">タイトルへ戻る</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+</body>
+</html>

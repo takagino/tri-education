@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071322">
+  <title>CLOSER — Words Between Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; overflow: hidden; color: #f2f4f8; background: #071322; font-family: "DM Mono", monospace; }
+    .stage { position: relative; isolation: isolate; width: 100%; min-height: 100svh; overflow: hidden; background-color: #071322; }
+    .stage::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(255,255,255,.07), transparent 70%); }
+    .topline { position: fixed; z-index: 3; top: 27px; left: clamp(20px, 5vw, 72px); right: clamp(20px, 5vw, 72px); display: flex; justify-content: space-between; color: rgba(240,243,248,.52); font-size: 10px; letter-spacing: .16em; }
+    .stage-name { position: fixed; z-index: 3; top: 50%; left: clamp(20px, 5vw, 72px); transform: translateY(-50%); color: rgba(240,243,248,.48); font-size: 9px; letter-spacing: .18em; writing-mode: vertical-rl; }
+    .impact-flash { position: absolute; z-index: 1; inset: -18%; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(255,255,255,.32), rgba(255,255,255,.08) 24%, transparent 66%); filter: blur(12px); mix-blend-mode: screen; }
+    .letters { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+    .letter-anchor { position: absolute; display: block; }
+    .letter { position: relative; display: block; color: #dce2eb; font-family: "Archivo Black", Impact, sans-serif; font-weight: 400; line-height: 1; white-space: pre; transform-origin: center center; user-select: none; }
+    .letter.is-gathered { -webkit-text-stroke: 1px rgba(255,255,255,.78); filter: drop-shadow(0 5px 12px rgba(0,0,0,.38)); }
+    .footer { position: fixed; z-index: 4; bottom: 25px; left: 50%; transform: translateX(-50%); width: min(360px, calc(100vw - 40px)); color: rgba(240,243,248,.62); text-align: center; }
+    .readout { font-size: 9px; letter-spacing: .14em; }
+    .meter { width: 100%; height: 1px; margin: 10px auto 14px; background: rgba(240,243,248,.22); }
+    .meter-fill { width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #f3f4f8; }
+    .demo-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 8px; letter-spacing: .12em; }
+    .demo-control { width: 100%; margin: 0; accent-color: #d9d7ff; cursor: ew-resize; }
+    .connect { position: fixed; z-index: 5; top: 21px; right: clamp(20px, 5vw, 72px); border: 1px solid rgba(240,243,248,.35); border-radius: 999px; padding: 9px 14px; color: #f0f1f4; background: #08101f; font: 9px "DM Mono", monospace; letter-spacing: .1em; cursor: pointer; }
+    .connect:hover, .connect:focus-visible { border-color: #fff; outline: none; }
+    .connect:disabled { opacity: .55; cursor: wait; }
+    .status { position: fixed; z-index: 4; right: clamp(20px, 5vw, 72px); bottom: 35px; max-width: 190px; color: rgba(240,243,248,.48); font-size: 8px; line-height: 1.6; text-align: right; }
+    @media (max-width: 650px) {
+      .topline { top: 18px; font-size: 8px; }
+      .connect { top: 48px; right: 20px; }
+      .stage-name { left: 13px; font-size: 8px; }
+      .footer { bottom: 24px; width: min(320px, calc(100vw - 44px)); }
+      .status { bottom: 104px; left: 0; right: 0; max-width: none; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <header class="topline"><span>CLOSER / 08</span><span>WORDS BETWEEN US</span></header>
+    <div class="stage-name" id="stage-name" aria-live="polite">STAGE 1 — DISTANCE</div>
+    <div class="impact-flash" id="impact-flash" aria-hidden="true"></div>
+    <div class="letters" id="letters" aria-hidden="true"></div>
+    <button class="connect" id="btn-connect" type="button">Arduinoに接続</button>
+    <div class="status" id="status">センサー未接続 · 下のスライダーで体験できます</div>
+    <div class="footer">
+      <div class="readout" id="readout">PREVIEW / 0.00 — DISTANCE</div>
+      <div class="meter"><div class="meter-fill" id="meter"></div></div>
+      <label class="demo-label" for="demo-control"><span>DISTANCE PREVIEW</span><span>FAR ← → NEAR</span></label>
+      <input class="demo-control" id="demo-control" type="range" min="0" max="100" value="0" aria-label="センサー距離のテスト値">
+    </div>
+  </main>
+  <script src="js/sensor.js"></script>
+  <script src="js/sketch.js"></script>
+</body>
+</html>

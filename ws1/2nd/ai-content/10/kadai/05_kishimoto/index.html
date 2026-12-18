@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>無常 — MUJO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Noto+Serif+JP:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <style>
+      :root {
+        --paper: #eae6dc;
+        --ink: #24211c;
+        --gold: #b4a078;
+        --red: #9b382d;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Serif JP", serif;
+      }
+
+      /* 和紙の質感 */
+      .paper {
+        position: fixed;
+        inset: 0;
+        background: #888;
+        filter: url(#paper-texture);
+        opacity: 0.13;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .frame {
+        position: fixed;
+        inset: 32px;
+        border: 1px solid #24211c33;
+        pointer-events: none;
+      }
+
+      header {
+        position: fixed;
+        top: 56px;
+        left: 56px;
+        right: 56px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        z-index: 20;
+      }
+
+      /* メインステージ */
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      /* 円相 */
+      .enso {
+        position: absolute;
+        width: 65vmin;
+        height: 65vmin;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      #enso-circle {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 0.7;
+        stroke-linecap: round;
+        opacity: 0.65;
+        filter: url(#roughness);
+      }
+
+      /* 文字の表示領域 */
+      #word {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: "Yuji Syuku", serif;
+        font-size: clamp(90px, 24vmin, 240px);
+        line-height: 1;
+        z-index: 2;
+        user-select: none;
+      }
+
+      .character {
+        position: relative;
+        width: 1em;
+        height: 1em;
+      }
+
+      /* 文字を分割した断片 */
+      .fragment {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+
+      /* 消失時の粒子 */
+      #dust {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+
+      .dust {
+        position: absolute;
+        background: var(--ink);
+        border-radius: 50%;
+        opacity: 0;
+      }
+
+      /* 縦書きの文章 */
+      .poem {
+        position: fixed;
+        top: 23%;
+        right: 9%;
+        writing-mode: vertical-rl;
+        font-size: 14px;
+        letter-spacing: 0.5em;
+        line-height: 2;
+        z-index: 5;
+      }
+
+      .english {
+        position: fixed;
+        top: 23%;
+        left: 9%;
+        writing-mode: vertical-rl;
+        font-size: 9px;
+        letter-spacing: 0.4em;
+        color: #82796b;
+      }
+
+      /* 落款 */
+      .seal {
+        position: fixed;
+        right: 12%;
+        bottom: 16%;
+        width: 40px;
+        height: 40px;
+        background: var(--red);
+        color: var(--paper);
+        display: grid;
+        place-items: center;
+        font-family: "Yuji Syuku", serif;
+        font-size: 25px;
+        transform: rotate(-3deg);
+      }
+
+      /* 下部UI */
+      footer {
+        position: fixed;
+        bottom: 56px;
+        left: 56px;
+        right: 56px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: end;
+        z-index: 20;
+      }
+
+      .status {
+        grid-column: 1;
+        justify-self: start;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+      }
+
+      .meter {
+        width: 100px;
+        height: 1px;
+        margin-top: 12px;
+        background: #24211c22;
+      }
+
+      #meter-fill {
+        width: 100%;
+        height: 100%;
+        background: var(--ink);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      #text-input {
+        grid-column: 2;
+        justify-self: center;
+        width: 140px;
+        padding: 10px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #24211c55;
+        font-family: "Yuji Syuku", serif;
+        font-size: 20px;
+        color: var(--ink);
+        text-align: center;
+      }
+
+      #text-input:focus {
+        outline: 1px solid var(--gold);
+      }
+
+      #connect-btn {
+        grid-column: 3;
+        justify-self: end;
+        background: transparent;
+        border: 1px solid #24211c55;
+        padding: 12px 20px;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #connect-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .filters {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
+      @media (max-width: 600px) {
+        .frame {
+          inset: 16px;
+        }
+
+        header {
+          top: 30px;
+          left: 30px;
+          right: 30px;
+          font-size: 9px;
+        }
+
+        footer {
+          bottom: 30px;
+          left: 30px;
+          right: 30px;
+          gap: 8px;
+        }
+
+        #text-input {
+          width: 80px;
+        }
+
+        #connect-btn {
+          padding: 8px;
+          font-size: 9px;
+        }
+
+        .meter {
+          width: 50px;
+        }
+
+        .poem {
+          font-size: 11px;
+          right: 8%;
+        }
+
+        .english {
+          font-size: 7px;
+          left: 8%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SVGフィルター -->
+    <svg class="filters" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="paper-texture">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.7"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+
+        <filter id="roughness">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.04"
+            numOctaves="3"
+            seed="12"
+            result="noise"
+          />
+
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="4"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="paper"></div>
+    <div class="frame"></div>
+
+    <header>
+      <span>諸行無常</span>
+      <span>MUJO — 001</span>
+    </header>
+
+    <main class="stage">
+      <!-- 円相 -->
+      <svg class="enso" viewBox="0 0 400 400">
+        <circle
+          id="enso-circle"
+          cx="200"
+          cy="200"
+          r="180"
+          transform="rotate(-90 200 200)"
+        />
+      </svg>
+
+      <!-- 粒子 -->
+      <div id="dust" aria-hidden="true"></div>
+
+      <!-- メイン文字 -->
+      <div id="word" role="img" aria-label="無常"></div>
+    </main>
+
+    <div class="seal">淡</div>
+
+    <footer>
+      <div class="status">
+        <span id="status-text">存在</span>
+        <span id="sensor-value"> / 000</span>
+
+        <div class="meter">
+          <div id="meter-fill"></div>
+        </div>
+      </div>
+
+      <input
+        type="text"
+        id="text-input"
+        value="淡雪"
+        maxlength="4"
+        aria-label="表示する文字"
+        placeholder="文字を入力"
+      />
+
+      <button id="connect-btn">Arduino 接続</button>
+    </footer>
+
+    <script src="js/sensor.js"></script>
+    <script src="js/sketch.js"></script>
+  </body>
+</html>

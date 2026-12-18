@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f9edc7;
+    font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+}
+
+.poster {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 700px;
+    background: #fff9e9;
+    position: relative;
+    overflow: hidden;
+    padding: 55px 65px;
+    border: 2px solid #202020;
+}
+
+/* Top label */
+
+.top-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #555;
+    position: relative;
+    z-index: 2;
+}
+
+/* English title */
+
+.english-title {
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #292929;
+    text-align: center;
+    margin-top: 95px;
+    margin-left: -200px;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+    font-family: "Pacifico", cursive;
+
+}
+
+/* Japanese title */
+
+.japanese-title {
+    font-family: "Rampart One", sans-serif;
+    font-size: clamp(65px, 9vw, 120px);
+    font-weight: 900;
+    line-height: 1.5;
+    color: #f04470;
+    text-align: center;
+    margin-top: 35px;
+    margin-left: -300px;
+    position: relative;
+    z-index: 2;
+
+    /* Keep all Japanese characters on one line */
+    white-space: nowrap;
+}
+
+/* Individual characters */
+
+.line {
+    display: block;
+}
+
+.char {
+    display: inline-block;
+    transform-origin: center;
+}
+
+/* Subtitle */
+
+.subtitle {
+    font-size: clamp(15px, 2vw, 21px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #2768d9;
+    text-align: center;
+    margin-top: 25px;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+/* Decorative circles */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 175px;
+    height: 175px;
+    background: #ffcf45;
+    right: 100px;
+    top: 150px;
+}
+
+.circle-two {
+    width: 115px;
+    height: 115px;
+    background: #6bd6c5;
+    right: 250px;
+    bottom: 150px;
+}
+
+/* Star */
+
+.star {
+    position: absolute;
+    font-size: 85px;
+    color: #9b70e8;
+    right: 150px;
+    bottom: 175px;
+}
+
+/* Side text */
+
+.side-text {
+    position: absolute;
+    right: 55px;
+    top: 440px;
+    font-size: 13px;
+    line-height: 2.2;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #f04470;
+    text-align: right;
+    z-index: 2;
+}
+
+/* Bottom message */
+
+.bottom-message {
+    position: absolute;
+    left: 65px;
+    bottom: 115px;
+    z-index: 2;
+}
+
+.bottom-message p:first-child {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #292929;
+    margin-bottom: 10px;
+}
+
+.bottom-message p:last-child {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+/* Footer */
+
+.footer {
+    position: absolute;
+    left: 65px;
+    right: 65px;
+    bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #777;
+    border-top: 1px solid #ccc;
+    padding-top: 12px;
+    z-index: 2;
+}
+
+/* Arduino controls */
+
+.control-area {
+    position: absolute;
+    right: 30px;
+    bottom: 75px;
+    z-index: 5;
+    text-align: right;
+}
+
+#connectButton {
+    background: #292929;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 30px;
+}
+
+#connectButton:hover {
+    background: #f04470;
+}
+
+#status {
+    font-size: 11px;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .poster {
+        min-height: 750px;
+        padding: 30px 20px;
+    }
+
+    .english-title {
+        font-size: clamp(28px, 7vw, 45px);
+        margin-top: 100px;
+        letter-spacing: -1px;
+    }
+
+    .japanese-title {
+        font-size: clamp(45px, 11vw, 75px);
+        margin-top: 45px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .circle-one {
+        width: 100px;
+        height: 100px;
+        right: 15px;
+        top: 140px;
+    }
+
+    .circle-two {
+        width: 75px;
+        height: 75px;
+        right: 100px;
+        bottom: 170px;
+    }
+
+    .star {
+        font-size: 60px;
+        right: 25px;
+        bottom: 190px;
+    }
+
+    .side-text {
+        display: none;
+    }
+
+    .bottom-message {
+        left: 20px;
+        bottom: 130px;
+    }
+
+    .bottom-message p:first-child {
+        font-size: 17px;
+    }
+
+    .bottom-message p:last-child {
+        font-size: 9px;
+    }
+
+    .footer {
+        left: 20px;
+        right: 20px;
+        bottom: 25px;
+        font-size: 8px;
+    }
+
+    .control-area {
+        right: 15px;
+        bottom: 75px;
+    }
+}
