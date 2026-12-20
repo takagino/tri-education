@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_createElementと要素の動的生成</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>DOM要素の動的生成</h1>
+
+    <!-- 演習1：タグの動的追加・削除 -->
+    <section class="demo-box">
+      <h2>スキルタグを追加しよう</h2>
+      <div class="form-row">
+        <input type="text" id="tag-input" placeholder="例：JavaScript">
+        <button type="button" id="add-tag-btn" class="action-btn">追加</button>
+      </div>
+      <div id="tag-list" class="tag-list"></div>
+    </section>
+
+    <!-- 演習2：オブジェクト配列からリンク集を生成 -->
+    <section class="demo-box">
+      <h2>お役立ちリソース一覧</h2>
+      <ul id="resource-list" class="resource-list"></ul>
+    </section>
+  </div>
+</body>
+</html>
