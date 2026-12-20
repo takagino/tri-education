@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11_スクロール量とdataset</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- 演習2：スクロール進捗バー -->
+  <div id="progress-bar" class="progress-bar"></div>
+
+  <header class="hero">
+    <div class="hero-deco parallax" data-speed="0.35">SCROLL</div>
+    <div class="hero-inner">
+      <h1>dataset とスクロール量の基本</h1>
+      <p>下にスクロールして、進捗バーと「トップへ戻る」ボタンの動きを確認しましょう。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>セクション 1</h2>
+      <p>window.scrollY で現在の縦スクロール量（px）を取得できます。</p>
+    </section>
+    <section class="card">
+      <h2>セクション 2</h2>
+      <p>HTMLの data-offset="300" を dataset で読み取って出現位置を制御します。</p>
+    </section>
+    <section class="card">
+      <h2>セクション 3</h2>
+      <p>ページ全体のスクロール割合を計算して、上部の進捗バーを伸ばします。</p>
+    </section>
+  </main>
+
+  <!-- 演習1：dataset で出現位置を指定したトップへ戻るボタン -->
+  <button type="button" id="back-to-top" class="back-to-top" data-offset="300">↑ TOP</button>
+</body>
+</html>

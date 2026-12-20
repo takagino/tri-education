@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11_課題：スクロール・位置判定LP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+
+  <section id="hero-area" class="hero">
+    <div id="hero-spotlight" class="spotlight"></div>
+    <div class="hero-content">
+      <h1>デザインとコードが織りなす体験</h1>
+      <p>マウスを動かすと光が追従し、スクロールで特徴カードが順番に現れます。</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title fade-in">3つの強み</h2>
+    <div class="feature-grid">
+      <article class="feature-card fade-in" data-delay="0">
+        <h3>01. 読了プログレスバー</h3>
+        <p>scrollY と scrollHeight の比率から上部のゲージを更新します。</p>
+      </article>
+      <article class="feature-card fade-in" data-delay="0.2">
+        <h3>02. 時間差フェードイン</h3>
+        <p>IntersectionObserver と dataset で順番にふわっと表示します。</p>
+      </article>
+      <article class="feature-card fade-in" data-delay="0.4">
+        <h3>03. 快適な操作感</h3>
+        <p>data-offset で指定した位置までスクロールすると戻るボタンが現れます。</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; <span id="copyright-year">2026</span> STUDIO INTERACTIVE</small>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" data-offset="300">↑ TOP</button>
+</body>
+</html>

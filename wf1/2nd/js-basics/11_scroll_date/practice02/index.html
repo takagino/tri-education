@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11_IntersectionObserverと位置判定</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- 演習2：スクロールスパイ用固定ナビ -->
+  <nav class="spy-nav">
+    <a href="#sec-about" class="spy-link is-active" data-target="sec-about">概要</a>
+    <a href="#sec-feature" class="spy-link" data-target="sec-feature">特徴</a>
+    <a href="#sec-demo" class="spy-link" data-target="sec-demo">デモ</a>
+  </nav>
+
+  <header class="hero">
+    <h1>IntersectionObserver と位置判定</h1>
+    <p>下にスクロールしてカード・ナビハイライト・スポットライトの動きを確認しましょう。</p>
+  </header>
+
+  <main class="container">
+    <!-- セクション1 -->
+    <section id="sec-about" class="spy-section">
+      <h2>1. 概要</h2>
+      <p>画面の中央付近に入ったセクションに合わせて、上部のナビゲーションが切り替わります。</p>
+    </section>
+
+    <!-- 演習1 ＋ セクション2：時間差フェードイン -->
+    <section id="sec-feature" class="spy-section">
+      <h2>2. 特徴（時間差フェードイン）</h2>
+      <div class="card-grid">
+        <div class="card fade-in" data-delay="0">
+          <h3>カード 1</h3>
+          <p>遅延なし（0秒）でふわっと表示されます。</p>
+        </div>
+        <div class="card fade-in" data-delay="0.2">
+          <h3>カード 2</h3>
+          <p>dataset から 0.2秒 の遅延を読み取って表示されます。</p>
+        </div>
+        <div class="card fade-in" data-delay="0.4">
+          <h3>カード 3</h3>
+          <p>dataset から 0.4秒 の遅延を読み取って表示されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 演習3 ＋ セクション3：マウス追従スポットライト -->
+    <section id="sec-demo" class="spy-section">
+      <h2>3. デモ（位置判定）</h2>
+      <div id="spotlight-box" class="spotlight-box">
+        <div id="spotlight" class="spotlight"></div>
+        <div class="spotlight-content">
+          <h3>マウス追従スポットライト</h3>
+          <p>このエリア内でマウスを動かすと、光がカーソルに追従します。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #f7fafc;
+  color: #2d3748;
+}
+
+/* スクロールスパイ用固定ナビ */
+.spy-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.spy-link {
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #4a5568;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.spy-link.is-active {
+  background-color: #3182ce;
+  color: #ffffff;
+}
+
+.hero {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2b6cb0, #4299e1);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 780px;
+  margin: 40px auto 160px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.spy-section {
+  min-height: 45vh;
+  padding-top: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 32px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* スクロールフェードイン */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* マウス追従スポットライト */
+.spotlight-box {
+  position: relative;
+  overflow: hidden;
+  background-color: #1a202c;
+  color: #ffffff;
+  padding: 64px 24px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.spotlight-content {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66, 153, 225, 0.55), transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+}

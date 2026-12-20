@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10_課題：動的スライドショー</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="slider-wrapper">
+    <header class="page-header">
+      <h1>世界の絶景スライドショー</h1>
+      <p id="slide-counter" class="counter">1 / 1</p>
+    </header>
+
+    <div class="slide-view">
+      <img id="slide-img" src="" alt="">
+      <div class="slide-info">
+        <h2 id="slide-title">-</h2>
+        <p id="slide-desc">-</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="prev-btn" class="nav-btn">前へ</button>
+      <!-- ↓ ここにJSで丸ボタン（インジケーター）を自動生成する -->
+      <div id="indicator-list" class="indicator-list"></div>
+      <button type="button" id="next-btn" class="nav-btn">次へ</button>
+    </div>
+  </div>
+</body>
+</html>
