@@ -734,48 +734,6 @@ textarea {
 }
 ```
 
-### 📝 練習問題 4（フォームUI）
-**`12-modern-css/starter/sass/style.scss`** の **`TODO [練習4]`** を実装しよう。
-- **お題**：**`.ex-form`** 内の **`<textarea>`** を縦方向のみリサイズ可能（**`resize: vertical;`**）にし、同意チェックボックス **`.ex-agree`** を **`appearance: none;`** を使って **丸型・チェック時オレンジ（**`#f97316`**）の自作チェックボックス** に仕上げよう。
-
-<details>
-<summary>解答例を見る</summary>
-
-```scss
-.ex-form textarea {
-  resize: vertical;
-}
-
-.ex-agree {
-  appearance: none;
-  position: relative;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #94a3b8;
-  border-radius: 50%;
-  cursor: pointer;
-
-  &:checked {
-    border-color: #f97316;
-    background-color: #f97316;
-
-    &::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 6px;
-      width: 5px;
-      height: 9px;
-      border-right: 2px solid #fff;
-      border-bottom: 2px solid #fff;
-      transform: rotate(45deg);
-    }
-  }
-}
-```
-
-</details>
-
 ---
 
 # 7. モダンCSS 実装チェックリスト & 実践ワーク

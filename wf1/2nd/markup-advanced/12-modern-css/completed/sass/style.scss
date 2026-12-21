@@ -55,7 +55,7 @@ img {
 }
 
 // destyle.css により消えたチェックボックス・ラジオボタンを標準UIに戻す
-// ※ :where() で詳細度を 0 にし、.custom-check や .ex-agree 等の appearance: none で上書きできるようにする
+// ※ :where() で詳細度を 0 にし、.custom-check や .custom-radio 等の appearance: none で上書きできるようにする
 :where(input[type="checkbox"], input[type="radio"]) {
   appearance: auto;
 }
@@ -560,41 +560,3 @@ code {
   }
 }
 
-// [練習4] textarea の resize: vertical; と 丸型オレンジ自作チェックボックス
-.ex-form {
-  display: grid;
-  gap: rem(12);
-  max-width: rem(560);
-
-  textarea {
-    resize: vertical;
-  }
-}
-
-.ex-agree {
-  appearance: none;
-  position: relative;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #94a3b8;
-  border-radius: 50%;
-  background-color: #fff;
-  cursor: pointer;
-
-  &:checked {
-    border-color: $color-accent;
-    background-color: $color-accent;
-
-    &::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 6px;
-      width: 5px;
-      height: 9px;
-      border-right: 2px solid #fff;
-      border-bottom: 2px solid #fff;
-      transform: rotate(45deg);
-    }
-  }
-}
