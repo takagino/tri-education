@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="frontMtn" x1="600" y1="410" x2="600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2532"/>
+      <stop offset="45%" stop-color="#05131D"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 530L210 430L430 515L690 415L940 505L1120 435L1200 475V900H0V530Z" fill="url(#frontMtn)"/>
+  <!-- 手前の針葉樹シルエット（視差の動きがひと目で分かる目印） -->
+  <g fill="#0B2532">
+    <path d="M120 390L148 455H92L120 390ZM120 420L154 490H86L120 420Z"/>
+    <path d="M210 365L236 425H184L210 365ZM210 392L242 460H178L210 392Z"/>
+    <path d="M690 350L718 412H662L690 350ZM690 378L724 448H656L690 378Z"/>
+    <path d="M745 375L769 430H721L745 375ZM745 400L774 462H716L745 400Z"/>
+    <path d="M1115 370L1142 432H1088L1115 370ZM1115 398L1148 465H1082L1115 398Z"/>
+  </g>
+</svg>

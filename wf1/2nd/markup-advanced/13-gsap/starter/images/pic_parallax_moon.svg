@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="moonHalo" cx="820" cy="185" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#FDE047" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonBody" x1="740" y1="105" x2="900" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <circle cx="820" cy="185" r="210" fill="url(#moonHalo)"/>
+  <circle cx="820" cy="185" r="84" fill="url(#moonBody)"/>
+  <circle cx="795" cy="162" r="14" fill="#EAB308" fill-opacity="0.22"/>
+  <circle cx="846" cy="205" r="20" fill="#EAB308" fill-opacity="0.18"/>
+  <circle cx="808" cy="222" r="9" fill="#EAB308" fill-opacity="0.2"/>
+  <g fill="#E2E8F0" fill-opacity="0.16">
+    <rect x="650" y="218" width="170" height="16" rx="8"/>
+    <rect x="790" y="140" width="190" height="14" rx="7"/>
+  </g>
+</svg>

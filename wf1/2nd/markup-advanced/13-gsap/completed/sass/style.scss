@@ -1,0 +1,663 @@
+@use "sass:math";
+@use "sass:map";
+
+// =================================================================
+//  Settings / Functions / Mixins (!kit 準拠)
+// =================================================================
+$font-size-base: 16;
+$color-text: #475569;
+$color-title: #0f172a;
+$color-primary: #16a34a;
+$color-primary-dark: #15803d;
+$color-border: #cbd5e1;
+$color-bg: #ffffff;
+$color-bg-alt: #f8fafc;
+
+$breakpoints: (
+  "md": 700px,
+  "lg": 1024px,
+);
+
+@function rem($px) {
+  @return #{math.div($px, $font-size-base)}rem;
+}
+
+@mixin mq($breakpoint: md) {
+  @media (width >= #{map.get($breakpoints, $breakpoint)}) {
+    @content;
+  }
+}
+
+@mixin inner($mw: 1040px, $w: 90%) {
+  max-width: $mw;
+  width: $w;
+  margin-inline: auto;
+}
+
+// =================================================================
+//  Base
+// =================================================================
+:root {
+  scroll-padding-top: rem(72);
+}
+
+body {
+  color: $color-text;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.75;
+  background-color: $color-bg;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+:focus-visible {
+  outline: 3px solid $color-primary;
+  outline-offset: 3px;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #dcfce7;
+  color: $color-primary-dark;
+  font-size: 0.9em;
+}
+
+.inner {
+  @include inner();
+}
+
+// =================================================================
+//  8-1. スクロール進捗バー（scrub 用）
+// =================================================================
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  height: 4px;
+  background-color: $color-primary;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+// =================================================================
+//  Header（7-3. toggleClass で .is-scrolled が付与される）
+// =================================================================
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &.is-scrolled {
+    border-bottom-color: $color-border;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: rem(64);
+  }
+}
+
+.gnav {
+  display: none;
+  gap: rem(16);
+  font-size: rem(13);
+  font-weight: 700;
+
+  @include mq(md) {
+    display: flex;
+  }
+
+  a {
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+// =================================================================
+//  3章: CSSアニメーションの復習（transition / @keyframes）
+// =================================================================
+// [3-1] transition によるホバー変化
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: rem(10) rem(20);
+  border: 2px solid $color-primary;
+  border-radius: rem(6);
+  background-color: $color-primary;
+  color: #ffffff;
+  font-size: rem(14);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease-out, background-color 0.25s ease-out;
+
+  &:hover {
+    background-color: $color-primary-dark;
+    border-color: $color-primary-dark;
+    transform: translateY(-3px);
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: $color-primary-dark;
+
+    &:hover {
+      background-color: #dcfce7;
+    }
+  }
+
+  &--ghost {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: transparent;
+    color: #ffffff;
+
+    &:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+  }
+}
+
+// [3-2] @keyframes による無限ループアニメーション
+@keyframes floatDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.scroll-arrow {
+  display: inline-block;
+  font-weight: 700;
+  animation: floatDown 1.8s ease-in-out infinite;
+}
+
+// =================================================================
+//  6章: Hero（Timeline オープニング演出）
+// =================================================================
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: rem(520);
+  padding-block: rem(72) rem(96);
+  color: #ffffff;
+  overflow: hidden;
+
+  &__bg-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #0f172a;
+  }
+
+  &__bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__label {
+    display: inline-block;
+    margin-bottom: rem(12);
+    padding: rem(4) rem(12);
+    border-radius: 999px;
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    font-size: rem(12);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  &__title {
+    margin-bottom: rem(16);
+    font-size: clamp(rem(26), 4vw, rem(42));
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__lead {
+    max-width: rem(620);
+    margin-bottom: rem(28);
+    color: #cbd5e1;
+    font-size: rem(15);
+
+    code {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #bbf7d0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(12);
+  }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: rem(20);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(2);
+  color: #94a3b8;
+  font-size: rem(11);
+  letter-spacing: 0.12em;
+}
+
+// =================================================================
+//  Common Sections / Layout Helpers
+// =================================================================
+.sec {
+  padding-block: rem(56);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  &--alt {
+    background-color: $color-bg-alt;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(12);
+    margin-bottom: rem(24);
+
+    .sec__title {
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    margin-bottom: rem(24);
+    color: $color-title;
+    font-size: clamp(rem(20), 2.5vw, rem(26));
+    font-weight: 700;
+  }
+}
+
+.sub-heading {
+  margin-block: rem(32) rem(16);
+  color: $color-title;
+  font-size: rem(18);
+  font-weight: 700;
+}
+
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: rem(16);
+}
+
+.grid-2 {
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-3 {
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.box {
+  padding: rem(24);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+  background-color: #ffffff;
+
+  & + & {
+    margin-top: rem(16);
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(12);
+    margin-bottom: rem(16);
+  }
+
+  &__title {
+    margin-bottom: rem(8);
+    color: $color-title;
+    font-size: rem(16);
+    font-weight: 700;
+  }
+
+  &__desc {
+    margin-bottom: rem(16);
+    font-size: rem(14);
+  }
+}
+
+.grid-2 .box + .box,
+.grid-3 .box + .box {
+  margin-top: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10);
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: rem(8);
+  padding: rem(2) rem(10);
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: $color-primary-dark;
+  font-size: rem(12);
+  font-weight: 700;
+}
+
+.loop-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: rem(12);
+  padding: rem(10) rem(16);
+  border-radius: rem(8);
+  background-color: $color-bg-alt;
+  font-size: rem(14);
+}
+
+// =================================================================
+//  4章 & 5章: デモステージ・イージング・stagger
+// =================================================================
+.stage {
+  display: flex;
+  align-items: center;
+  height: rem(88);
+  padding-inline: rem(16);
+  border-radius: rem(8);
+  background-color: $color-bg-alt;
+  overflow: hidden;
+}
+
+.demo-chip {
+  display: grid;
+  place-items: center;
+  width: rem(72);
+  height: rem(48);
+  border-radius: rem(8);
+  background-color: $color-primary;
+  color: #ffffff;
+  font-size: rem(14);
+  font-weight: 700;
+}
+
+.ease-tracks {
+  display: grid;
+  gap: rem(14);
+  margin-bottom: rem(8);
+}
+
+.ease-track {
+  display: grid;
+  gap: rem(6);
+
+  &__label {
+    font-size: rem(13);
+    font-weight: 700;
+  }
+
+  &__lane {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: rem(40);
+    padding-inline: rem(12);
+    border-radius: rem(999);
+    background-color: $color-bg-alt;
+  }
+}
+
+.ease-ball {
+  width: rem(24);
+  height: rem(24);
+  border-radius: 50%;
+  background-color: $color-primary;
+
+  &--back {
+    background-color: #0284c7;
+  }
+
+  &--none {
+    background-color: #64748b;
+  }
+}
+
+.stagger-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: rem(10);
+}
+
+.stagger-card {
+  display: grid;
+  place-items: center;
+  height: rem(72);
+  border-radius: rem(8);
+  background-color: #dcfce7;
+  color: $color-primary-dark;
+  font-weight: 700;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: rem(8);
+
+  &__item {
+    display: grid;
+    place-items: center;
+    height: rem(72);
+    border-radius: rem(8);
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+  }
+}
+
+// =================================================================
+//  7章: ScrollTrigger の基礎
+// =================================================================
+.about {
+  &__title {
+    margin-bottom: rem(8);
+    color: $color-title;
+    font-size: rem(20);
+    font-weight: 700;
+  }
+}
+
+.stack {
+  display: grid;
+  gap: rem(16);
+}
+
+.feature-card {
+  display: grid;
+  gap: rem(12);
+  padding: rem(24);
+  border: 1px solid $color-border;
+  border-radius: rem(10);
+  background-color: #ffffff;
+
+  @include mq(md) {
+    grid-template-columns: rem(56) 1fr;
+    align-items: center;
+  }
+
+  &__num {
+    display: grid;
+    place-items: center;
+    width: rem(48);
+    height: rem(48);
+    border-radius: 50%;
+    background-color: #dcfce7;
+    color: $color-primary-dark;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin-bottom: rem(4);
+    color: $color-title;
+    font-size: rem(17);
+    font-weight: 700;
+  }
+}
+
+// =================================================================
+//  8-2: 多重レイヤー・パララックス（overflow: hidden + 4枚の重ね合わせ）
+// =================================================================
+.parallax {
+  position: relative;
+  overflow: hidden;
+  border-radius: rem(12);
+  aspect-ratio: 16 / 9;
+  background-color: #050816;
+
+  &__layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 135%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  &__sky {
+    top: -10%;
+    height: 120%;
+  }
+
+  &__moon {
+    height: 100%;
+  }
+
+  &__caption {
+    position: absolute;
+    inset: auto rem(16) rem(16);
+    z-index: 2;
+    padding: rem(12) rem(16);
+    border-radius: rem(8);
+    background-color: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    font-size: rem(14);
+  }
+}
+
+// =================================================================
+//  8-3: pin: true による固定ストーリーセクション
+// =================================================================
+.story {
+  display: grid;
+  align-items: center;
+  min-height: 100dvh;
+  padding-block: rem(64);
+  background-color: #0f172a;
+  color: #e2e8f0;
+
+  &__header {
+    margin-bottom: rem(32);
+  }
+
+  &__title {
+    margin-bottom: rem(8);
+    color: #ffffff;
+    font-size: clamp(rem(22), 3vw, rem(30));
+    font-weight: 700;
+  }
+
+  &__note {
+    color: #94a3b8;
+    font-size: rem(14);
+  }
+
+  &__stage {
+    display: grid;
+    gap: rem(16);
+
+    @include mq(md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    padding: rem(24);
+    border: 1px solid #334155;
+    border-radius: rem(12);
+    background-color: #1e293b;
+
+    h3 {
+      margin-block: rem(10) rem(8);
+      color: #ffffff;
+      font-size: rem(18);
+      font-weight: 700;
+    }
+
+    p {
+      color: #cbd5e1;
+      font-size: rem(14);
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: rem(2) rem(10);
+    border-radius: 999px;
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    font-size: rem(12);
+    font-weight: 700;
+  }
+}
+
+// =================================================================
+//  Footer
+// =================================================================
+.footer {
+  padding-block: rem(32);
+  border-top: 1px solid $color-border;
+  text-align: center;
+  font-size: rem(13);
+}

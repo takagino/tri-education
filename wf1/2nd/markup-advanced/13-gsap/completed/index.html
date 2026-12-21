@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAPアニメーション ハンズオン（完成見本） | GSAP Motion</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- GSAP 本体 → ScrollTrigger → 自分のJS の順で defer 読み込み -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</head>
+
+<body>
+  <!-- 8-1: スクロール進捗バー（scrub: true） -->
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <!-- 7-3: スクロールで .is-scrolled が付くヘッダー（toggleClass） -->
+  <header class="header">
+    <div class="inner header__inner">
+      <h1 class="header__logo">
+        <a href="#">
+          <img src="./images/logo.svg" alt="GSAP MOTION" width="210" height="36">
+        </a>
+      </h1>
+      <nav class="gnav" aria-label="ページ内ナビゲーション">
+        <a href="#sec3">3. CSS復習</a>
+        <a href="#sec4">4. 基本メソッド</a>
+        <a href="#sec5">5. ease / stagger</a>
+        <a href="#hero">6. Timeline</a>
+        <a href="#sec7">7. ScrollTrigger</a>
+        <a href="#sec8">8. scrub / pin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 6章: Timeline によるファーストビュー登場演出 ＋ 3章 CSSアニメーション復習 -->
+    <section class="hero" id="hero">
+      <div class="hero__bg-wrap" aria-hidden="true">
+        <img class="hero__bg" src="./images/pic_hero.svg" alt="" width="1200" height="720">
+      </div>
+      <div class="inner hero__inner">
+        <p class="hero__label">6. GSAP TIMELINE DEMO</p>
+        <h2 class="hero__title">滑らかな時間軸で、<br>心地よいWeb体験を設計する。</h2>
+        <p class="hero__lead">
+          CSSの<code>transition</code>・<code>@keyframes</code>と、GSAPの<code>timeline()</code>・<code>ScrollTrigger</code>を適材適所で使い分けよう。
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#sec3">ハンズオンを始める</a>
+          <button class="btn btn--ghost" type="button" id="js-replay-hero">オープニングを再再生</button>
+        </div>
+      </div>
+      <p class="scroll-indicator" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="scroll-arrow">↓</span>
+      </p>
+    </section>
+
+    <!-- 3章: CSSアニメーションの復習 -->
+    <section class="sec" id="sec3">
+      <div class="inner">
+        <h2 class="sec__title">3. CSSアニメーションの復習（<code>transition</code> / <code>@keyframes</code>）</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3 class="box__title">3-1. <code>transition</code>：ホバーなどの状態変化</h3>
+            <p class="box__desc">マウスを乗せたとき、<code>transform</code> と <code>background-color</code> をなめらかに変化させます。</p>
+            <div class="row">
+              <button class="btn" type="button">ホバーで浮き上がるボタン</button>
+            </div>
+          </div>
+          <div class="box">
+            <h3 class="box__title">3-2. <code>@keyframes</code>：自動ループ演出</h3>
+            <p class="box__desc">スクロール誘導アイコンなど、操作を待たずに繰り返す動きはCSSの <code>@keyframes</code> が最適です。</p>
+            <div class="loop-demo">
+              <span class="scroll-arrow">↓</span>
+              <span><code>animation: floatDown 1.8s ease-in-out infinite;</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4章: GSAPの基本メソッド（to / from / fromTo） -->
+    <section class="sec sec--alt" id="sec4">
+      <div class="inner">
+        <div class="sec__head">
+          <h2 class="sec__title">4. GSAPの基本3メソッド（<code>to</code> / <code>from</code> / <code>fromTo</code>）</h2>
+          <div class="row">
+            <button class="btn" type="button" id="js-play-basic">再生して確認</button>
+            <button class="btn btn--outline" type="button" id="js-reset-basic">リセット</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="box">
+            <h3 class="box__title">① <code>gsap.to()</code></h3>
+            <p class="box__desc">現在地 → 指定した状態（右へ移動＋半透明）へ動かす</p>
+            <div class="stage">
+              <div class="demo-chip box-to">to</div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3 class="box__title">② <code>gsap.from()</code></h3>
+            <p class="box__desc">指定した初期状態（下30px・透明）→ 本来の位置へ戻す</p>
+            <div class="stage">
+              <div class="demo-chip box-from">from</div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3 class="box__title">③ <code>gsap.fromTo()</code></h3>
+            <p class="box__desc">開始（縮小・透明）と終了（等倍・不透明）を両方指定する</p>
+            <div class="stage">
+              <div class="demo-chip box-fromto">fromTo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5章: イージング（ease）と時間差演出（stagger） -->
+    <section class="sec" id="sec5">
+      <div class="inner">
+        <h2 class="sec__title">5. イージング（<code>ease</code>）と時間差演出（<code>stagger</code>）</h2>
+
+        <div class="box">
+          <div class="box__head">
+            <div>
+              <h3 class="box__title">5-1. <code>ease</code> による加減速の違い</h3>
+              <p class="box__desc">同じ移動距離・同じ1秒でも、イージングで動きの質感が大きく変わります。</p>
+            </div>
+            <button class="btn" type="button" id="js-play-ease">イージング比較を再生</button>
+          </div>
+
+          <div class="ease-tracks">
+            <div class="ease-track">
+              <span class="ease-track__label"><code>power3.out</code>（王道の減速）</span>
+              <div class="ease-track__lane"><span class="ease-ball ease-ball--power"></span></div>
+            </div>
+            <div class="ease-track">
+              <span class="ease-track__label"><code>back.out(1.7)</code>（少し行き過ぎて戻る）</span>
+              <div class="ease-track__lane"><span class="ease-ball ease-ball--back"></span></div>
+            </div>
+            <div class="ease-track">
+              <span class="ease-track__label"><code>none</code>（一定速度・scrub向き）</span>
+              <div class="ease-track__lane"><span class="ease-ball ease-ball--none"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <div class="box__head">
+              <h3 class="box__title">5-2 ① <code>stagger: 0.12</code>（先頭から順番）</h3>
+              <button class="btn" type="button" id="js-play-stagger">再生</button>
+            </div>
+            <div class="stagger-grid">
+              <div class="stagger-card">01</div>
+              <div class="stagger-card">02</div>
+              <div class="stagger-card">03</div>
+              <div class="stagger-card">04</div>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box__head">
+              <h3 class="box__title">5-2 ② <code>from: "center"</code>（中央から外側へ）</h3>
+              <button class="btn" type="button" id="js-play-center">再生</button>
+            </div>
+            <div class="gallery">
+              <div class="gallery__item">A</div>
+              <div class="gallery__item">B</div>
+              <div class="gallery__item">C</div>
+              <div class="gallery__item">D</div>
+              <div class="gallery__item">E</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7章: ScrollTrigger の基礎 -->
+    <section class="sec sec--alt" id="sec7">
+      <div class="inner">
+        <h2 class="sec__title">7. ScrollTrigger の基礎（スクロール発火）</h2>
+
+        <!-- 7-1: 単一要素のスクロール発火 -->
+        <div class="box about">
+          <div class="about__body">
+            <p class="tag">7-1 &amp; 7-2. 単一要素の発火 ＋ toggleActions</p>
+            <h3 class="about__title">画面の上から80%の位置に入ると登場します</h3>
+            <p>
+              <code>start: "top 80%"</code> で発火します。開発中は <code>markers: true</code> で開始ラインを確認し、公開前に必ず削除しましょう。
+            </p>
+          </div>
+        </div>
+
+        <!-- 7-4: gsap.utils.toArray() + forEach による複数要素の個別発火 -->
+        <h3 class="sub-heading">7-4. <code>gsap.utils.toArray()</code> による複数要素の個別発火</h3>
+        <div class="stack">
+          <article class="feature-card js-fade-in">
+            <span class="feature-card__num">01</span>
+            <div>
+              <h4 class="feature-card__title">要素ごとに個別のトリガーを設定</h4>
+              <p>配列化して <code>forEach</code> で回すことで、1つ目の位置で全部同時に動いてしまう事故を防ぎます。</p>
+            </div>
+          </article>
+          <article class="feature-card js-fade-in">
+            <span class="feature-card__num">02</span>
+            <div>
+              <h4 class="feature-card__title">自分の位置に来たタイミングで発火</h4>
+              <p><code>trigger: el</code> と書くことで、スクロールしてそのカードが見えた瞬間にアニメーションします。</p>
+            </div>
+          </article>
+          <article class="feature-card js-fade-in">
+            <span class="feature-card__num">03</span>
+            <div>
+              <h4 class="feature-card__title">何個に増えてもJSの書き換え不要</h4>
+              <p>HTML側に <code>.js-fade-in</code> を付けるだけで、同じ登場演出をページ全体で使い回せます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8章: ScrollTrigger の応用（scrub / パララックス / pin / matchMedia） -->
+    <section class="sec" id="sec8">
+      <div class="inner">
+        <h2 class="sec__title">8. ScrollTrigger の応用（<code>scrub</code>・パララックス・<code>pin</code>）</h2>
+
+        <!-- 8-2: 多重レイヤーのパララックス -->
+        <h3 class="sub-heading">8-2. <code>scrub: true</code> による多重レイヤー・パララックス（視差効果）</h3>
+        <div class="parallax" role="img" aria-label="夜空に浮かぶ月と重なる山並みのパララックス演出">
+          <img class="parallax__layer parallax__sky" src="./images/pic_parallax_sky.svg" alt="" width="1200" height="900">
+          <img class="parallax__layer parallax__moon" src="./images/pic_parallax_moon.svg" alt="" width="1200" height="675">
+          <img class="parallax__layer parallax__back" src="./images/pic_parallax_back.svg" alt="" width="1200" height="900">
+          <img class="parallax__layer parallax__front" src="./images/pic_parallax_front.svg" alt="" width="1200" height="900">
+          <div class="parallax__caption">
+            <p>背景・月・奥の山・手前の山の4枚を重ね、奥行きごとに移動量と方向を変えています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-3: pin: true による画面固定ストーリー演出 -->
+    <section class="story" id="story">
+      <div class="inner story__inner">
+        <div class="story__header">
+          <p class="tag">8-3. PIN &amp; SCRUB STORYTELLING</p>
+          <h2 class="story__title">画面を固定したまま、スクロールで場面を切り替える</h2>
+          <p class="story__note">※PC幅（700px以上）では画面をピン留めして進行し、スマホ幅では通常スクロールで閲覧できます。</p>
+        </div>
+
+        <div class="story__stage">
+          <article class="story__card story__step1">
+            <span class="story__badge">STEP 01</span>
+            <h3>企画・設計（BEM）</h3>
+            <p>まずはアニメーション無しでも美しく読めるセマンティックなHTMLとBEM設計を固めます。</p>
+          </article>
+          <article class="story__card story__step2">
+            <span class="story__badge">STEP 02</span>
+            <h3>品質担保（CWV &amp; a11y）</h3>
+            <p>画像サイズ明記によるCLS防止やキーボード操作を担保し、土台の品質を高めます。</p>
+          </article>
+          <article class="story__card story__step3">
+            <span class="story__badge">STEP 03</span>
+            <h3>演出の統合（GSAP）</h3>
+            <p>視線誘導やストーリー表現として意味のある箇所に、心地よいモーションを添えます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-4: gsap.matchMedia() & CSS変数連動 -->
+    <section class="sec sec--alt" id="sec8-4">
+      <div class="inner">
+        <h2 class="sec__title">8-4. <code>gsap.matchMedia()</code> によるレスポンシブ＆アクセシビリティ分岐</h2>
+        <div class="box responsive-card">
+          <p class="tag">PC（700px以上）は左からスライド ／ スマホ（700px未満）は下からフェード</p>
+          <h3 class="box__title">画面幅やOSの「視差効果を減らす」設定に応じた出し分け</h3>
+          <p>
+            <code>gsap.matchMedia()</code> を使うと、画面幅が変わったときに自動でアニメーションや <code>pin</code> をリセット・再設定できます。また、CSSカスタムプロパティ（<code>--var</code>）もGSAPから直接アニメーション可能です。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="inner">
+      <small>&copy; 2026 GSAP Motion Hands-on</small>
+    </div>
+  </footer>
+</body>
+
+</html>

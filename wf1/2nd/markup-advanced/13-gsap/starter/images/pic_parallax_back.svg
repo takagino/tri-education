@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="backMtn" x1="600" y1="260" x2="600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B5876"/>
+      <stop offset="55%" stop-color="#16324F"/>
+      <stop offset="100%" stop-color="#0D1F33"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 450L150 340L290 410L470 275L640 395L815 285L975 385L1105 305L1200 370V900H0V450Z" fill="url(#backMtn)"/>
+  <path d="M470 275L535 395H415L470 275Z" fill="#FFFFFF" fill-opacity="0.09"/>
+  <path d="M815 285L885 385H755L815 285Z" fill="#FFFFFF" fill-opacity="0.09"/>
+</svg>
