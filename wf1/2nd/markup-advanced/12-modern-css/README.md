@@ -32,3 +32,11 @@
 ### 7章：最終課題で差がつく！フォームUIのモダンCSS
 - **7-1 フォーム操作・バリデーション**：`:focus-within`、`accent-color`（＋ `destyle.css` の `appearance: auto;` 解除）、`:user-invalid`
 - **7-2 自作ラジオボタン＆チェックボックス**：`appearance: none;` を使ったアクセシブルな自作デザイン（`.custom-radio`, `.custom-check`）
+
+### 練習問題（`#practice`）
+- **練習1（`:has()`）**：不正入力があるときに送信ボタンを半透明＆無効化する（`.ex-has-form`）
+- **練習2（`:not()`）**：最後以外のパンくずリストに `" > "` を付ける（`.ex-breadcrumb`）
+- **練習3（`:where()`）**：詳細度 `0` のベースを単体クラスで上書きする（`.ex-card`）
+- **練習4（CSS変数）**：`--btn-bg` / `--btn-color` の差し替えでボタン分岐（`.ex-btn`）
+- **練習5（`@container`）**：親幅 `360px` 以上でプロフィールカードを横並びにする（`.ex-profile`）
+- **練習6（フォームUI）**：`resize: vertical;` と丸型オレンジの自作チェックボックス（`.ex-agree`）

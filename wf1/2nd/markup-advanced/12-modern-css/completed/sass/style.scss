@@ -521,3 +521,135 @@ code {
     }
   }
 }
+
+// =================================================================
+//  練習問題（解答）
+// =================================================================
+
+// [練習1] :has() で不正入力があるとき送信ボタンを薄く＆クリック不可にする
+.ex-has-form {
+  display: grid;
+  gap: rem(10);
+
+  &:has(:user-invalid) .ex-has-form__submit {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+// [練習2] :not() で最後以外に区切り文字 " > " を付ける
+.ex-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: rem(14);
+  font-weight: 700;
+
+  li:not(:last-child)::after {
+    content: " > ";
+    color: #94a3b8;
+    margin-inline: 6px;
+  }
+}
+
+// [練習3] :where() で詳細度 0 のベースを作り、単体クラスで上書きする
+:where(.ex-card) :where(h4, p) {
+  color: $color-text;
+  font-weight: 700;
+}
+
+.ex-card__highlight {
+  color: $color-accent;
+}
+
+// [練習4] CSS変数だけでボタンのカラーバリエーションを作る
+.ex-btn {
+  --btn-bg: #{$color-primary};
+  --btn-color: #ffffff;
+  padding: 8px 16px;
+  border: 2px solid $color-primary;
+  border-radius: 6px;
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  font-size: rem(14);
+  font-weight: 700;
+  cursor: pointer;
+
+  &--danger {
+    --btn-bg: #dc2626;
+    border-color: #dc2626;
+  }
+
+  &--ghost {
+    --btn-bg: transparent;
+    --btn-color: #{$color-primary};
+  }
+}
+
+// [練習5] @container で 360px 以上なら横並びにする
+.ex-profile-wrap {
+  container-type: inline-size;
+  container-name: profile;
+}
+
+.ex-profile {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+
+  @container profile (width >= 360px) {
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: #dbeafe;
+    color: $color-primary;
+    font-weight: 700;
+  }
+}
+
+// [練習6] textarea の resize: vertical; と 丸型オレンジ自作チェックボックス
+.ex-form {
+  display: grid;
+  gap: rem(12);
+  max-width: rem(560);
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.ex-agree {
+  appearance: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+
+  &:checked {
+    border-color: $color-accent;
+    background-color: $color-accent;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      width: 5px;
+      height: 9px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+    }
+  }
+}

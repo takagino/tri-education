@@ -21,6 +21,7 @@
         <a href="#sec5">5. --var</a>
         <a href="#sec6">6. @container</a>
         <a href="#sec7">7. Form UI</a>
+        <a href="#practice">練習問題</a>
       </nav>
     </div>
   </header>
@@ -225,6 +226,76 @@
 
         <button type="submit" class="btn">送信する</button>
       </form>
+    </section>
+
+    <!-- 練習問題セクション（解説サンプルとは別枠） -->
+    <section class="sec" id="practice">
+      <h2 class="sec__title">練習問題（<code>starter/sass/style.scss</code> の <code>TODO</code> を実装しよう）</h2>
+
+      <div class="box grid-2">
+        <div>
+          <h3 class="box__title">練習1（<code>:has()</code>）：エラー中は送信ボタンを半透明＆無効化</h3>
+          <form class="ex-has-form" onsubmit="return false;">
+            <input class="contact-form__input" type="email" required placeholder="不正なメール入力後にフォーカスを外す">
+            <button type="submit" class="btn ex-has-form__submit">送信</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 class="box__title">練習2（<code>:not()</code>）：最後以外のパンくずリストに「 &gt; 」</h3>
+          <ol class="ex-breadcrumb">
+            <li>HOME</li>
+            <li>NEWS</li>
+            <li>DETAIL</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="box grid-2">
+        <div class="ex-card">
+          <h3 class="box__title">練習3（<code>:where()</code>）：詳細度0で簡単上書き</h3>
+          <h4>ベースの見出し（:where）</h4>
+          <p class="ex-card__highlight">単体クラス（.ex-card__highlight）でオレンジに上書き！</p>
+        </div>
+
+        <div>
+          <h3 class="box__title">練習4（CSS変数）：<code>--btn-bg</code> だけでボタン分岐</h3>
+          <div class="row">
+            <button type="button" class="ex-btn">基本</button>
+            <button type="button" class="ex-btn ex-btn--danger">削除</button>
+            <button type="button" class="ex-btn ex-btn--ghost">枠線のみ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3 class="box__title">練習5（<code>@container</code>）：親幅 360px 以上で横並びにする</h3>
+        <div class="container-wrap">
+          <div class="ex-profile-wrap">
+            <div class="ex-profile">
+              <div class="ex-profile__avatar">A</div>
+              <p>広い枠（360px以上ならアイコンと横並び）</p>
+            </div>
+          </div>
+          <div class="ex-profile-wrap">
+            <div class="ex-profile">
+              <div class="ex-profile__avatar">B</div>
+              <p>狭い枠（縦並び）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3 class="box__title">練習6（フォームUI）：縦リサイズ制限 ＆ 丸型オレンジチェック</h3>
+        <form class="ex-form" onsubmit="return false;">
+          <textarea class="contact-form__input" rows="2" placeholder="縦方向のみリサイズできるようにしよう"></textarea>
+          <label class="control-item">
+            <input class="ex-agree" type="checkbox" checked>
+            <span>丸型・オレンジの自作チェックボックスにする</span>
+          </label>
+        </form>
+      </div>
     </section>
   </main>
 

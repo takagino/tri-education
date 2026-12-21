@@ -163,6 +163,22 @@ body:has(dialog[open]) {
 }
 ```
 
+### 📝 練習問題 1（`:has()`）
+**`12-modern-css/starter/sass/style.scss`** の `TODO [練習1]` を実装しよう。
+- **お題**：フォーム `.ex-has-form` の中に「不正な入力欄（`:user-invalid`）」が1つでもあるとき、中の送信ボタン（`.ex-has-form__submit`）を半透明（`opacity: 0.4`）かつクリック不可（`pointer-events: none`）にしてみよう（例以外のメールアドレスを入れて確認しよう）。
+
+<details>
+<summary>解答例を見る</summary>
+
+```scss
+.ex-has-form:has(:user-invalid) .ex-has-form__submit {
+  opacity: 0.4;
+  pointer-events: none;
+}
+```
+
+</details>
+
 ---
 
 ## 3-2. 特定の要素・状態を除外する：`:not()`
@@ -205,6 +221,23 @@ body:has(dialog[open]) {
 
 > 💡 **注意：`:not()` の詳細度**
 > `:not()` 自体は詳細度を持ちませんが、**カッコの中に書いたセレクタの詳細度はそのまま加算** されます。たとえば `.btn:not(.is-disabled)` はクラス2個分の詳細度（`0, 2, 0`）になります。
+
+### 📝 練習問題 2（`:not()`）
+**`12-modern-css/starter/sass/style.scss`** の `TODO [練習2]` を実装しよう。
+- **お題**：パンくずリスト `.ex-breadcrumb` の各 `<li>` の後ろ（`::after`）に区切り文字 `" > "` を表示したいが、**最後の項目（`:last-child`）の後ろには付けない** ように `:not()` を使って書いてみよう。
+
+<details>
+<summary>解答例を見る</summary>
+
+```scss
+.ex-breadcrumb li:not(:last-child)::after {
+  content: " > ";
+  color: #94a3b8;
+  margin-inline: 6px;
+}
+```
+
+</details>
 
 ---
 
@@ -289,6 +322,28 @@ body:has(dialog[open]) {
 > 💡 **補足：`@layer`（カスケードレイヤー）について**
 > 大規模なCSS設計では、`@layer reset, base, components, utilities;` のように「CSSの優先順位の階層（レイヤー）」自体を定義する `@layer` という仕組みもあります。詳しくは2年前期に学ぶ本格的なCSS設計（FLOCSS 等）と合わせて扱います。
 
+### 📝 練習問題 3（`:is()` / `:where()`）
+1. **`12-modern-css/starter/sass/style.scss`** の `TODO [練習3]` を実装しよう。
+   - **お題**：`:where(.ex-card) :where(h4, p)` で基本の文字色（`#475569`）と太字を指定したあと、単体クラス `.ex-card__highlight`（文字色 `#f97316`）を当てて、`:where()` なら詳細度0なので簡単に上書きできることを確認しよう。
+2. **詳細度クイズ**：`.card :is(#main, .sub) h3` と `.card :where(#main, .sub) h3` のうち、単体クラス `.title--red` で勝ちやすいのはどちらか考えてみよう。
+
+<details>
+<summary>解答例を見る</summary>
+
+```scss
+:where(.ex-card) :where(h4, p) {
+  color: #475569;
+  font-weight: 700;
+}
+
+.ex-card__highlight {
+  color: #f97316; // :where() 側は詳細度0なので必ず勝てる！
+}
+```
+- **クイズの答え**：後者（`:where(#main, .sub)` の方）。`:is()` は最も強い `#main` に引きずられて詳細度が `1, 1, 1` になるためです。
+
+</details>
+
 ---
 
 # 5. ブラウザ上で動的に変わる変数：CSSカスタムプロパティ（`--var`）
@@ -360,6 +415,35 @@ body:has(dialog[open]) {
 CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` のように直接値を書き換えられます。
 そのため、**「レイアウトや色の計算はCSS変数で行い、JS（GSAP）は変数に数値（進捗率やマウス座標など）を渡すだけ」** という非常に綺麗な役割分担ができます。
 
+### 📝 練習問題 4（CSSカスタムプロパティ `--var`）
+**`12-modern-css/starter/sass/style.scss`** の `TODO [練習4]` を実装しよう。
+- **お題**：`.ex-btn` に `--btn-bg: #2563eb;` と `--btn-color: #ffffff;` を設定し、CSS変数の差し替えだけで **`.ex-btn--danger`**（背景 `#dc2626`）と **`.ex-btn--ghost`**（背景 `transparent`、文字 `#2563eb`）を作ってみよう。
+
+<details>
+<summary>解答例を見る</summary>
+
+```scss
+.ex-btn {
+  --btn-bg: #2563eb;
+  --btn-color: #ffffff;
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  border: 2px solid #2563eb;
+
+  &--danger {
+    --btn-bg: #dc2626;
+    border-color: #dc2626;
+  }
+
+  &--ghost {
+    --btn-bg: transparent;
+    --btn-color: #2563eb;
+  }
+}
+```
+
+</details>
+
 ---
 
 # 6. パーツ自身の幅でレイアウトを変える：コンテナクエリ（`@container`）
@@ -421,6 +505,32 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
   font-size: clamp(1rem, 4cqi, 1.5rem);
 }
 ```
+
+### 📝 練習問題 5（コンテナクエリ `@container`）
+**`12-modern-css/starter/sass/style.scss`** の `TODO [練習5]` を実装しよう。
+- **お題**：広い枠と狭い枠の両方に置かれたプロフィールカード `.ex-profile` について、親コンテナ `.ex-profile-wrap` の幅が **`360px` 以上のときだけ** 横並び（`grid-template-columns: 72px 1fr;`）になるよう `@container` で実装しよう。
+
+<details>
+<summary>解答例を見る</summary>
+
+```scss
+.ex-profile-wrap {
+  container-type: inline-size;
+  container-name: profile;
+}
+
+.ex-profile {
+  display: grid;
+  gap: 12px;
+
+  @container profile (width >= 360px) {
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+  }
+}
+```
+
+</details>
 
 ---
 
@@ -628,6 +738,48 @@ textarea {
   resize: vertical; /* 横方向へのリサイズによるレイアウト崩れを防止 */
 }
 ```
+
+### 📝 練習問題 6（フォームUI）
+**`12-modern-css/starter/sass/style.scss`** の `TODO [練習6]` を実装しよう。
+- **お題**：`.ex-form` 内の `<textarea>` を縦方向のみリサイズ可能（`resize: vertical;`）にし、同意チェックボックス `.ex-agree` を `appearance: none;` を使って **丸型・チェック時オレンジ（`#f97316`）の自作チェックボックス** に仕上げよう。
+
+<details>
+<summary>解答例を見る</summary>
+
+```scss
+.ex-form textarea {
+  resize: vertical;
+}
+
+.ex-agree {
+  appearance: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:checked {
+    border-color: #f97316;
+    background-color: #f97316;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      width: 5px;
+      height: 9px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+    }
+  }
+}
+```
+
+</details>
 
 ---
 

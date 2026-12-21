@@ -442,3 +442,118 @@ code {
   border-bottom: 2px solid #fff;
   transform: rotate(45deg);
 }
+
+.ex-has-form {
+  display: grid;
+  gap: 0.625rem;
+}
+.ex-has-form:has(:user-invalid) .ex-has-form__submit {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.ex-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.ex-breadcrumb li:not(:last-child)::after {
+  content: " > ";
+  color: #94a3b8;
+  margin-inline: 6px;
+}
+
+:where(.ex-card) :where(h4, p) {
+  color: #475569;
+  font-weight: 700;
+}
+
+.ex-card__highlight {
+  color: #f97316;
+}
+
+.ex-btn {
+  --btn-bg: #2563eb;
+  --btn-color: #ffffff;
+  padding: 8px 16px;
+  border: 2px solid #2563eb;
+  border-radius: 6px;
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ex-btn--danger {
+  --btn-bg: #dc2626;
+  border-color: #dc2626;
+}
+.ex-btn--ghost {
+  --btn-bg: transparent;
+  --btn-color: #2563eb;
+}
+
+.ex-profile-wrap {
+  container-type: inline-size;
+  container-name: profile;
+}
+
+.ex-profile {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+@container profile (width >= 360px) {
+  .ex-profile {
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+  }
+}
+.ex-profile__avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.ex-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 35rem;
+}
+.ex-form textarea {
+  resize: vertical;
+}
+
+.ex-agree {
+  appearance: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+}
+.ex-agree:checked {
+  border-color: #f97316;
+  background-color: #f97316;
+}
+.ex-agree:checked::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+}
