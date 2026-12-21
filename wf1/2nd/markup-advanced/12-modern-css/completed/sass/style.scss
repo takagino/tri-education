@@ -26,7 +26,7 @@ $color-bg: #f8fafc;
   --space-sec: #{rem(32)};
 
   @include mq() {
-    --space-sec: #{rem(56)}; // [5-2 ①]
+    --space-sec: #{rem(56)}; // [5-2 ②]
   }
 }
 
@@ -176,17 +176,13 @@ code {
   padding: rem(16);
   border: 1px solid $color-border;
   border-radius: rem(8);
+  background-color: #fff;
 
   &:has(.card__img) {
     @include mq() {
       grid-template-columns: 120px 1fr;
       align-items: center;
     }
-  }
-
-  &:not(:has(.card__img)) {
-    background-color: #eff6ff;
-    border-left: 4px solid $color-primary;
   }
 }
 
@@ -251,23 +247,26 @@ code {
   }
 }
 
-// [3-1 ⑤] 4個以上なら3列
-.qty {
+// [3-1 ⑤] ホバーしたカード以外を薄くする
+.hover-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-bottom: 10px;
 
-  &:has(> :nth-child(4)) {
-    grid-template-columns: repeat(3, 1fr);
+  &:has(.hover-gallery__item:hover) .hover-gallery__item:not(:hover) {
+    opacity: 0.45;
   }
 
-  > div {
-    padding: 8px;
+  &__item {
+    padding: 14px 8px;
+    border-radius: 6px;
     background-color: #dbeafe;
-    text-align: center;
+    color: $color-primary;
+    font-size: rem(13);
     font-weight: 700;
-    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.25s;
   }
 }
 
@@ -310,11 +309,6 @@ code {
     color: $color-title;
     font-weight: 700;
   }
-
-  &__link:is(:hover, :focus-visible) {
-    color: $color-primary;
-    text-decoration: underline;
-  }
 }
 
 :where(.base) :where(h4, p) {
@@ -329,85 +323,67 @@ code {
 // =================================================================
 //  5章: CSSカスタムプロパティ（--var）
 // =================================================================
-.badge {
-  --bg: #e2e8f0;
-  --fg: #1e293b;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  background-color: var(--bg);
-  color: var(--fg);
-  font-size: rem(12);
-  font-weight: 700;
+// [5-2 ①] ライト / ダークモードの切り替え
+.theme-demo {
+  --demo-bg: #ffffff;
+  --demo-title: #{$color-title};
+  --demo-text: #{$color-text};
+  --demo-border: #{$color-border};
 
-  &--info {
-    --bg: #dbeafe;
-    --fg: #1d4ed8;
+  &:has(input:checked) {
+    --demo-bg: #0f172a;
+    --demo-title: #ffffff;
+    --demo-text: #cbd5e1;
+    --demo-border: #334155;
   }
 
-  &--warn {
-    --bg: #fef3c7;
-    --fg: #b45309;
-  }
-}
-
-.var-box {
-  --hue: 220;
-
-  input {
-    width: 100%;
-    margin-bottom: 8px;
-  }
-
-  &__preview {
-    padding: 10px;
-    border-radius: 6px;
-    background-color: hsl(var(--hue), 85%, 52%);
-    color: #fff;
-    font-weight: 700;
-    text-align: center;
-  }
-}
-
-// =================================================================
-//  6章: コンテナクエリ（@container）
-// =================================================================
-.container-wrap {
-  display: grid;
-  gap: rem(16);
-
-  @include mq() {
-    grid-template-columns: 2fr 1fr;
-    align-items: start;
-  }
-}
-
-.card-wrap {
-  container-type: inline-size;
-  container-name: card;
-}
-
-.media {
-  display: grid;
-  gap: rem(12);
-  padding: rem(16);
-  border: 1px solid $color-border;
-  border-radius: rem(10);
-  background-color: #fff;
-
-  @container card (width >= 420px) {
-    grid-template-columns: 160px 1fr;
-    align-items: center;
+  &__box {
+    margin-top: rem(10);
+    padding: rem(14);
+    border: 1px solid var(--demo-border);
+    border-radius: 8px;
+    background-color: var(--demo-bg);
+    color: var(--demo-text);
+    font-size: rem(13);
+    transition: background-color 0.2s, color 0.2s;
   }
 
   &__title {
-    color: $color-title;
-    font-size: clamp(1rem, 3.5cqi, 1.3rem);
+    margin-bottom: 4px;
+    color: var(--demo-title);
+    font-weight: 700;
+  }
+}
+
+// [5-2 ③] 親の変数差し替えで子要素の色も一括変更
+.theme-card {
+  --card-bg: #f8fafc;
+  --card-color: #{$color-text};
+  --card-title: #{$color-title};
+
+  padding: rem(16);
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  color: var(--card-color);
+  font-size: rem(13);
+
+  &--dark {
+    --card-bg: #{$color-title};
+    --card-color: #cbd5e1;
+    --card-title: #ffffff;
+  }
+
+  &__title {
+    margin-bottom: 4px;
+    color: var(--card-title);
+    font-size: rem(15);
     font-weight: 700;
   }
 }
 
 // =================================================================
-//  7章: フォームUI完成系サンプル
+//  6章: フォームUI完成系サンプル
 // =================================================================
 .contact-form {
   max-width: rem(640);
@@ -526,14 +502,23 @@ code {
 //  練習問題（解答）
 // =================================================================
 
-// [練習1] :has() で不正入力があるとき送信ボタンを薄く＆クリック不可にする
-.ex-has-form {
-  display: grid;
-  gap: rem(10);
+// [練習1] :has([required]) で必須項目のラベルに「※必須」を自動表示
+.ex-has-group {
+  & + & {
+    margin-top: rem(10);
+  }
 
-  &:has(:user-invalid) .ex-has-form__submit {
-    opacity: 0.4;
-    pointer-events: none;
+  &__label {
+    display: block;
+    margin-bottom: rem(4);
+    font-size: rem(14);
+    font-weight: 700;
+  }
+
+  &:has([required]) &__label::after {
+    content: " ※必須";
+    color: #dc2626;
+    font-size: 0.85em;
   }
 }
 
@@ -551,17 +536,7 @@ code {
   }
 }
 
-// [練習3] :where() で詳細度 0 のベースを作り、単体クラスで上書きする
-:where(.ex-card) :where(h4, p) {
-  color: $color-text;
-  font-weight: 700;
-}
-
-.ex-card__highlight {
-  color: $color-accent;
-}
-
-// [練習4] CSS変数だけでボタンのカラーバリエーションを作る
+// [練習3] CSS変数だけでボタンのカラーバリエーションを作る
 .ex-btn {
   --btn-bg: #{$color-primary};
   --btn-color: #ffffff;
@@ -585,37 +560,7 @@ code {
   }
 }
 
-// [練習5] @container で 360px 以上なら横並びにする
-.ex-profile-wrap {
-  container-type: inline-size;
-  container-name: profile;
-}
-
-.ex-profile {
-  display: grid;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid $color-border;
-  border-radius: 8px;
-
-  @container profile (width >= 360px) {
-    grid-template-columns: 72px 1fr;
-    align-items: center;
-  }
-
-  &__avatar {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background-color: #dbeafe;
-    color: $color-primary;
-    font-weight: 700;
-  }
-}
-
-// [練習6] textarea の resize: vertical; と 丸型オレンジ自作チェックボックス
+// [練習4] textarea の resize: vertical; と 丸型オレンジ自作チェックボックス
 .ex-form {
   display: grid;
   gap: rem(12);

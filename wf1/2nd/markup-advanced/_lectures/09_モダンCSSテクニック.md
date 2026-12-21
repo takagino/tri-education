@@ -39,11 +39,10 @@
 
 | 章 | テーマ | 主なテクニック |
 | --- | --- | --- |
-| **3章** | **条件分岐するセレクタ** | `:has()`（親・兄弟での条件分岐）、`:not()`（除外指定） |
-| **4章** | **セレクタ整理と詳細度制御** | `:is()`（セレクタの短縮）、`:where()`（詳細度ゼロの活用） |
-| **5章** | **動的に使えるCSS変数** | CSSカスタムプロパティ（`--var`）とSass変数（`$var`）の違い・活用 |
-| **6章** | **パーツ幅でのレスポンシブ** | コンテナクエリ（`@container` / `container-type` / `cqw`） |
-| **7章** | **最終課題で差がつくフォームUI** | `:focus-within` / `accent-color` / `:user-invalid` / 自作ラジオ・チェックボックス |
+| **3章** | **条件分岐するセレクタ** | **`:has()`**（親・兄弟での条件分岐）、**`:not()`**（除外指定） |
+| **4章** | **セレクタ整理と詳細度制御** | **`:is()`**（セレクタの短縮）、**`:where()`**（詳細度ゼロの活用） |
+| **5章** | **動的に使えるCSS変数** | CSSカスタムプロパティ（**`--var`**）とSass変数（**`$var`**）の違い・活用 |
+| **6章** | **最終課題で差がつくフォームUI** | **`:focus-within`** / **`accent-color`** / **`:user-invalid`** / 自作ラジオ・チェックボックス |
 
 ---
 
@@ -51,29 +50,32 @@
 
 本資料の各テクニックは、サンプルサイト **`12-modern-css`** で実際にコードを追加・編集しながら動作確認できます。
 
-- **作業用フォルダ**：`12-modern-css/starter/`（実装箇所に `TODO` コメント付き）
-- **完成見本フォルダ**：`12-modern-css/completed/`
+- **作業用フォルダ**：**`12-modern-css/starter/`**（実装箇所に **`TODO`** コメント付き）
+- **完成見本フォルダ**：**`12-modern-css/completed/`**
 
-1. `12-modern-css/starter/sass/style.scss` を開き、**Watch Sass** を起動する。
-2. `12-modern-css/starter/index.html` を **Live Server** で開き、`completed/` と見比べながら進める準備をしよう。
+1. **`12-modern-css/starter/sass/style.scss`** を開き、**Watch Sass** を起動する。
+2. **`12-modern-css/starter/index.html`** を **Live Server** で開き、**`completed/`** と見比べながら進める準備をしよう。
 
 ---
 
-# 3. 条件分岐する最強セレクタ：`:has()` と `:not()`
+# 3. 条件分岐する最強セレクタ：**`:has()`** と **`:not()`**
 
-## 3-1. 親や兄弟の状態でスタイルを変える「親セレクタ」：`:has()`
+## 3-1. 親や兄弟の状態でスタイルを変える「親セレクタ」：**`:has()`**
 
-従来のCSSは「親から子（`.card .card__title`）」しか指定できず、**「子要素の状態を見て親のスタイルを変える」** ことはできませんでした。
-`:has()` を使うと、**「特定の要素や状態を持っている親（または兄要素）」** をCSSだけで選択できます。
+従来のCSSは「親から子（**`.card .card__title`**）」しか指定できず、**「子要素の状態を見て親のスタイルを変える」** ことはできませんでした。
+**`:has()`** を使うと、**「特定の要素や状態を持っている親（または兄要素）」** をCSSだけで選択できます。
 
 ```css
-/* 基本構文：〇〇 を中に持っている .parent にスタイルを当てる */
-.parent:has(〇〇) { ... }
+/* 従来のCSS（親から子）：.parent の中にある .child を装飾する */
+.parent .child { ... }
+
+/* :has() を使ったCSS（子から親）：.child を持っている .parent 自体を装飾する */
+.parent:has(.child) { ... }
 ```
 
-### ① 画像の有無でカードの余白・レイアウトを切り替える
+### ① 画像の有無でカードのレイアウトを切り替える
 
-同じ `.card` コンポーネントでも、「サムネイル画像があるカード」と「テキストだけのカード」でレイアウトを変えたい場面で威力を発揮します。
+同じ **`.card`** コンポーネントでも、「サムネイル画像があるカード」だけ横並び2カラムにしたい場面で威力を発揮します。
 
 ```scss
 .card {
@@ -82,13 +84,7 @@
   padding: rem(24);
   background-color: #fff;
 
-  // 画像（.card__thumb）を含まないカードは背景色を変えて目立たせる
-  &:not(:has(.card__thumb)) {
-    background-color: #f8fafc;
-    border-left: 4px solid #256be6;
-  }
-
-  // 画像があるカードだけ横並び2カラムにする
+  // 画像（.card__thumb）を持っているカードだけ、横並び2カラムにする！
   &:has(.card__thumb) {
     grid-template-columns: 160px 1fr;
   }
@@ -97,7 +93,7 @@
 
 ### ② チェックボックスやラジオボタンで「親カード全体」をハイライトする
 
-アンケートや料金プラン選択で、中の `<input type="radio">` や `<input type="checkbox">` がチェックされたとき、JavaScriptなしでカード全体の枠線や背景色を変えられます。
+アンケートや料金プラン選択で、中の **`<input type="radio">`** や **`<input type="checkbox">`** がチェックされたとき、JavaScriptなしでカード全体の枠線や背景色を変えられます。
 
 ```html
 <label class="plan-card">
@@ -125,7 +121,7 @@
 
 ### ③ ドロワーメニューやモーダルが開いたら「背面のスクロール」を止める
 
-以前は JS で `document.body.classList.add('is-fixed')` のように制御していた背面スクロール禁止も、`body:has(...)` で1行で書けます。
+以前は JS で **`document.body.classList.add('is-fixed')`** のように制御していた背面スクロール禁止も、**`body:has(...)`** で1行で書けます。
 
 ```css
 /* .gnav に .is-open が付いたとき（または <dialog open> が開いているとき）背面スクロールを停止 */
@@ -146,34 +142,18 @@ body:has(dialog[open]) {
 }
 ```
 
-### ⑤ 要素の「個数」でレイアウトを変える（数量クエリ）
-
-「アイテムが4つ以上あるときだけグリッドの列数を変える」といった制御も可能です。
-
-```scss
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: rem(16);
-
-  // 直下の子要素が 4つ以上 ある場合だけ3カラムにする
-  &:has(> :nth-child(4)) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-```
-
-### 📝 練習問題 1（`:has()`）
-**`12-modern-css/starter/sass/style.scss`** の `TODO [練習1]` を実装しよう。
-- **お題**：フォーム `.ex-has-form` の中に「不正な入力欄（`:user-invalid`）」が1つでもあるとき、中の送信ボタン（`.ex-has-form__submit`）を半透明（`opacity: 0.4`）かつクリック不可（`pointer-events: none`）にしてみよう（例以外のメールアドレスを入れて確認しよう）。
+### 📝 練習問題 1（**`:has()`**）
+**`12-modern-css/starter/sass/style.scss`** の **`TODO [練習1]`** を実装しよう。
+- **お題**：入力グループ **`.ex-has-group`** の中に必須の入力欄（**`[required]`**）があるときだけ、その中にあるラベル（**`.ex-has-group__label`**）の後ろ（**`::after`**）に **`" ※必須"**`** を赤文字（`**#dc2626`）で自動表示してみよう。
 
 <details>
 <summary>解答例を見る</summary>
 
 ```scss
-.ex-has-form:has(:user-invalid) .ex-has-form__submit {
-  opacity: 0.4;
-  pointer-events: none;
+.ex-has-group:has([required]) .ex-has-group__label::after {
+  content: " ※必須";
+  color: #dc2626;
+  font-size: 0.85em;
 }
 ```
 
@@ -181,9 +161,9 @@ body:has(dialog[open]) {
 
 ---
 
-## 3-2. 特定の要素・状態を除外する：`:not()`
+## 3-2. 特定の要素・状態を除外する：**`:not()`**
 
-`:not()` は、**「指定した条件に当てはまらない要素だけ」** を選択する疑似クラスです。
+**`:not()`** は、**「指定した条件に当てはまらない要素だけ」** を選択する疑似クラスです。
 
 ### ① 最後の要素以外にだけ境界線や余白を入れる
 
@@ -196,11 +176,11 @@ body:has(dialog[open]) {
 }
 ```
 
-※ 単純な「要素間の余白」だけであれば、今は親に `display: flex; flex-direction: column; gap: rem(16);` や `display: grid; gap: rem(16);` を書く方がよりシンプルです。`border-bottom` のように「余白以外のスタイルを最後だけ消したい」場合に `:not(:last-child)` が活躍します。
+※ 単純な「要素間の余白」だけであれば、今は親に **`display: flex; flex-direction: column; gap: rem(16);`** や **`display: grid; gap: rem(16);`** を書く方がよりシンプルです。**`border-bottom`** のように「余白以外のスタイルを最後だけ消したい」場合に **`:not(:last-child)`** が活躍します。
 
 ### ② 無効状態のボタンをホバー対象から外す
 
-現在の `:not()` は **カンマ区切りで複数の条件** をまとめて書けます。
+現在の **`:not()`** は **カンマ区切りで複数の条件** をまとめて書けます。
 
 ```scss
 // disabled 属性も .is-disabled クラスも付いていないボタンだけホバーで浮かせる
@@ -219,12 +199,12 @@ body:has(dialog[open]) {
 }
 ```
 
-> 💡 **注意：`:not()` の詳細度**
-> `:not()` 自体は詳細度を持ちませんが、**カッコの中に書いたセレクタの詳細度はそのまま加算** されます。たとえば `.btn:not(.is-disabled)` はクラス2個分の詳細度（`0, 2, 0`）になります。
+> 💡 **注意：**`:not()`** の詳細度**
+> **`:not()`** 自体は詳細度を持ちませんが、**カッコの中に書いたセレクタの詳細度はそのまま加算** されます。たとえば **`.btn:not(.is-disabled)`** はクラス2個分の詳細度（**`0, 2, 0`**）になります。
 
-### 📝 練習問題 2（`:not()`）
-**`12-modern-css/starter/sass/style.scss`** の `TODO [練習2]` を実装しよう。
-- **お題**：パンくずリスト `.ex-breadcrumb` の各 `<li>` の後ろ（`::after`）に区切り文字 `" > "` を表示したいが、**最後の項目（`:last-child`）の後ろには付けない** ように `:not()` を使って書いてみよう。
+### 📝 練習問題 2（**`:not()`**）
+**`12-modern-css/starter/sass/style.scss`** の **`TODO [練習2]`** を実装しよう。
+- **お題**：パンくずリスト **`.ex-breadcrumb`** の各 **`<li>`** の後ろ（**`::after`**）に区切り文字 **`" > "`** を表示したいが、**最後の項目（**`:last-child`**）の後ろには付けない** ように **`:not()`** を使って書いてみよう。
 
 <details>
 <summary>解答例を見る</summary>
@@ -241,14 +221,30 @@ body:has(dialog[open]) {
 
 ---
 
-# 4. セレクタを整理し、詳細度を操る：`:is()` と `:where()`
+## 3-3. 【応用】**`:has()`** ＋ **`:not()`** で「ホバーしたカード以外」を薄くする
 
-## 4-1. 長いセレクタをスッキリまとめる：`:is()`
+**`:has()`** と **`:not()`** の両方を組み合わせると、ギャラリーやメニュー一覧で **「マウスを乗せた項目を引き立たせるために、それ以外の項目を少し薄くする」** 演出が JavaScript なしで書けます。
 
-同じスタイルを複数のセレクタに当てたいとき、何度も親セレクタを書き直す手間を省けます。
+```scss
+// 親（.gallery）の中に :hover されたカードがあるとき、「:hover されていないカード」だけ薄くする
+.gallery:has(.gallery__item:hover) .gallery__item:not(:hover) {
+  opacity: 0.45;
+  transition: opacity 0.25s;
+}
+```
+
+---
+
+# 4. セレクタを整理し、詳細度を操る：**`:is()`** と **`:where()`**
+
+## 4-1. 長いセレクタをスッキリまとめる：**`:is()`**
+
+### ① 複数の見出しをスッキリ1行にまとめる
+
+同じスタイルを複数の見出しや子要素に当てたいとき、何度も親セレクタを書き直す手間を省けます。
 
 ```css
-/* ❌ 旧来：親の .article や状態を何度も書く必要がある */
+/* ❌ 旧来：親の .article を何度も書く必要がある */
 .article h2,
 .article h3,
 .article h4 {
@@ -263,20 +259,38 @@ body:has(dialog[open]) {
 }
 ```
 
-アクセシビリティ対応でよく使う `:hover` と `:focus-visible` の同時指定にも非常に便利です。
+### ② グローバルメニューの **`:hover`** と **`.is-active`** に同じスタイルをまとめる（**`&:is(:hover, .is-active)`**）
+
+現在開いているページ（**`.is-active`**）とマウスを乗せたとき（**`:hover`**）を同じ見た目にしたい場合、セレクタを2回書かずに **`:is()`** で1つにまとめられます（**`:focus-visible`** も同様に追加できます）。
 
 ```scss
-.card__link:is(:hover, :focus-visible) {
-  color: #256be6;
-  text-decoration: underline;
+.gnav__link {
+  color: #475569;
+
+  // ホバー時と現在ページ（.is-active）の両方に同じスタイルを適用
+  &:is(:hover, .is-active) {
+    color: #256be6;
+    border-bottom: 2px solid #256be6;
+  }
+}
+```
+
+### ③ 同じ要素の複数 Modifier に共通スタイルをまとめる（**`&:is(&--a, &--b)`**）
+
+```scss
+.services__item {
+  // --large と --wide の両方で共通のスタイルを1回だけ書く
+  &:is(&--large, &--wide) {
+    color: #fff;
+  }
 }
 ```
 
 ---
 
-## 4-2. 詳細度「0」で上書きしやすい設計を作る：`:where()`
+## 4-2. 詳細度「0」で上書きしやすい設計を作る：**`:where()`**
 
-`:where()` は、書き方も見た目も `:is()` とまったく同じですが、**「カッコ内に何を入れても、全体の詳細度が必ず `0` になる」** という強力な特徴があります。
+**`:where()`** は、書き方も見た目も **`:is()`** とまったく同じですが、**「カッコ内に何を入れても、全体の詳細度が必ず **`0`** になる」** という強力な特徴があります。
 
 ```css
 /* :is() の場合 → IDセレクタ(#header)に引きずられて詳細度が「1, 0, 1」と非常に強くなる */
@@ -290,21 +304,26 @@ body:has(dialog[open]) {
 }
 ```
 
-### なぜ詳細度 `0` がうれしいのか？（BEM設計との相性）
+### なぜ詳細度 **`0`** がうれしいのか？（BEM設計との相性）
 
 第2回「CSS設計とBEM」で学んだとおり、CSSは詳細度が高くなりすぎると **「後からModifierクラスで上書きしたいのに負けて効かない！」** という事故が起きます。
 
-共通のベーススタイルや簡易リセットを `:where()` で囲っておくと、**あとから単体クラス（`.btn--primary` など）を書くだけで必ず上書きできる** ようになります。
+共通のベーススタイルや簡易リセットを **`:where()`** で囲っておくと、**あとから単体クラス（**`.btn--primary`** など）を書くだけで必ず上書きできる** ようになります。
+
+### 具体例：ブログ・お知らせ・WordPress の「本文エリア」のデザイン
+
+記事詳細ページでは、クラス名の付いていない素の **`<h2>`**・**`<h3>`**・**`<p>`** が並びます。
+基本は **`:where(.article) :where(h2, h3)`** で本文全体の見出しデザインを一括で当てておき、途中に「注意ボックス」や「キャンペーン枠（**`.box__title`**）」のような別デザインを入れたいときに、単体クラス1個で確実に上書きできます。
 
 ```scss
-// ベースとなるリンクや見出しの初期化を :where() で書いておく（詳細度 0）
+// 1. 記事本文のベース見出しを :where() で書いておく（詳細度 0）
 :where(.article) :where(h2, h3) {
   margin-top: rem(32);
   color: #1e293b;
 }
 
-// 後から1クラス書くだけで、詳細度バトルなしに確実に上書きできる！
-.heading--accent {
+// 2. 記事途中の「注意ボックス」などの見出しだけ単体クラスで簡単に上書き！
+.box__title {
   margin-top: 0;
   color: #b45309;
 }
@@ -312,112 +331,176 @@ body:has(dialog[open]) {
 
 ---
 
-## 4-3. `:is()` と `:where()` の違いまとめ
+## 4-3. **`:is()`** と **`:where()`** の違いまとめ
 
 | 擬似クラス | 働き | 詳細度（Specificity） | 主な使いどころ |
 | --- | --- | --- | --- |
-| **`:is(...)`** | 複数のセレクタをまとめる | **カッコ内で最も強いセレクタ** に合わせる | セレクタの短縮、`:is(:hover, :focus-visible)` |
+| **`:is(...)`** | 複数のセレクタをまとめる | **カッコ内で最も強いセレクタ** に合わせる | セレクタの短縮、**`:is(:hover, :focus-visible)`** |
 | **`:where(...)`** | 複数のセレクタをまとめる | **常に `0`（最弱）** | リセットCSS、ベーススタイル、上書きを前提とした共通パーツ |
-
-> 💡 **補足：`@layer`（カスケードレイヤー）について**
-> 大規模なCSS設計では、`@layer reset, base, components, utilities;` のように「CSSの優先順位の階層（レイヤー）」自体を定義する `@layer` という仕組みもあります。詳しくは2年前期に学ぶ本格的なCSS設計（FLOCSS 等）と合わせて扱います。
-
-### 📝 練習問題 3（`:is()` / `:where()`）
-1. **`12-modern-css/starter/sass/style.scss`** の `TODO [練習3]` を実装しよう。
-   - **お題**：`:where(.ex-card) :where(h4, p)` で基本の文字色（`#475569`）と太字を指定したあと、単体クラス `.ex-card__highlight`（文字色 `#f97316`）を当てて、`:where()` なら詳細度0なので簡単に上書きできることを確認しよう。
-2. **詳細度クイズ**：`.card :is(#main, .sub) h3` と `.card :where(#main, .sub) h3` のうち、単体クラス `.title--red` で勝ちやすいのはどちらか考えてみよう。
-
-<details>
-<summary>解答例を見る</summary>
-
-```scss
-:where(.ex-card) :where(h4, p) {
-  color: #475569;
-  font-weight: 700;
-}
-
-.ex-card__highlight {
-  color: #f97316; // :where() 側は詳細度0なので必ず勝てる！
-}
-```
-- **クイズの答え**：後者（`:where(#main, .sub)` の方）。`:is()` は最も強い `#main` に引きずられて詳細度が `1, 1, 1` になるためです。
-
-</details>
 
 ---
 
-# 5. ブラウザ上で動的に変わる変数：CSSカスタムプロパティ（`--var`）
+# 5. ブラウザ上で動的に変わる変数：CSSカスタムプロパティ（**`--var`**）
 
-第3回「CSSプリプロセッサ（Sass）」で `$color-main: #256be6;` のような **Sass変数** を学びました。
+第3回「CSSプリプロセッサ（Sass）」で **`$color-main: #256be6;`** のような **Sass変数** を学びました。
 一方で、ブラウザ標準の機能として **`--main-color: #256be6;`** のように書く **CSSカスタムプロパティ（CSS変数）** があります。
 
-## 5-1. Sass変数（`$var`）と CSS変数（`--var`）の決定的な違い
+## 5-1. Sass変数（**`$var`**）と CSS変数（**`--var`**）の決定的な違い
 
-| 比較項目 | Sass変数（`$color-main`） | CSS変数（`--color-main`） |
+| 比較項目 | Sass変数（**`$color-main`**） | CSS変数（**`--color-main`**） |
 | --- | --- | --- |
 | **変換のタイミング** | コンパイル時（CSS書き出し時に固定値になる） | **ブラウザの実行時（動的に書き換え可能）** |
-| **メディアクエリでの変更** | 同じ変数の中身を `@media` 内で差し替えられない | **`@media` 内で値を1回書き換えるだけで全箇所に反映** |
+| **メディアクエリでの変更** | 同じ変数の中身を **`@media`** 内で差し替えられない | **`@media` 内で値を1回書き換えるだけで全箇所に反映** |
 | **ホバー・JSからの変更** | 不可（すでに数値に展開されているため） | **`:hover` や JavaScript（GSAP等）から動的に変更できる** |
 
 ---
 
-## 5-2. 実務で超便利な3つの使い方
+## 5-2. 実務で超便利な3つの使い方（Sassのみ vs CSS変数）
 
-### ① ブレイクポイントごとに余白やサイズを自動切り替え
+### ① ライトモードとダークモードを切り替える
+
+すべてのセレクタに毎回ダークモード用のスタイルを書くのではなく、**`:root`** の変数を1回差し替えるだけで、ページ全体の背景色・文字色・枠線色を一斉に切り替えられます。
 
 ```scss
-:root {
-  --space-section: #{rem(48)};
-  --header-height: #{rem(64)};
+// ❌ Sassだけで書いた場合：ライト用とダーク用の変数を分け、すべてのパーツに毎回 @media を書く必要がある
+$color-bg: #ffffff;
+$color-bg-dark: #0f172a;
+$color-text: #334155;
+$color-text-dark: #e2e8f0;
 
-  @include mq(md) {
-    --space-section: #{rem(96)};
-    --header-height: #{rem(80)};
+body {
+  background-color: $color-bg;
+  color: $color-text;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: $color-bg-dark;
+    color: $color-text-dark;
   }
 }
 
+.card {
+  color: $color-text;
+
+  @media (prefers-color-scheme: dark) {
+    color: $color-text-dark;
+  }
+}
+```
+
+```scss
+// ⭕️ CSS変数を使った場合：:root に1回だけ @media を書けば全パーツが自動で切り替わる！
+:root {
+  --color-bg: #ffffff;
+  --color-text: #334155;
+
+  @media (prefers-color-scheme: dark) {
+    --color-bg: #0f172a;
+    --color-text: #e2e8f0;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.card {
+  color: var(--color-text);
+}
+```
+
+---
+
+### ② ブレイクポイントごとに余白やサイズを自動切り替え
+
+```scss
+// ❌ Sassだけで書いた場合：余白を使うすべてのセクションに毎回 @include mq(md) を書く必要がある
+$space-sp: rem(48);
+$space-pc: rem(96);
+
 .section {
+  padding-block: $space-sp;
+
+  @include mq(md) {
+    padding-block: $space-pc;
+  }
+}
+
+.footer {
+  padding-block: $space-sp;
+
+  @include mq(md) {
+    padding-block: $space-pc;
+  }
+}
+```
+
+```scss
+// ⭕️ CSS変数を使った場合：:root だけでブレイクポイントを管理できる
+:root {
+  --space-section: #{rem(48)};
+
+  @include mq(md) {
+    --space-section: #{rem(96)};
+  }
+}
+
+.section,
+.footer {
   // ここに @media を書かなくても、画面幅に応じて 48px ↔ 96px が切り替わる！
   padding-block: var(--space-section);
 }
 ```
 
-> 💡 **Sassと組み合わせるときの注意**：Sassの関数（`rem(48)` や変数 `$color-main`）をCSS変数の中に入れたいときは、**`#{...}`（インターポレーション）** で囲みます。
+> 💡 **Sassと組み合わせるときの注意**：Sassの関数（**`rem(48)`** や変数 **`$color-main`**）をCSS変数の中に入れたいときは、**`#{...}`（インターポレーション）** で囲みます。
 
-### ② コンポーネント内のローカル変数でバリエーション（Modifier）を簡潔に書く
+---
+
+### ③ 親から子要素の色をまとめて切り替える（暗い背景のカードなど）
+
+親の Modifier ごとに子要素（**`.card__title`** など）を毎回書き直さなくても、親に CSS変数を持たせておけば、**変数を差し替えるだけで子要素の色まで一括で切り替わります**（次の単元10の JS/GSAP からも同じ仕組みで動的に値を変えられます）。
 
 ```scss
-.badge {
-  --badge-bg: #e2e8f0;
-  --badge-color: #1e293b;
+// ❌ Sassだけで書いた場合：Modifierの中に子要素（.card__title）をネストして上書きする必要がある
+.card {
+  background-color: #fff;
 
-  display: inline-block;
-  padding: rem(4) rem(12);
-  border-radius: 9999px;
-  background-color: var(--badge-bg);
-  color: var(--badge-color);
+  &--dark {
+    background-color: #0f172a;
 
-  // Modifierでは「変数の中身だけ」差し替えればOK！
-  &--info {
-    --badge-bg: #dbeafe;
-    --badge-color: #1d4ed8;
+    .card__title {
+      color: #fff;
+    }
   }
 
-  &--warn {
-    --badge-bg: #fef3c7;
-    --badge-color: #b45309;
+  &__title {
+    color: #0f172a;
   }
 }
 ```
 
-### ③ 次の単元10（GSAP / JavaScript）との連携
+```scss
+// ⭕️ CSS変数を使った場合：親で変数だけ差し替えれば子要素の色も一括で切り替わる！
+.card {
+  --card-bg: #fff;
+  --card-title: #0f172a;
 
-CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` のように直接値を書き換えられます。
-そのため、**「レイアウトや色の計算はCSS変数で行い、JS（GSAP）は変数に数値（進捗率やマウス座標など）を渡すだけ」** という非常に綺麗な役割分担ができます。
+  background-color: var(--card-bg);
 
-### 📝 練習問題 4（CSSカスタムプロパティ `--var`）
-**`12-modern-css/starter/sass/style.scss`** の `TODO [練習4]` を実装しよう。
-- **お題**：`.ex-btn` に `--btn-bg: #2563eb;` と `--btn-color: #ffffff;` を設定し、CSS変数の差し替えだけで **`.ex-btn--danger`**（背景 `#dc2626`）と **`.ex-btn--ghost`**（背景 `transparent`、文字 `#2563eb`）を作ってみよう。
+  &--dark {
+    --card-bg: #0f172a;
+    --card-title: #fff;
+  }
+
+  &__title {
+    color: var(--card-title);
+  }
+}
+```
+
+### 📝 練習問題 3（CSSカスタムプロパティ **`--var`**）
+**`12-modern-css/starter/sass/style.scss`** の **`TODO [練習3]`** を実装しよう。
+- **お題**：**`.ex-btn`** に **`--btn-bg: #2563eb;`** と **`--btn-color: #ffffff;`** を設定し、CSS変数の差し替えだけで **`.ex-btn--danger`**（背景 **`#dc2626`**）と **`.ex-btn--ghost`**（背景 **`transparent`**、文字 **`#2563eb`**）を作ってみよう。
 
 <details>
 <summary>解答例を見る</summary>
@@ -446,103 +529,15 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 
 ---
 
-# 6. パーツ自身の幅でレイアウトを変える：コンテナクエリ（`@container`）
-
-## 6-1. メディアクエリ（`@media`）の限界
-
-これまで使ってきた `@media (width >= 768px)` は、**「ブラウザ画面全体の幅」** を見てレイアウトを切り替えます。
-しかし実務では、**「同じカードコンポーネントを、広いメインエリアと狭いサイドバーの両方に配置したい」** というケースが頻発します。
-
-画面幅は `1200px` あっても、サイドバーの中は `300px` しかありません。メディアクエリだけだと、狭いサイドバーの中でも「PC用の横並びカード」になってしまい、文字が潰れてレイアウトが崩れます。
-
-この問題を解決するのが **コンテナクエリ（`@container`）** です。
-
----
-
-## 6-2. コンテナクエリの基本構文
-
-1. 親要素（外枠）に **`container-type: inline-size;`** を指定して「計測対象」にする。
-2. 子要素のスタイルを **`@container (width >= 480px) { ... }`** の中に書く。
-
-```html
-<div class="card-wrapper">
-  <article class="card">
-    <img class="card__img" src="./thumb.webp" alt="">
-    <div class="card__body">...</div>
-  </article>
-</div>
-```
-
-```scss
-// 1. 親要素に「自分の横幅を子要素に教える」宣言をする
-.card-wrapper {
-  container-type: inline-size;
-  container-name: card; // 名前を付けておくと複数のコンテナがあっても安全
-}
-
-// 2. 子要素は「親（.card-wrapper）の幅」を見てレイアウトを切り替える！
-.card {
-  display: grid;
-  gap: rem(16);
-
-  // 親の幅が 480px 以上あるときだけ横並び2カラムにする
-  @container card (width >= 480px) {
-    grid-template-columns: 200px 1fr;
-    align-items: center;
-  }
-}
-```
-
-これで、**同じ `.card` をメインカラムに置けば横並び、狭いサイドバーに置けば自動で縦並び** になり、本当の意味で「どこに置いても壊れないコンポーネント」が作れます。
-
-### コンテナ基準の相対単位：`cqw` / `cqi`
-
-コンテナクエリを設定した要素の中では、`vw`（画面幅の1%）の代わりに **`cqw`（親コンテナ幅の1%）** や **`cqi`（インライン方向の1%）** が使えます。
-
-```scss
-.card__title {
-  // 親コンテナの幅に応じて見出しサイズを滑らかに伸縮させる
-  font-size: clamp(1rem, 4cqi, 1.5rem);
-}
-```
-
-### 📝 練習問題 5（コンテナクエリ `@container`）
-**`12-modern-css/starter/sass/style.scss`** の `TODO [練習5]` を実装しよう。
-- **お題**：広い枠と狭い枠の両方に置かれたプロフィールカード `.ex-profile` について、親コンテナ `.ex-profile-wrap` の幅が **`360px` 以上のときだけ** 横並び（`grid-template-columns: 72px 1fr;`）になるよう `@container` で実装しよう。
-
-<details>
-<summary>解答例を見る</summary>
-
-```scss
-.ex-profile-wrap {
-  container-type: inline-size;
-  container-name: profile;
-}
-
-.ex-profile {
-  display: grid;
-  gap: 12px;
-
-  @container profile (width >= 360px) {
-    grid-template-columns: 72px 1fr;
-    align-items: center;
-  }
-}
-```
-
-</details>
-
----
-
-# 7. フォームUIのモダンCSS
+# 6. フォームUIのモダンCSS
 
 お問い合わせフォームや検索バー、アンケート画面など、最終課題で必ず作る「フォーム部品」をスマートかつデザイン性高く実装するテクニックです。
 
-## 7-1. フォーム操作・バリデーションをスマートにするテクニック
+## 6-1. フォーム操作・バリデーションをスマートにするテクニック
 
-### ① 親要素ごとフォーカスを光らせる：`:focus-within`
+### ① 親要素ごとフォーカスを光らせる：**`:focus-within`**
 
-検索ボックスやアイコン付き入力欄で、「中の `<input>` にフォーカスが当たったとき、外側の枠線全体を光らせたい」場合に使います。
+検索ボックスやアイコン付き入力欄で、「中の **`<input>`** にフォーカスが当たったとき、外側の枠線全体を光らせたい」場合に使います。
 
 ```scss
 .search-box {
@@ -560,7 +555,7 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 }
 ```
 
-### ② チェックボックス・ラジオボタンの色を1行で統一：`accent-color`
+### ② チェックボックス・ラジオボタンの色を1行で統一：**`accent-color`**
 
 ブラウザ標準の青いチェックボックスやラジオボタンを、サイトの世界観に合わせたブランドカラーに1行で変更できます（アクセシビリティを保ったまま配色だけ統一できる安全な方法です）。
 
@@ -571,8 +566,8 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 ```
 
 > ⚠️ **`destyle.css` などのリセットCSSを使っている場合の注意点**
-> `destyle.css` は `input` 要素に `appearance: none;` を当てるため、そのままだとチェックボックスやラジオボタンの丸・四角自体が消えて見えなくなります。
-> ブラウザ標準のUIを復活させて `accent-color` を効かせるには、ベースCSSに以下の3行を追加してリセットを解除します（入力欄の枠線も消えているため、テキスト系 `<input>` には `border` を指定します）。
+> **`destyle.css`** は **`input`** 要素に **`appearance: none;`** を当てるため、そのままだとチェックボックスやラジオボタンの丸・四角自体が消えて見えなくなります。
+> ブラウザ標準のUIを復活させて **`accent-color`** を効かせるには、ベースCSSに以下の3行を追加してリセットを解除します（入力欄の枠線も消えているため、テキスト系 **`<input>`** には **`border`** を指定します）。
 >
 > ```css
 > input[type="checkbox"],
@@ -581,9 +576,9 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 > }
 > ```
 
-### ③ 入力した「後」だけエラー表示する：`:user-invalid`
+### ③ 入力した「後」だけエラー表示する：**`:user-invalid`**
 
-従来の `:invalid` は、ページを開いた直後（まだユーザーが何も入力していない必須項目）まで最初から赤枠になってしまい、ユーザー体験がよくありませんでした。
+従来の **`:invalid`** は、ページを開いた直後（まだユーザーが何も入力していない必須項目）まで最初から赤枠になってしまい、ユーザー体験がよくありませんでした。
 **`:user-invalid`** を使えば、**「ユーザーが入力・フォーカスを外した後に不備があるときだけ」** エラー枠を出せます。
 
 ```scss
@@ -600,17 +595,17 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 
 ---
 
-## 7-2. ラジオボタン・チェックボックスを自作デザインにする
+## 6-2. ラジオボタン・チェックボックスを自作デザインにする
 
-`accent-color` は1行で色を変えられて手軽ですが、「丸の大きさや線の太さを変えたい」「デザインカンプどおりのチェックマークにしたい」という場合は、**`appearance: none;` を使ってCSSで自作** します。
+**`accent-color`** は1行で色を変えられて手軽ですが、「丸の大きさや線の太さを変えたい」「デザインカンプどおりのチェックマークにしたい」という場合は、**`appearance: none;` を使ってCSSで自作** します。
 
-> ⚠️ **アクセシビリティ上の絶対ルール：`display: none;` で隠さない！**
-> 昔よく見かけた「`<input>` を `display: none;` で消して `<span>` で見た目を作る」方法は、キーボード（`Tab` / 矢印 / `Space`）操作やスクリーンリーダーでの操作ができなくなるため **NG** です。
-> 現在は **`<input>` 要素そのものに `appearance: none;` を指定して直接装飾する** ことで、HTMLを増やさず・キーボード操作も保ったままデザインできます。
+> ⚠️ **アクセシビリティ上の絶対ルール：**`display: none;`** で隠さない！**
+> 昔よく見かけた「**`<input>`** を **`display: none;`** で消して **`<span>`** で見た目を作る」方法は、キーボード（**`Tab`** / 矢印 / **`Space`**）操作やスクリーンリーダーでの操作ができなくなるため **NG** です。
+> 現在は **`<input>**` 要素そのものに `**appearance: none;` を指定して直接装飾する** ことで、HTMLを増やさず・キーボード操作も保ったままデザインできます。
 
 ### ① 自作ラジオボタン（擬似要素なし・CSSだけで完結）
 
-`<input type="radio">` 本体にサイズ・枠線・角丸を付け、`:checked` のときだけ `background-color` と内側の白い余白（`box-shadow: inset`）を付けます。
+**`<input type="radio">`** 本体にサイズ・枠線・角丸を付け、**`:checked`** のときだけ **`background-color`** と内側の白い余白（**`box-shadow: inset`**）を付けます。
 
 ```html
 <label class="radio-item">
@@ -651,9 +646,9 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 }
 ```
 
-### ② 自作チェックボックス（`::after` でチェックマークを描く）
+### ② 自作チェックボックス（**`::after`** でチェックマークを描く）
 
-チェックボックスも同様に `appearance: none;` を使い、`:checked::after` で傾けたL字線（`border-right` + `border-bottom` + `rotate(45deg)`）を描画します。
+チェックボックスも同様に **`appearance: none;`** を使い、**`:checked::after`** で傾けたL字線（**`border-right`** + **`border-bottom`** + **`rotate(45deg)`**）を描画します。
 
 ```scss
 .custom-check {
@@ -689,14 +684,14 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 
 ---
 
-## 7-3. フォーム制作で知っておくべきHTML・UXの必須知識
+## 6-3. フォーム制作で知っておくべきHTML・UXの必須知識
 
-見た目のCSSだけでなく、HTML構造やスマホでの入力体験を押さえておくと、実務レベルのフォームになります（第7回「Webアクセシビリティ」で学んだ `<label>`・`autocomplete`・`aria-describedby` と合わせて使いましょう）。
+見た目のCSSだけでなく、HTML構造やスマホでの入力体験を押さえておくと、実務レベルのフォームになります（第7回「Webアクセシビリティ」で学んだ **`<label>`**・**`autocomplete`**・**`aria-describedby`** と合わせて使いましょう）。
 
-### ① ラジオボタン・チェックボックスのグループには `<fieldset>` と `<legend>` を使う
+### ① ラジオボタン・チェックボックスのグループには **`<fieldset>`** と **`<legend>`** を使う
 
-複数のラジオボタンやチェックボックスを束ねるとき、質問タイトルをただの `<p>` や `<div>` にすると、スクリーンリーダーでは「どの質問に対する選択肢か」が紐づきません。
-必ず **`<fieldset>`** でグループを囲み、質問タイトルに **`<legend>`** を使います。
+複数のラジオボタンやチェックボックスを束ねるとき、質問タイトルをただの **`<p>`** や **`<div>`** にすると、スクリーンリーダーでは「どの質問に対する選択肢か」が紐づきません。
+必ず **`<fieldset>**`** でグループを囲み、質問タイトルに **`**<legend>`** を使います。
 
 ```html
 <fieldset class="contact-form__group">
@@ -712,20 +707,20 @@ CSS変数は JavaScript から `element.style.setProperty('--progress', '0.5')` 
 </fieldset>
 ```
 
-- **メリット**：`<fieldset disabled>` と書けば、グループ内のすべての入力欄を一括で無効化することもできます。
+- **メリット**：**`<fieldset disabled>`** と書けば、グループ内のすべての入力欄を一括で無効化することもできます。
 
-### ② スマホのキーボードを出し分ける：`type` と `inputmode`
+### ② スマホのキーボードを出し分ける：**`type`** と **`inputmode`**
 
-- **`type="email"`** / **`type="tel"`**：`@` や数字キーが出やすい専用キーボードが表示されます。
-- **`inputmode="numeric"`**：郵便番号や会員番号など「数字キーボードを出したいが、`type="number"` の上下矢印や先頭 `0` が消える問題（`0123` → `123`）を避けたい」ときに使います（`<input type="text" inputmode="numeric">`）。
+- **`type="email"**`** / **`**type="tel"**`**：`**@` や数字キーが出やすい専用キーボードが表示されます。
+- **`inputmode="numeric"**`**：郵便番号や会員番号など「数字キーボードを出したいが、`**type="number"**` の上下矢印や先頭 `**0**` が消える問題（`**0123**` → `**123**`）を避けたい」ときに使います（`**<input type="text" inputmode="numeric">`）。
 
-### ③ iOS Safari の自動ズームを防ぐ：`font-size` は `16px` 以上にする
+### ③ iOS Safari の自動ズームを防ぐ：**`font-size`** は **`16px`** 以上にする
 
-iPhone（iOS Safari）では、`<input>`・`<select>`・`<textarea>` の文字サイズが `16px` 未満だと、入力欄をタップした瞬間に **画面が勝手に拡大されて元に戻らない** 仕様があります。入力欄の文字サイズは最低 **`16px`（`1rem`）以上** にしましょう。
+iPhone（iOS Safari）では、**`<input>`**・**`<select>`**・**`<textarea>`** の文字サイズが **`16px`** 未満だと、入力欄をタップした瞬間に **画面が勝手に拡大されて元に戻らない** 仕様があります。入力欄の文字サイズは最低 **`16px**`（`**1rem`）以上** にしましょう。
 
-### ④ `<textarea>` の横崩れを防ぐ：`resize: vertical;`
+### ④ **`<textarea>`** の横崩れを防ぐ：**`resize: vertical;`**
 
-`<textarea>` は標準で縦横にドラッグ伸縮できるため、横に伸ばされてレイアウトが崩れることがあります。CSSで **`resize: vertical;`** を指定し、縦方向だけに制限するのが定石です。
+**`<textarea>`** は標準で縦横にドラッグ伸縮できるため、横に伸ばされてレイアウトが崩れることがあります。CSSで **`resize: vertical;`** を指定し、縦方向だけに制限するのが定石です。
 
 ```css
 input,
@@ -739,9 +734,9 @@ textarea {
 }
 ```
 
-### 📝 練習問題 6（フォームUI）
-**`12-modern-css/starter/sass/style.scss`** の `TODO [練習6]` を実装しよう。
-- **お題**：`.ex-form` 内の `<textarea>` を縦方向のみリサイズ可能（`resize: vertical;`）にし、同意チェックボックス `.ex-agree` を `appearance: none;` を使って **丸型・チェック時オレンジ（`#f97316`）の自作チェックボックス** に仕上げよう。
+### 📝 練習問題 4（フォームUI）
+**`12-modern-css/starter/sass/style.scss`** の **`TODO [練習4]`** を実装しよう。
+- **お題**：**`.ex-form`** 内の **`<textarea>`** を縦方向のみリサイズ可能（**`resize: vertical;`**）にし、同意チェックボックス **`.ex-agree`** を **`appearance: none;`** を使って **丸型・チェック時オレンジ（**`#f97316`**）の自作チェックボックス** に仕上げよう。
 
 <details>
 <summary>解答例を見る</summary>
@@ -783,20 +778,19 @@ textarea {
 
 ---
 
-# 8. モダンCSS 実装チェックリスト & 実践ワーク
+# 7. モダンCSS 実装チェックリスト & 実践ワーク
 
 これまでの復習や最終課題に向けて、自分のコードに以下のテクニックを取り入れられる箇所がないかチェックしてみましょう。
 
-- [ ] **【`:has()`】** 親要素に余計な状態クラスをJSで付け足している箇所を、`:has()` に置き換えられないか？
-- [ ] **【`:not()` / `:is()` / `:where()`】** 長いセレクタを `:is()` で整理し、上書きされるべき共通スタイルを `:where()` で詳細度 `0` にできているか？
-- [ ] **【CSS変数】** ブレイクポイントやModifierごとに同じプロパティを何度も書かず、`--var` の値の差し替えだけで管理できているか？
-- [ ] **【`@container`】** 狭いカラムやサイドバーでも使い回すパーツに、画面幅（`@media`）ではなく `@container` を使っているか？
-- [ ] **【フォームUI】** `:focus-within`、`accent-color`、`:user-invalid` や `appearance: none;` を使ったアクセシブルな自作ラジオ・チェックボックスを取り入れているか？
+- [ ] **【**`:has()`**】** 親要素に余計な状態クラスをJSで付け足している箇所を、**`:has()`** に置き換えられないか？
+- [ ] **【**`:not()`** / **`:is()`** / **`:where()`**】** 長いセレクタを **`:is()`** で整理し、上書きされるべき共通スタイルを **`:where()`** で詳細度 **`0`** にできているか？
+- [ ] **【CSS変数】** ブレイクポイントやModifierごとに同じプロパティを何度も書かず、**`--var`** の値の差し替えだけで管理できているか？
+- [ ] **【フォームUI】** **`:focus-within`**、**`accent-color`**、**`:user-invalid`** や **`appearance: none;`** を使ったアクセシブルな自作ラジオ・チェックボックスを取り入れているか？
 
 ### 実践ワーク（ミニ演習）
 手元の過去課題（または最終課題のプロトタイプ）を1つ開き、以下の **3つ以上** を実際に導入して動作を確認してみよう。
 
 1. カードまたはフォームの選択UIに **`:has()`** を使って、JSなしで親要素の見た目を切り替える。
 2. 共通パーツのスタイルに **`:where()`** を使い、Modifierクラスで無理なく上書きできることを確認する。
-3. コンポーネントに **CSSカスタムプロパティ（`--var`）** と **`@container`** を導入し、幅を変えてレイアウトが切り替わることを確認する。
-4. フォームに **`:focus-within`** と **`accent-color`**（または **`appearance: none;` の自作ラジオボタン**）を適用する。
+3. コンポーネントに **CSSカスタムプロパティ（**`--var`**）** を導入し、Modifierやテーマ切り替えをシンプルに書く。
+4. フォームに **`:focus-within**`** と **`**accent-color**`**（または **`**appearance: none;` の自作ラジオボタン**）を適用する。

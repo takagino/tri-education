@@ -21,12 +21,12 @@ $color-bg: #f8fafc;
 }
 
 :root {
-  accent-color: $color-primary; // [7-1 ②]
+  // TODO [6-1 ②]: accent-color: $color-primary; を追加して標準フォーム部品の色を統一しよう
   scroll-padding-top: rem(80);
   --space-sec: #{rem(32)};
 
   @include mq() {
-    --space-sec: #{rem(56)}; // [5-2 ①]
+    --space-sec: #{rem(56)}; // [5-2 ②]
   }
 }
 
@@ -43,10 +43,7 @@ body {
   background-color: $color-bg;
 }
 
-// [3-1 ③] モーダル表示中は背面スクロール停止
-body:has(dialog[open]) {
-  overflow: hidden;
-}
+// TODO [3-1 ③]: body:has(dialog[open]) { overflow: hidden; } を追加してモーダル表示中の背面スクロールを止めよう
 
 img {
   max-width: 100%;
@@ -176,18 +173,9 @@ code {
   padding: rem(16);
   border: 1px solid $color-border;
   border-radius: rem(8);
+  background-color: #fff;
 
-  &:has(.card__img) {
-    @include mq() {
-      grid-template-columns: 120px 1fr;
-      align-items: center;
-    }
-  }
-
-  &:not(:has(.card__img)) {
-    background-color: #eff6ff;
-    border-left: 4px solid $color-primary;
-  }
+  // TODO [3-1 ①]: &:has(.card__img) で画像があるカードだけ横並び2カラム（120px 1fr）にしよう
 }
 
 // [3-1 ②] チェックされた親カードを強調
@@ -201,10 +189,7 @@ code {
   font-weight: 700;
   cursor: pointer;
 
-  &:has(input:checked) {
-    border-color: $color-primary;
-    background-color: #eff6ff;
-  }
+  // TODO [3-1 ②]: &:has(input:checked) で border-color と background-color を変えよう
 }
 
 .dialog {
@@ -227,11 +212,7 @@ code {
   display: flex;
   gap: rem(12);
 
-  &__item:has(> .sub) > a::after {
-    content: " ▼";
-    font-size: 0.8em;
-    color: $color-primary;
-  }
+  // TODO [3-1 ④]: &__item:has(> .sub) > a::after で " ▼" を追加しよう
 
   a {
     display: inline-block;
@@ -251,23 +232,24 @@ code {
   }
 }
 
-// [3-1 ⑤] 4個以上なら3列
-.qty {
+// [3-3] ホバーしたカード以外を薄くする
+.hover-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-bottom: 10px;
 
-  &:has(> :nth-child(4)) {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  // TODO [3-3]: &:has(.hover-gallery__item:hover) .hover-gallery__item:not(:hover) を薄くしよう
 
-  > div {
-    padding: 8px;
+  &__item {
+    padding: 14px 8px;
+    border-radius: 6px;
     background-color: #dbeafe;
-    text-align: center;
+    color: $color-primary;
+    font-size: rem(13);
     font-weight: 700;
-    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.25s;
   }
 }
 
@@ -276,9 +258,7 @@ code {
   padding-block: 6px;
   font-size: rem(14);
 
-  &:not(:last-child) {
-    border-bottom: 1px solid $color-border;
-  }
+  // TODO [3-2 ①]: &:not(:last-child) にだけ border-bottom を付けよう
 }
 
 .action-btn {
@@ -296,31 +276,17 @@ code {
     cursor: not-allowed;
   }
 
-  &:not(:disabled, .is-disabled):hover {
-    transform: translateY(-2px);
-  }
+  // TODO [3-2 ②]: &:not(:disabled, .is-disabled):hover のときだけ上に浮かそう
 }
 
 // =================================================================
 //  4章: :is() / :where()
 // =================================================================
 .article {
-  :is(h4, h5) {
-    margin-top: 6px;
-    color: $color-title;
-    font-weight: 700;
-  }
-
-  &__link:is(:hover, :focus-visible) {
-    color: $color-primary;
-    text-decoration: underline;
-  }
+  // TODO [4-1]: :is(h4, h5) で見出しの共通スタイルを1つにまとめよう
 }
 
-:where(.base) :where(h4, p) {
-  color: $color-text;
-  font-weight: 700;
-}
+// TODO [4-2]: :where(.base) :where(h4, p) を書いて .text-accent が勝つことを確認しよう
 
 .text-accent {
   color: $color-accent;
@@ -329,85 +295,58 @@ code {
 // =================================================================
 //  5章: CSSカスタムプロパティ（--var）
 // =================================================================
-.badge {
-  --bg: #e2e8f0;
-  --fg: #1e293b;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  background-color: var(--bg);
-  color: var(--fg);
-  font-size: rem(12);
-  font-weight: 700;
+// [5-2 ①] ライト / ダークモードの切り替え
+.theme-demo {
+  --demo-bg: #ffffff;
+  --demo-title: #{$color-title};
+  --demo-text: #{$color-text};
+  --demo-border: #{$color-border};
 
-  &--info {
-    --bg: #dbeafe;
-    --fg: #1d4ed8;
-  }
+  // TODO [5-2 ①]: &:has(input:checked) で --demo-bg / --demo-title / --demo-text / --demo-border をダーク色に変えよう
 
-  &--warn {
-    --bg: #fef3c7;
-    --fg: #b45309;
-  }
-}
-
-.var-box {
-  --hue: 220;
-
-  input {
-    width: 100%;
-    margin-bottom: 8px;
-  }
-
-  &__preview {
-    padding: 10px;
-    border-radius: 6px;
-    background-color: hsl(var(--hue), 85%, 52%);
-    color: #fff;
-    font-weight: 700;
-    text-align: center;
-  }
-}
-
-// =================================================================
-//  6章: コンテナクエリ（@container）
-// =================================================================
-.container-wrap {
-  display: grid;
-  gap: rem(16);
-
-  @include mq() {
-    grid-template-columns: 2fr 1fr;
-    align-items: start;
-  }
-}
-
-.card-wrap {
-  container-type: inline-size;
-  container-name: card;
-}
-
-.media {
-  display: grid;
-  gap: rem(12);
-  padding: rem(16);
-  border: 1px solid $color-border;
-  border-radius: rem(10);
-  background-color: #fff;
-
-  @container card (width >= 420px) {
-    grid-template-columns: 160px 1fr;
-    align-items: center;
+  &__box {
+    margin-top: rem(10);
+    padding: rem(14);
+    border: 1px solid var(--demo-border);
+    border-radius: 8px;
+    background-color: var(--demo-bg);
+    color: var(--demo-text);
+    font-size: rem(13);
+    transition: background-color 0.2s, color 0.2s;
   }
 
   &__title {
-    color: $color-title;
-    font-size: clamp(1rem, 3.5cqi, 1.3rem);
+    margin-bottom: 4px;
+    color: var(--demo-title);
+    font-weight: 700;
+  }
+}
+
+// [5-2 ③] 親の変数差し替えで子要素の色も一括変更
+.theme-card {
+  --card-bg: #f8fafc;
+  --card-color: #{$color-text};
+  --card-title: #{$color-title};
+
+  padding: rem(16);
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  color: var(--card-color);
+  font-size: rem(13);
+
+  // TODO [5-2 ③]: &--dark で --card-bg / --card-color / --card-title を差し替えよう
+
+  &__title {
+    margin-bottom: 4px;
+    color: var(--card-title);
+    font-size: rem(15);
     font-weight: 700;
   }
 }
 
 // =================================================================
-//  7章: フォームUI完成系サンプル
+//  6章: フォームUI完成系サンプル
 // =================================================================
 .contact-form {
   max-width: rem(640);
@@ -431,14 +370,11 @@ code {
     border-radius: rem(6);
     font-size: rem(16); // iOS Safari の自動ズーム防止
 
-    &:user-invalid {
-      border-color: #dc2626;
-      background-color: #fef2f2;
-    }
+    // TODO [6-1 ③]: &:user-invalid で不正入力後の枠線と背景色を変えよう
   }
 
   &__textarea {
-    resize: vertical; // 縦方向のみリサイズ許可
+    // TODO [6-3 ④]: resize: vertical; を追加しよう
   }
 }
 
@@ -451,10 +387,7 @@ code {
   border-radius: rem(6);
   transition: border-color 0.2s, box-shadow 0.2s;
 
-  &:focus-within {
-    border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
-  }
+  // TODO [6-1 ①]: &:focus-within で枠線の色と影を変えよう
 
   input {
     width: 100%;
@@ -462,7 +395,7 @@ code {
   }
 }
 
-// [7-2] 自作ラジオボタン ＆ チェックボックス
+// [6-2] 自作ラジオボタン ＆ チェックボックス
 .control-item {
   display: inline-flex;
   align-items: center;
@@ -472,64 +405,29 @@ code {
 }
 
 .custom-radio {
-  appearance: none;
-  width: rem(20);
-  height: rem(20);
-  border: 2px solid #94a3b8;
-  border-radius: 50%;
-  background-color: #fff;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-
-  &:checked {
-    border-color: $color-primary;
-    background-color: $color-primary;
-    box-shadow: inset 0 0 0 4px #fff;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #93c5fd;
-    outline-offset: 2px;
-  }
+  // TODO [6-2 ①]: appearance: none; で丸型ラジオボタンを自作し、&:checked で内側を塗ろう
 }
 
 .custom-check {
-  appearance: none;
-  position: relative;
-  width: rem(20);
-  height: rem(20);
-  border: 2px solid #94a3b8;
-  border-radius: rem(4);
-  background-color: #fff;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-
-  &:checked {
-    border-color: $color-primary;
-    background-color: $color-primary;
-
-    &::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 6px;
-      width: 5px;
-      height: 10px;
-      border-right: 2px solid #fff;
-      border-bottom: 2px solid #fff;
-      transform: rotate(45deg);
-    }
-  }
+  // TODO [6-2 ②]: appearance: none; で四角型チェックボックスを自作し、&:checked::after でチェックマークを描画しよう
 }
 
 // =================================================================
 //  練習問題（ここを自分で実装してみよう！）
 // =================================================================
 
-// TODO [練習1]: .ex-has-form の中に :user-invalid があるとき .ex-has-form__submit を半透明＆クリック不可にしよう
-.ex-has-form {
-  display: grid;
-  gap: rem(10);
+// TODO [練習1]: .ex-has-group の中に [required] があるとき &__label::after に " ※必須" を赤文字で表示しよう
+.ex-has-group {
+  & + & {
+    margin-top: rem(10);
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: rem(4);
+    font-size: rem(14);
+    font-weight: 700;
+  }
 }
 
 // TODO [練習2]: .ex-breadcrumb の最後の li 以外の後ろ(::after)に " > " を付けよう
@@ -540,12 +438,7 @@ code {
   font-weight: 700;
 }
 
-// TODO [練習3]: :where(.ex-card) :where(h4, p) を書き、.ex-card__highlight で上書きできることを確認しよう
-.ex-card__highlight {
-  color: $color-accent;
-}
-
-// TODO [練習4]: .ex-btn に --btn-bg / --btn-color を定義し、&--danger と &--ghost を作ろう
+// TODO [練習3]: .ex-btn に --btn-bg / --btn-color を定義し、&--danger と &--ghost を作ろう
 .ex-btn {
   padding: 8px 16px;
   border: 2px solid $color-primary;
@@ -555,27 +448,7 @@ code {
   cursor: pointer;
 }
 
-// TODO [練習5]: .ex-profile-wrap にコンテナを設定し、@container で 360px 以上なら横並びにしよう
-.ex-profile {
-  display: grid;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid $color-border;
-  border-radius: 8px;
-
-  &__avatar {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background-color: #dbeafe;
-    color: $color-primary;
-    font-weight: 700;
-  }
-}
-
-// TODO [練習6]: .ex-form textarea に resize: vertical; を設定し、.ex-agree を丸型オレンジ自作チェックボックスにしよう
+// TODO [練習4]: .ex-form textarea に resize: vertical; を設定し、.ex-agree を丸型オレンジ自作チェックボックスにしよう
 .ex-form {
   display: grid;
   gap: rem(12);

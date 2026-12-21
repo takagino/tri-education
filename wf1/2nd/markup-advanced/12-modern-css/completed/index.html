@@ -19,8 +19,7 @@
         <a href="#sec3">3. :has / :not</a>
         <a href="#sec4">4. :is / :where</a>
         <a href="#sec5">5. --var</a>
-        <a href="#sec6">6. @container</a>
-        <a href="#sec7">7. Form UI</a>
+        <a href="#sec6">6. Form UI</a>
         <a href="#practice">練習問題</a>
       </nav>
     </div>
@@ -44,7 +43,7 @@
           <article class="card">
             <div>
               <h4>画像なしカード</h4>
-              <p>画像がないため強調スタイルになります。</p>
+              <p>画像がないため通常の1列になります。</p>
             </div>
           </article>
         </div>
@@ -86,21 +85,6 @@
 
       <div class="box grid-2">
         <div>
-          <h3 class="box__title">3-1 ⑤ 4個以上で3列（<code>:has(&gt; :nth-child(4))</code>）</h3>
-          <div class="qty">
-            <div>1</div>
-            <div>2</div>
-            <div>3</div>
-          </div>
-          <div class="qty">
-            <div>1</div>
-            <div>2</div>
-            <div>3</div>
-            <div>4</div>
-          </div>
-        </div>
-
-        <div>
           <h3 class="box__title">3-2 最後以外の線 ＆ 無効ボタン除外（<code>:not()</code>）</h3>
           <ul class="list">
             <li class="list__item">お知らせ 01</li>
@@ -113,6 +97,16 @@
             <a class="action-btn is-disabled" href="#sec3">.is-disabled</a>
           </div>
         </div>
+
+        <div>
+          <h3 class="box__title">3-3 ホバーした項目以外を薄く（<code>:has()</code> ＋ <code>:not()</code>）</h3>
+          <div class="hover-gallery">
+            <div class="hover-gallery__item">CARD 01</div>
+            <div class="hover-gallery__item">CARD 02</div>
+            <div class="hover-gallery__item">CARD 03</div>
+            <div class="hover-gallery__item">CARD 04</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -121,10 +115,9 @@
       <h2 class="sec__title">4. セレクタ整理と詳細度制御（<code>:is()</code> / <code>:where()</code>）</h2>
       <div class="box grid-2">
         <article class="article">
-          <h3 class="box__title">4-1 <code>:is()</code> でまとめる</h3>
+          <h3 class="box__title">4-1 <code>:is()</code> で見出しをまとめる</h3>
           <h4>見出し h4</h4>
           <h5>見出し h5</h5>
-          <a class="article__link" href="#sec4">リンク（:hover / :focus-visible）</a>
         </article>
 
         <div class="base">
@@ -139,51 +132,37 @@
     <section class="sec" id="sec5">
       <h2 class="sec__title">5. CSSカスタムプロパティ（<code>--var</code>）</h2>
       <div class="box grid-2">
-        <div>
-          <h3 class="box__title">5-2 ② ローカル変数でModifier管理</h3>
-          <div class="row">
-            <span class="badge">DEFAULT</span>
-            <span class="badge badge--info">INFO</span>
-            <span class="badge badge--warn">WARN</span>
+        <div class="theme-demo">
+          <h3 class="box__title">5-2 ① ライト / ダークモードの切り替え（変数だけ差し替え）</h3>
+          <label class="control-item">
+            <input type="checkbox">
+            <span>ダークモードを試す</span>
+          </label>
+          <div class="theme-demo__box">
+            <h4 class="theme-demo__title">プレビュー見出し</h4>
+            <p class="theme-demo__text">背景色・文字色・枠線がすべて変数1箇所の変更で切り替わります。</p>
           </div>
         </div>
 
-        <div class="var-box" id="js-var">
-          <h3 class="box__title">5-2 ③ JSで <code>--hue</code> を動的変更</h3>
-          <input id="js-hue" type="range" min="0" max="360" value="220">
-          <div class="var-box__preview">hsl(var(--hue), 85%, 52%)</div>
+        <div>
+          <h3 class="box__title">5-2 ③ 暗いカードで見出し色も一括切り替え</h3>
+          <div class="grid-2">
+            <div class="theme-card">
+              <h4 class="theme-card__title">通常カード</h4>
+              <p>デフォルトの変数を使用</p>
+            </div>
+            <div class="theme-card theme-card--dark">
+              <h4 class="theme-card__title">ダークカード</h4>
+              <p>変数だけ差し替え</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6章: @container -->
+    <!-- 6章: 実際のフォーム完成系 -->
     <section class="sec" id="sec6">
-      <h2 class="sec__title">6. コンテナクエリ（<code>@container</code>）</h2>
-      <div class="container-wrap">
-        <div class="card-wrap">
-          <article class="media">
-            <img src="./images/pic_sample02.svg" alt="画像" width="600" height="400">
-            <div>
-              <h3 class="media__title">広い枠（横並び ＋ cqi）</h3>
-              <p>親幅が 420px 以上なら横並びになります。</p>
-            </div>
-          </article>
-        </div>
-        <aside class="card-wrap">
-          <article class="media">
-            <img src="./images/pic_sample02.svg" alt="画像" width="600" height="400">
-            <div>
-              <h3 class="media__title">狭い枠（縦並び）</h3>
-              <p>同じHTMLのまま自動で縦並びになります。</p>
-            </div>
-          </article>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 7章: 実際のフォーム完成系 -->
-    <section class="sec" id="sec7">
-      <h2 class="sec__title">7. 最終課題で差がつく！フォームUIのモダンCSS（完成系サンプル）</h2>
+      <h2 class="sec__title">6. 最終課題で差がつく！フォームUIのモダンCSS（完成系サンプル）</h2>
       <form class="box contact-form" onsubmit="return false;">
         <div class="contact-form__group">
           <label class="contact-form__label" for="f-name">お名前（アイコン枠に <code>:focus-within</code>）</label>
@@ -234,11 +213,15 @@
 
       <div class="box grid-2">
         <div>
-          <h3 class="box__title">練習1（<code>:has()</code>）：エラー中は送信ボタンを半透明＆無効化</h3>
-          <form class="ex-has-form" onsubmit="return false;">
-            <input class="contact-form__input" type="email" required placeholder="不正なメール入力後にフォーカスを外す">
-            <button type="submit" class="btn ex-has-form__submit">送信</button>
-          </form>
+          <h3 class="box__title">練習1（<code>:has()</code>）：必須項目のラベルに「※必須」を自動表示</h3>
+          <div class="ex-has-group">
+            <label class="ex-has-group__label" for="ex-name">お名前</label>
+            <input class="contact-form__input" id="ex-name" type="text" required placeholder="required あり">
+          </div>
+          <div class="ex-has-group">
+            <label class="ex-has-group__label" for="ex-tel">電話番号</label>
+            <input class="contact-form__input" id="ex-tel" type="tel" placeholder="required なし">
+          </div>
         </div>
 
         <div>
@@ -251,43 +234,17 @@
         </div>
       </div>
 
-      <div class="box grid-2">
-        <div class="ex-card">
-          <h3 class="box__title">練習3（<code>:where()</code>）：詳細度0で簡単上書き</h3>
-          <h4>ベースの見出し（:where）</h4>
-          <p class="ex-card__highlight">単体クラス（.ex-card__highlight）でオレンジに上書き！</p>
-        </div>
-
-        <div>
-          <h3 class="box__title">練習4（CSS変数）：<code>--btn-bg</code> だけでボタン分岐</h3>
-          <div class="row">
-            <button type="button" class="ex-btn">基本</button>
-            <button type="button" class="ex-btn ex-btn--danger">削除</button>
-            <button type="button" class="ex-btn ex-btn--ghost">枠線のみ</button>
-          </div>
+      <div class="box">
+        <h3 class="box__title">練習3（CSS変数）：<code>--btn-bg</code> だけでボタン分岐</h3>
+        <div class="row">
+          <button type="button" class="ex-btn">基本</button>
+          <button type="button" class="ex-btn ex-btn--danger">削除</button>
+          <button type="button" class="ex-btn ex-btn--ghost">枠線のみ</button>
         </div>
       </div>
 
       <div class="box">
-        <h3 class="box__title">練習5（<code>@container</code>）：親幅 360px 以上で横並びにする</h3>
-        <div class="container-wrap">
-          <div class="ex-profile-wrap">
-            <div class="ex-profile">
-              <div class="ex-profile__avatar">A</div>
-              <p>広い枠（360px以上ならアイコンと横並び）</p>
-            </div>
-          </div>
-          <div class="ex-profile-wrap">
-            <div class="ex-profile">
-              <div class="ex-profile__avatar">B</div>
-              <p>狭い枠（縦並び）</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="box">
-        <h3 class="box__title">練習6（フォームUI）：縦リサイズ制限 ＆ 丸型オレンジチェック</h3>
+        <h3 class="box__title">練習4（フォームUI）：縦リサイズ制限 ＆ 丸型オレンジチェック</h3>
         <form class="ex-form" onsubmit="return false;">
           <textarea class="contact-form__input" rows="2" placeholder="縦方向のみリサイズできるようにしよう"></textarea>
           <label class="control-item">
@@ -303,9 +260,6 @@
     const dialog = document.getElementById('js-dialog');
     document.getElementById('js-open').onclick = () => dialog.showModal();
     document.getElementById('js-close').onclick = () => dialog.close();
-
-    const varBox = document.getElementById('js-var');
-    document.getElementById('js-hue').oninput = (e) => varBox.style.setProperty('--hue', e.target.value);
   </script>
 </body>
 
