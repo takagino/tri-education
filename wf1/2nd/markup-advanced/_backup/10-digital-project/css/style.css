@@ -451,7 +451,7 @@ img {
   position: relative;
   display: block;
 }
-.contact__item:has(input:not(:-moz-placeholder-shown), textarea:not(:-moz-placeholder-shown)) .contact__label {
+.contact__item:has(input:not(:-moz-placeholder), textarea:not(:-moz-placeholder)) .contact__label {
   display: none;
 }
 .contact__item:has(:focus) .contact__label, .contact__item:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown)) .contact__label {
@@ -469,5 +469,4 @@ img {
 }
 .contact__btn {
   margin-top: 4.8125rem;
-}
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */

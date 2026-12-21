@@ -33,9 +33,10 @@ img {
   vertical-align: middle;
 }
 
-input[type=checkbox],
-input[type=radio] {
-  appearance: auto;
+:where(input[type=checkbox], input[type=radio]) {
+  -webkit-appearance: auto;
+     -moz-appearance: auto;
+          appearance: auto;
 }
 
 code {
@@ -373,7 +374,9 @@ code {
 }
 
 .custom-radio {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   width: 1.25rem;
   height: 1.25rem;
   border: 2px solid #94a3b8;
@@ -393,7 +396,9 @@ code {
 }
 
 .custom-check {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   width: 1.25rem;
   height: 1.25rem;
@@ -477,7 +482,9 @@ code {
 }
 
 .ex-agree {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   width: 20px;
   height: 20px;
@@ -500,4 +507,4 @@ code {
   border-right: 2px solid #fff;
   border-bottom: 2px solid #fff;
   transform: rotate(45deg);
-}
+}/*# sourceMappingURL=style.css.map */

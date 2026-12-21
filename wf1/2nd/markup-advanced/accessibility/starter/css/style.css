@@ -1,7 +1,3 @@
-@charset "UTF-8";
-/* =================================================================
-   Base & Focus
-   ================================================================= */
 body {
   background-color: #f8fafc;
   color: #94a3b8;
@@ -20,9 +16,6 @@ img {
   outline: none;
 }
 
-/* =================================================================
-   Header & Hamburger
-   ================================================================= */
 .header {
   position: sticky;
   top: 0;
@@ -60,8 +53,7 @@ img {
   height: 2px;
   background-color: #0f172a;
 }
-.hamburger__line::before,
-.hamburger__line::after {
+.hamburger__line::before, .hamburger__line::after {
   content: "";
   position: absolute;
   left: 0;
@@ -112,9 +104,6 @@ img {
   font-weight: bold;
 }
 
-/* =================================================================
-   Modules
-   ================================================================= */
 .intro--center {
   text-align: center;
 }
@@ -205,9 +194,6 @@ img {
   text-decoration: underline;
 }
 
-/* =================================================================
-   Sections
-   ================================================================= */
 .hero {
   padding: 2.5rem 0 4rem;
 }
@@ -361,7 +347,7 @@ img {
 }
 .access__map {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16/9;
   border-radius: 0.75rem;
   overflow: hidden;
   border: 1px solid #cbd5e1;
@@ -376,4 +362,4 @@ img {
   background-color: #0f172a;
   color: #ffffff;
   text-align: center;
-}
+}/*# sourceMappingURL=style.css.map */

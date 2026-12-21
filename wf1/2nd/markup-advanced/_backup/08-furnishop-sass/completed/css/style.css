@@ -94,7 +94,6 @@ img {
 }
 @media screen and (min-width: 740px) {
   .footer__nav {
-    width: -webkit-fit-content;
     width: -moz-fit-content;
     width: fit-content;
     margin-left: 3.75em;
@@ -177,7 +176,6 @@ img {
 /* btn */
 .btn {
   display: block;
-  width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
   margin: 3.75em auto 0;
@@ -283,5 +281,4 @@ img {
   .products__item {
     width: 30%;
   }
-}
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */

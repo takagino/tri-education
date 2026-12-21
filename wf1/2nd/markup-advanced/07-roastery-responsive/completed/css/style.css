@@ -1,7 +1,4 @@
 @charset "UTF-8";
-/* =================================================================
-   Base
-   ================================================================= */
 body {
   background-color: #fbf9f5;
   color: #3d352e;
@@ -22,9 +19,6 @@ p {
   text-wrap: pretty;
 }
 
-/* =================================================================
-   Utilities（改行制御）
-   ================================================================= */
 .u-show-sp {
   display: block;
 }
@@ -43,9 +37,6 @@ p {
   }
 }
 
-/* =================================================================
-   Modules (BEM)
-   ================================================================= */
 /* --- Intro Module（各セクション共通の見出し・本文ブロック） --- */
 .intro--center {
   text-align: center;
@@ -187,7 +178,8 @@ p {
 .gnav__list {
   display: grid;
   grid-auto-flow: column;
-  column-gap: 1.75rem;
+  -moz-column-gap: 1.75rem;
+       column-gap: 1.75rem;
 }
 .gnav__link {
   padding: 0.375rem 0;
@@ -198,8 +190,7 @@ p {
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s;
 }
-.gnav__link:hover,
-.gnav__link--current {
+.gnav__link:hover, .gnav__link--current {
   border-bottom-color: #c86432;
 }
 
@@ -226,9 +217,6 @@ p {
   font-size: 0.875rem;
 }
 
-/* =================================================================
-   Pages
-   ================================================================= */
 /* --- index.html --- */
 .hero {
   padding: 2.5rem 0 4rem;
@@ -279,7 +267,8 @@ p {
 @media (width >= 700px) {
   .concept__inner {
     grid-template-columns: 1fr 1fr;
-    column-gap: 4rem;
+    -moz-column-gap: 4rem;
+         column-gap: 4rem;
   }
 }
 .concept__pic img {
@@ -337,11 +326,11 @@ p {
 @media (width >= 700px) {
   .pickup__layout {
     grid-template-columns: 2fr 1fr;
-    column-gap: 2.5rem;
+    -moz-column-gap: 2.5rem;
+         column-gap: 2.5rem;
   }
 }
-.pickup__main,
-.pickup__side {
+.pickup__main, .pickup__side {
   container-type: inline-size;
 }
 
@@ -427,7 +416,8 @@ p {
 @media (width >= 700px) {
   .company__inner {
     grid-template-columns: 5fr 7fr;
-    column-gap: 3.5rem;
+    -moz-column-gap: 3.5rem;
+         column-gap: 3.5rem;
   }
 }
 .company__table {
@@ -468,4 +458,4 @@ p {
   .company__table th {
     width: 12.5rem;
   }
-}
+}/*# sourceMappingURL=style.css.map */

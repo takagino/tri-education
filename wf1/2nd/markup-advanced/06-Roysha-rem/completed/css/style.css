@@ -117,7 +117,8 @@ img {
   margin-right: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 6rem;
+  -moz-column-gap: 6rem;
+       column-gap: 6rem;
   align-items: center;
 }
 .features__list {
@@ -137,7 +138,8 @@ img {
   margin-right: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 6rem;
+  -moz-column-gap: 6rem;
+       column-gap: 6rem;
   align-items: center;
 }
 
@@ -161,7 +163,8 @@ img {
   background-color: #f7faff;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: 3.375rem;
+  -moz-column-gap: 3.375rem;
+       column-gap: 3.375rem;
 }
 .wedo__item {
   padding: 2.5rem;
@@ -217,7 +220,8 @@ img {
 .fees__list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: 3.75rem;
+  -moz-column-gap: 3.75rem;
+       column-gap: 3.75rem;
 }
 .fees__item {
   text-align: center;
@@ -262,7 +266,8 @@ img {
   margin-right: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 5.875rem;
+  -moz-column-gap: 5.875rem;
+       column-gap: 5.875rem;
   align-items: center;
 }
 .faq__info {
@@ -282,6 +287,4 @@ img {
 .faq__item .card__icon {
   margin-left: auto;
   margin-right: auto;
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */

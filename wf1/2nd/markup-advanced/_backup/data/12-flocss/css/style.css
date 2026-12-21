@@ -181,6 +181,7 @@ img {
   font-weight: bold;
 }
 
+/* index.html */
 .p-news__inner {
   width: min(90%, 800px);
   margin-left: auto;
@@ -206,9 +207,7 @@ img {
   gap: 40px;
 }
 
-/* index.html */
 .u-py-4 {
   padding-top: 4em;
   padding-bottom: 4em;
-}
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
